@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme palette as RGB channels; html.light overrides. Default (no class) is dark. */
+  :root {
+    --ink-950: 10 14 26; --ink-900: 15 22 38; --ink-800: 17 24 39; --ink-700: 31 42 68; --ink-600: 42 56 88;
+    --mist-100: 234 240 255; --mist-200: 199 210 234; --mist-400: 163 175 200; --brand-soft: 127 176 255;
+    color-scheme: dark;
+  }
+  html.light {
+    --ink-950: 247 249 252; --ink-900: 255 255 255; --ink-800: 241 245 249; --ink-700: 213 221 235; --ink-600: 184 196 218;
+    --mist-100: 15 22 38; --mist-200: 42 56 88; --mist-400: 91 103 129; --brand-soft: 37 99 235;
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-mist-100 antialiased;
+  }
+  ::selection {
+    background: rgba(76, 141, 255, 0.35);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #7fb0ff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-[13px] font-medium uppercase tracking-[0.14em] text-brand-soft;
+  }
+  .h-section {
+    @apply font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-[44px];
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-brand px-6 font-semibold text-[#05101F] transition hover:bg-brand-soft hover:shadow-[0_8px_30px_-8px_rgba(76,141,255,0.8)];
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-ink-600 px-6 font-medium text-mist-100 transition hover:border-brand-soft hover:bg-mist-100/5;
+  }
+  .text-gradient {
+    background-image: linear-gradient(90deg, #7fb0ff, #4c8dff, #9ee7ff, #7fb0ff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgba(76, 141, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 141, 255, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+  .spotlight {
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(76, 141, 255, 0.18),
+      transparent 70%
+    );
+  }
+  /* Admin-side form controls */
+  .field {
+    @apply min-h-[44px] w-full rounded-[10px] border border-slate-300 bg-white px-3 text-[15px] text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/25 disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+  textarea.field {
+    @apply py-2.5;
+  }
+  .btn-admin {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-blue-600 px-5 text-[15px] font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-admin-ghost {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-slate-300 bg-white px-4 text-[15px] font-medium text-slate-900 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-admin-danger {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-red-300 bg-white px-4 text-[15px] font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
+
+/* Admin is built light-first with slate/white utilities; remap them when dark. */
+html.dark .admin-root { background: #0b1120; color: #e2e8f0; }
+html.dark .admin-root .bg-white { background-color: #111a2e; }
+html.dark .admin-root .bg-slate-50, html.dark .admin-root .bg-slate-100 { background-color: #17223a; }
+html.dark .admin-root .bg-blue-50 { background-color: rgb(37 99 235 / 0.2); }
+html.dark .admin-root .bg-red-50 { background-color: rgb(220 38 38 / 0.15); }
+html.dark .admin-root .bg-emerald-50 { background-color: rgb(16 185 129 / 0.15); }
+html.dark .admin-root .bg-amber-50 { background-color: rgb(245 158 11 / 0.15); }
+html.dark .admin-root .border-slate-200, html.dark .admin-root .border-slate-300 { border-color: #2a3858; }
+html.dark .admin-root .text-slate-900, html.dark .admin-root .text-slate-700 { color: #e2e8f0; }
+html.dark .admin-root .text-slate-600, html.dark .admin-root .text-slate-500 { color: #94a3b8; }
+html.dark .admin-root .text-blue-700, html.dark .admin-root .text-blue-800 { color: #93c5fd; }
+html.dark .admin-root .text-red-600, html.dark .admin-root .text-red-700, html.dark .admin-root .text-red-800 { color: #fca5a5; }
+html.dark .admin-root .text-emerald-800 { color: #6ee7b7; }
+html.dark .admin-root .text-amber-800, html.dark .admin-root .text-amber-900 { color: #fcd34d; }
+html.dark .admin-root .hover\:bg-slate-50:hover { background-color: #17223a; }
