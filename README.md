@@ -2,58 +2,62 @@
 
 An animated portfolio site for the Mobixa e-commerce project, with an admin panel to manage photos, videos and content.
 
-**Stack:** Next.js 14 (App Router) · TypeScript · Tailwind · framer-motion · MongoDB Atlas (mongoose) · Cloudinary · Vercel
+**Stack:** React (Vite) · Tailwind · framer-motion · Express · MongoDB Atlas (mongoose) · local file uploads. All JavaScript.
 
-## What you get
+## Structure
 
-- **Public site** (`/`): animated hero, overview, features, filterable gallery with lightbox (images, YouTube/Vimeo, uploaded video), tech stack, contribution, optional results, contact. Without a database it shows built-in sample content, so you can preview it immediately.
-- **Admin panel** (`/admin`): sign in, dashboard, media manager (drag-and-drop upload with progress, YouTube/Vimeo links, drag to reorder, edit, publish/hide, delete, featured image), categories, project content editor, settings (contact, social, SEO, change password), activity log, and a "Preview with drafts" page.
+```
+.github/workflows/ci.yml   build check
+backend/                   Express API
+  app.js                   middleware + routes
+  routes/                  public, auth, admin, media, categories
+  models/                  mongoose models
+  lib/                     db, auth, validators, file storage, helpers
+  .env.example             copy to .env and fill in
+  scripts/seed.js          creates the admin user + default content
+frontend/                  React app (Vite)
+  src/pages/               home + admin pages
+  src/components/          portfolio + admin components
+uploads/                   photos and videos added from the admin (created automatically)
+server.js                  entry point (API, and serves frontend/dist outside Vercel)
+vercel.json                Vercel build + routing
+```
 
-## 1. Set up services (about 15 minutes)
-
-1. **MongoDB Atlas**: create a free cluster, a database user, and allow network access (for Vercel use `0.0.0.0/0`). Copy the connection string.
-2. **Cloudinary**: create a free account. Copy the cloud name, API key and API secret from the dashboard.
-
-## 2. Run locally
+## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local     # then fill in every value
-npm run seed                    # creates the admin user, default content and categories
-npm run dev                     # http://localhost:3000
+npm --prefix frontend install
+cp backend/.env.example backend/.env   # then fill in every value
+npm run seed                # creates the admin user, default content and categories
+npm run dev                 # API on http://localhost:5000
+npm run dev:frontend        # site on http://localhost:5173 (proxies /api to :5000)
 ```
 
-- `AUTH_SECRET`: generate with `openssl rand -base64 32`.
-- `ADMIN_PASSWORD` must be at least 12 characters. Remove it from `.env.local` after seeding.
-- Sign in at `/admin/login` with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
-- Re-running `npm run seed` is safe: it never overwrites existing content or the admin password.
+Or build once and serve everything from one port: `npm run build && npm start` → http://localhost:5000.
 
-## 3. Deploy to Vercel
+- `AUTH_SECRET`: at least 32 random characters (`openssl rand -base64 32`).
+- `ADMIN_PASSWORD` must be at least 12 characters. Remove it from `backend/.env` after seeding.
+- Sign in at `/admin/login`. Re-running `npm run seed` never overwrites existing content or the admin password.
+- Without `MONGODB_URI` the public site shows built-in sample content.
 
-1. Push the project to GitHub and import it in Vercel.
-2. Add all variables from `.env.example` in **Project Settings → Environment Variables** (set `NEXT_PUBLIC_SITE_URL` to your final domain). You do not need the `ADMIN_*` values on Vercel; run the seed locally against the same Atlas database.
-3. Deploy. Share the public URL with clients.
+## Services
 
-## Using the admin panel
+**MongoDB Atlas**: free cluster, a database user, network access.
 
-1. **Media → Choose files**: images (JPG/PNG/WebP, up to 10 MB) and videos (MP4/WebM, up to 100 MB). Uploads go straight to Cloudinary and arrive as **drafts**.
-2. **Edit** each item: add a title, **alt text (required for images before publishing)**, caption and category, then **Publish**.
-3. For longer videos, use **Add YouTube / Vimeo link** instead of uploading.
-4. Drag the handle on a card to reorder (switch to the "All" tab). Tick **Feature in the hero** to show one item in the hero section.
-5. **Preview with drafts** shows exactly what visitors will see plus unpublished items. Public pages refresh within seconds of a change (and at most every 5 minutes otherwise).
+## Adding photos and videos
+
+In **Admin → Media** choose files from your computer (JPG/PNG/WebP up to 10 MB, MP4/WebM up to 100 MB). They are saved in `uploads/` on the server and appear as drafts; add alt text, then publish. For long videos use **Add YouTube / Vimeo link**. Back up `uploads/` along with the database.
+
+## Deploy to Vercel
+
+Import the repo and add the variables from `backend/.env.example`. `vercel.json` builds `frontend/` as static files and runs `server.js` for `/api/*`.
+
+**Note:** Vercel's filesystem is read-only, so uploading files from the admin does not work there (YouTube/Vimeo links still do). Run on a normal server (VPS, Render, Railway with a disk) to use file uploads.
 
 ## Security notes
 
-- One admin account; session is an httpOnly cookie, 12 hours, signed out everywhere when you change the password.
+- One admin account; httpOnly session cookie, 12 hours, signed out everywhere when the password changes.
 - Login is rate-limited (5 failures → 15-minute pause). State-changing requests must come from the site's own origin.
-- Uploads are signed by the server, then verified (format and size) before they are saved; bad uploads are deleted.
+- Uploads are checked for type and size before they are saved, and need an admin session.
 - External videos are limited to YouTube and Vimeo.
-
-## Scripts
-
-`dev`, `build`, `start`, `typecheck`, `seed`.
-
-## Notes
-
-- Replace the sample feature/tech copy via **Project content** so it matches the real Mobixa site, and only add **Results** you can back up.
-- Make sure you have the right to show the Mobixa branding and any client data in screenshots.
