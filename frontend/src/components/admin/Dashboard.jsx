@@ -22,13 +22,13 @@ export function Dashboard({ stats, activity }) {
   const tiles = [
     { label: "Published", value: stats.published, tone: "text-emerald-600" },
     { label: "Drafts", value: stats.drafts, tone: "text-amber-600" },
-    { label: "Hidden", value: stats.hidden, tone: "text-slate-500" },
-    { label: "Videos", value: stats.videos, tone: "text-blue-600" },
+    { label: "Hidden", value: stats.hidden, tone: "text-stone-500" },
+    { label: "Videos", value: stats.videos, tone: "text-brand-dark" },
     { label: "Categories", value: stats.categories, tone: "text-violet-600" },
     {
       label: "Images missing alt text",
       value: stats.missingAlt,
-      tone: stats.missingAlt ? "text-red-600" : "text-slate-500",
+      tone: stats.missingAlt ? "text-red-600" : "text-stone-500",
     },
   ];
   return (
@@ -51,12 +51,12 @@ export function Dashboard({ stats, activity }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.06 }}
             whileHover={{ y: -3 }}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm"
           >
             <p className={`font-display text-4xl font-bold ${t.tone}`}>
               <Counter to={t.value} />
             </p>
-            <p className="mt-1 text-sm text-slate-600">{t.label}</p>
+            <p className="mt-1 text-sm text-stone-600">{t.label}</p>
           </motion.div>
         ))}
       </div>
@@ -64,22 +64,22 @@ export function Dashboard({ stats, activity }) {
       <Card
         title="Recent activity"
         action={
-          <Link to="/admin/activity" className="text-sm font-medium text-blue-700 hover:underline">
+          <Link to="/admin/activity" className="text-sm font-medium text-brand-dark hover:underline">
             View all
           </Link>
         }
       >
         {activity.length === 0 ? (
-          <p className="text-slate-500">Nothing yet.</p>
+          <p className="text-stone-500">Nothing yet.</p>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-stone-100">
             {activity.map((a) => (
               <li key={a.id} className="flex items-center justify-between gap-4 py-3 text-sm">
                 <span className="min-w-0 truncate">
                   <span className="font-medium">{a.action}</span>
-                  {a.detail && <span className="text-slate-500"> — {a.detail}</span>}
+                  {a.detail && <span className="text-stone-500"> — {a.detail}</span>}
                 </span>
-                <span className="shrink-0 text-slate-500">{relTime(a.createdAt)}</span>
+                <span className="shrink-0 text-stone-500">{relTime(a.createdAt)}</span>
               </li>
             ))}
           </ul>

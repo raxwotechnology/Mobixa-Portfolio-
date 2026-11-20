@@ -25,7 +25,7 @@ function Row({ id, render }) {
       {...attributes}
       {...listeners}
       aria-label="Drag to reorder (or focus and press Space, then arrow keys)"
-      className="flex h-9 w-9 cursor-grab touch-none items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 active:cursor-grabbing"
+      className="flex h-9 w-9 cursor-grab touch-none items-center justify-center rounded-lg text-stone-400 hover:bg-stone-100 hover:text-stone-700 active:cursor-grabbing"
     >
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <circle cx="9" cy="6" r="1.6" />

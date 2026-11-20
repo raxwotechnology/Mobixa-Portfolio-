@@ -138,7 +138,7 @@ export function MediaManager({ initialMedia, categories }) {
           setDrag(false);
           if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
         }}
-        className={`mb-6 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${drag ? "border-blue-500 bg-blue-50" : "border-slate-300 bg-white"}`}
+        className={`mb-6 flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-8 text-center transition-colors ${drag ? "border-brand bg-brand/10" : "border-stone-300 bg-white"}`}
       >
         <p className="font-medium">Drag files here, or</p>
         <button type="button" className="btn-admin" onClick={() => fileRef.current?.click()}>
@@ -155,7 +155,7 @@ export function MediaManager({ initialMedia, categories }) {
             e.target.value = "";
           }}
         />
-        <p className="text-sm text-slate-500">JPG, PNG, WebP up to 10 MB · MP4, WebM up to 100 MB</p>
+        <p className="text-sm text-stone-500">JPG, PNG, WebP up to 10 MB · MP4, WebM up to 100 MB</p>
       </div>
 
       <AnimatePresence>
@@ -172,7 +172,7 @@ export function MediaManager({ initialMedia, categories }) {
                 key={j.id}
                 layout
                 exit={{ opacity: 0 }}
-                className="rounded-xl border border-slate-200 bg-white p-3"
+                className="rounded-md border border-stone-200 bg-white p-3"
               >
                 <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
                   <span className="truncate font-medium">{j.name}</span>
@@ -184,7 +184,7 @@ export function MediaManager({ initialMedia, categories }) {
                       Dismiss
                     </button>
                   ) : (
-                    <span className="text-slate-500">
+                    <span className="text-stone-500">
                       {j.done ? "Done" : j.pct >= 100 ? "Processing…" : `${j.pct}%`}
                     </span>
                   )}
@@ -195,14 +195,14 @@ export function MediaManager({ initialMedia, categories }) {
                   </p>
                 ) : (
                   <div
-                    className="h-2 overflow-hidden rounded-full bg-slate-100"
+                    className="h-2 overflow-hidden rounded-full bg-stone-100"
                     role="progressbar"
                     aria-valuenow={j.pct}
                     aria-valuemin={0}
                     aria-valuemax={100}
                   >
                     <motion.div
-                      className={`h-full ${j.done ? "bg-emerald-500" : "bg-blue-600"}`}
+                      className={`h-full ${j.done ? "bg-emerald-500" : "bg-brand"}`}
                       animate={{ width: `${j.pct}%` }}
                       transition={{ ease: "easeOut" }}
                     />
@@ -221,17 +221,17 @@ export function MediaManager({ initialMedia, categories }) {
             role="tab"
             aria-selected={filter === t.id}
             onClick={() => setFilter(t.id)}
-            className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${filter === t.id ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 bg-white hover:bg-slate-50"}`}
+            className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${filter === t.id ? "border-brand bg-brand text-white" : "border-stone-300 bg-white hover:bg-stone-50"}`}
           >
             {t.label}{" "}
-            <span className={filter === t.id ? "text-blue-100" : "text-slate-500"}>{counts[t.id]}</span>
+            <span className={filter === t.id ? "text-white/80" : "text-stone-500"}>{counts[t.id]}</span>
           </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
         <Card>
-          <p className="py-8 text-center text-slate-500">
+          <p className="py-8 text-center text-stone-500">
             {media.length === 0
               ? "No media yet. Upload your first screenshot above."
               : "Nothing in this view."}
@@ -239,7 +239,7 @@ export function MediaManager({ initialMedia, categories }) {
         </Card>
       ) : (
         <>
-          {filter !== "all" && <p className="mb-3 text-sm text-slate-500">Switch to “All” to reorder.</p>}
+          {filter !== "all" && <p className="mb-3 text-sm text-stone-500">Switch to “All” to reorder.</p>}
           <Sortable
             items={visible}
             getId={(m) => m.id}
@@ -251,8 +251,8 @@ export function MediaManager({ initialMedia, categories }) {
             render={(m, handle) => {
               const src = thumb(m);
               return (
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  <div className="relative aspect-[4/3] bg-slate-100">
+                <div className="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm">
+                  <div className="relative aspect-[4/3] bg-stone-100">
                     {src ? (
                       <img
                         src={src}
@@ -261,17 +261,17 @@ export function MediaManager({ initialMedia, categories }) {
                         loading="lazy"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-slate-400">
+                      <div className="flex h-full items-center justify-center text-sm text-stone-400">
                         No preview
                       </div>
                     )}
                     {m.type === "video" && (
-                      <span className="absolute left-2 top-2 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-xs font-semibold text-white">
+                      <span className="absolute left-2 top-2 rounded-full bg-stone-900/80 px-2.5 py-0.5 text-xs font-semibold text-white">
                         Video
                       </span>
                     )}
                     {m.isFeatured && (
-                      <span className="absolute right-2 top-2 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-semibold text-slate-900">
+                      <span className="absolute right-2 top-2 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-semibold text-stone-900">
                         ★ Featured
                       </span>
                     )}
@@ -280,7 +280,7 @@ export function MediaManager({ initialMedia, categories }) {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{m.title}</p>
-                        <p className="truncate text-xs text-slate-500">
+                        <p className="truncate text-xs text-stone-500">
                           {m.categoryName || "Uncategorised"}
                           {m.bytes ? ` · ${formatBytes(m.bytes)}` : ""}
                         </p>
@@ -356,7 +356,7 @@ export function MediaManager({ initialMedia, categories }) {
       />
 
       <Modal open={!!deleting} title="Delete this item?" onClose={() => setDeleting(null)}>
-        <p className="text-slate-600">
+        <p className="text-stone-600">
           “{deleting?.title}” will be removed from the site
           {deleting?.source === "local" ? " and its file deleted from the server" : ""}. This cannot be
           undone.
@@ -436,7 +436,7 @@ function EditForm({ media, categories, onSaved, onClose }) {
         <img
           src={src}
           alt=""
-          className="aspect-[16/10] w-full rounded-xl border border-slate-200 object-cover object-top"
+          className="aspect-[16/10] w-full rounded-md border border-stone-200 object-cover object-top"
         />
       )}
       <Field label="Title" htmlFor="mt">

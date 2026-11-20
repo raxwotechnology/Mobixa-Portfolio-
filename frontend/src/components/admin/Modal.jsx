@@ -39,7 +39,7 @@ export function Modal({ open, title, onClose, children, variant = "dialog" }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className={`fixed inset-0 z-[150] flex bg-slate-900/50 backdrop-blur-[2px] ${drawer ? "justify-end" : "items-center justify-center p-4"}`}
+          className={`fixed inset-0 z-[150] flex bg-stone-900/50 backdrop-blur-[2px] ${drawer ? "justify-end" : "items-center justify-center p-4"}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -55,15 +55,15 @@ export function Modal({ open, title, onClose, children, variant = "dialog" }) {
             animate={drawer ? { x: 0 } : { opacity: 1, scale: 1, y: 0 }}
             exit={drawer ? { x: 480 } : { opacity: 0, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className={`flex flex-col bg-white text-slate-900 shadow-2xl outline-none ${drawer ? "h-full w-full max-w-[460px]" : "max-h-[90vh] w-full max-w-[460px] rounded-2xl"}`}
+            className={`flex flex-col bg-white text-stone-900 shadow-2xl outline-none ${drawer ? "h-full w-full max-w-[460px]" : "max-h-[90vh] w-full max-w-[460px] rounded-lg"}`}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
               <h2 className="font-display text-lg font-bold">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-slate-500 hover:bg-slate-100"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-stone-500 hover:bg-stone-100"
               >
                 ×
               </button>

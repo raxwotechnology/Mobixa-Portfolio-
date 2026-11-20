@@ -24,12 +24,12 @@ export function ActivityView({ initial }) {
         }
       >
         {rows.length === 0 ? (
-          <p className="text-slate-500">No activity.</p>
+          <p className="text-stone-500">No activity.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500">
+                <tr className="border-b border-stone-200 text-stone-500">
                   <th className="py-2 pr-4 font-medium">When</th>
                   <th className="py-2 pr-4 font-medium">Admin</th>
                   <th className="py-2 pr-4 font-medium">Action</th>
@@ -38,13 +38,13 @@ export function ActivityView({ initial }) {
               </thead>
               <tbody>
                 {rows.map((a) => (
-                  <tr key={a.id} className="border-b border-slate-100 last:border-0">
-                    <td className="whitespace-nowrap py-2.5 pr-4 text-slate-500">
+                  <tr key={a.id} className="border-b border-stone-100 last:border-0">
+                    <td className="whitespace-nowrap py-2.5 pr-4 text-stone-500">
                       {new Date(a.createdAt).toLocaleString()}
                     </td>
                     <td className="py-2.5 pr-4">{a.adminEmail}</td>
                     <td className="py-2.5 pr-4 font-medium">{a.action}</td>
-                    <td className="py-2.5 text-slate-600">{a.detail}</td>
+                    <td className="py-2.5 text-stone-600">{a.detail}</td>
                   </tr>
                 ))}
               </tbody>

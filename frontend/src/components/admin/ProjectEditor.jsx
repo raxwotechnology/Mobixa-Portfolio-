@@ -161,7 +161,7 @@ export function ProjectEditor({ initial }) {
             />
           </Field>
         </div>
-        <h3 className="mb-2 mt-6 text-sm font-semibold text-slate-700">Quick facts (max 8)</h3>
+        <h3 className="mb-2 mt-6 text-sm font-semibold text-stone-700">Quick facts (max 8)</h3>
         <ul className="flex flex-col gap-2">
           {facts.map((f, i) => (
             <li key={f._k} className="grid gap-2 sm:grid-cols-[200px_1fr_auto]">
@@ -216,7 +216,7 @@ export function ProjectEditor({ initial }) {
 
       <Card
         title="Key features"
-        action={<span className="text-sm text-slate-500">{features.length}/24 · drag to reorder</span>}
+        action={<span className="text-sm text-stone-500">{features.length}/24 · drag to reorder</span>}
       >
         <Sortable
           items={features}
@@ -233,7 +233,7 @@ export function ProjectEditor({ initial }) {
               setFeatures(features.map((x) => (x._k === f._k ? { ...x, ...patch } : x)));
             };
             return (
-              <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-3">
+              <div className="flex items-start gap-2 rounded-md border border-stone-200 bg-white p-3">
                 {handle}
                 <div className="grid flex-1 gap-2">
                   <input
@@ -285,20 +285,20 @@ export function ProjectEditor({ initial }) {
       <Card title="Tech stack">
         {cats.map((c) => (
           <div key={c} className="mb-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{c}</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500">{c}</p>
             <ul className="flex flex-wrap gap-2">
               {techs
                 .filter((t) => t.category === c)
                 .map((t) => (
                   <li
                     key={t.name}
-                    className="flex items-center gap-1 rounded-full bg-blue-50 py-1 pl-3 pr-1 text-sm font-medium text-blue-800"
+                    className="flex items-center gap-1 rounded-full bg-brand/10 py-1 pl-3 pr-1 text-sm font-medium text-brand-dark"
                   >
                     {t.name}
                     <button
                       type="button"
                       aria-label={`Remove ${t.name}`}
-                      className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-blue-100"
+                      className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-brand/15"
                       onClick={() => {
                         touch();
                         setTechs(techs.filter((x) => x.name !== t.name));
@@ -387,14 +387,14 @@ export function ProjectEditor({ initial }) {
       </Card>
 
       <Card title="Results (optional)">
-        <p className="mb-3 text-sm text-slate-500">
+        <p className="mb-3 text-sm text-stone-500">
           Only add real outcomes. The section stays hidden while this list is empty.
         </p>
         <ul className="flex flex-col gap-3">
           {outcomes.map((o, i) => (
             <li
               key={o._k}
-              className="grid gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-[1fr_2fr_auto]"
+              className="grid gap-2 rounded-md border border-stone-200 p-3 sm:grid-cols-[1fr_2fr_auto]"
             >
               <input
                 aria-label={`Result ${i + 1} title`}

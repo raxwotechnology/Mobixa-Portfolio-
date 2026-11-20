@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 export function Field({ label, hint, error, children, htmlFor }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-slate-700">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-stone-700">
         {label}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
+      {hint && !error && <p className="text-xs text-stone-500">{hint}</p>}
       {error && (
         <p role="alert" className="text-xs font-medium text-red-600">
           {error}
@@ -21,7 +21,7 @@ export function Card({ title, children, action }) {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm sm:p-6"
     >
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -38,7 +38,7 @@ export function PageHeader({ title, subtitle, action }) {
     <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div>
         <h1 className="font-display text-2xl font-bold sm:text-[28px]">{title}</h1>
-        {subtitle && <p className="mt-1 text-slate-600">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-stone-600">{subtitle}</p>}
       </div>
       {action}
     </header>
@@ -55,7 +55,7 @@ export function Spinner() {
 const STATUS = {
   published: "bg-emerald-100 text-emerald-800",
   draft: "bg-amber-100 text-amber-800",
-  hidden: "bg-slate-200 text-slate-700",
+  hidden: "bg-stone-200 text-stone-700",
 };
 export function StatusBadge({ status }) {
   return (

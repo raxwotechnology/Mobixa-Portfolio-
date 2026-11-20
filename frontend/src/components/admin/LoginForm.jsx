@@ -30,15 +30,15 @@ export function LoginForm({ dbReady }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0, x: shake ? [0, -10, 10, -6, 6, 0] : 0 }}
       transition={{ duration: shake ? 0.4 : 0.5 }}
-      className="w-full max-w-[400px] rounded-2xl border border-slate-200 bg-white p-8 shadow-xl"
+      className="w-full max-w-[400px] rounded-lg border border-stone-200 bg-white p-8 shadow-xl"
     >
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 font-display text-lg font-bold text-white">
+        <span className="flex h-10 w-10 items-center justify-center rounded-md bg-brand font-display text-lg font-bold text-white">
           M
         </span>
         <div>
           <h1 className="font-display text-xl font-bold leading-tight">Admin sign in</h1>
-          <p className="text-sm text-slate-500">Mobixa portfolio</p>
+          <p className="text-sm text-stone-500">Mobixa portfolio</p>
         </div>
       </div>
 

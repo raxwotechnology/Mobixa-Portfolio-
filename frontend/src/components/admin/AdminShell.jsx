@@ -47,7 +47,7 @@ export function AdminShell({ email, name, children }) {
   const sidebar = (
     <nav aria-label="Admin" className="flex h-full flex-col gap-1 p-4">
       <div className="mb-5 flex items-center gap-3 px-2 py-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 font-display font-bold text-white">
+        <span className="flex h-9 w-9 items-center justify-center rounded-md bg-brand font-display font-bold text-white">
           M
         </span>
         <span className="font-display font-bold">Mobixa Admin</span>
@@ -60,12 +60,12 @@ export function AdminShell({ email, name, children }) {
             to={n.href}
             onClick={() => setOpen(false)}
             aria-current={active ? "page" : undefined}
-            className={`relative flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-[15px] font-medium transition-colors ${active ? "text-blue-700" : "text-slate-600 hover:bg-slate-100"}`}
+            className={`relative flex min-h-[44px] items-center gap-3 rounded-md px-3 text-[15px] font-medium transition-colors ${active ? "text-brand-dark" : "text-stone-600 hover:bg-stone-100"}`}
           >
             {active && (
               <motion.span
                 layoutId="admin-nav-pill"
-                className="absolute inset-0 rounded-[10px] bg-blue-50"
+                className="absolute inset-0 rounded-md bg-brand/10"
                 transition={{ type: "spring", stiffness: 400, damping: 34 }}
               />
             )}
@@ -76,15 +76,15 @@ export function AdminShell({ email, name, children }) {
           </Link>
         );
       })}
-      <div className="mt-auto flex flex-col gap-2 border-t border-slate-200 pt-4">
+      <div className="mt-auto flex flex-col gap-2 border-t border-stone-200 pt-4">
         <Link to="/admin/preview" onClick={() => setOpen(false)} className="btn-admin-ghost">
           Preview with drafts
         </Link>
         <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost">
           View public site ↗
         </a>
-        <div className="px-1 pt-2 text-xs text-slate-500">
-          <p className="truncate font-medium text-slate-700">{name}</p>
+        <div className="px-1 pt-2 text-xs text-stone-500">
+          <p className="truncate font-medium text-stone-700">{name}</p>
           <p className="truncate">{email}</p>
         </div>
         <button type="button" onClick={logout} className="btn-admin-ghost">
@@ -95,11 +95,11 @@ export function AdminShell({ email, name, children }) {
   );
   return (
     <div className="lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className="sticky top-0 hidden h-screen border-r border-slate-200 bg-white lg:block">
+      <aside className="sticky top-0 hidden h-screen border-r border-stone-200 bg-white lg:block">
         {sidebar}
       </aside>
 
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 lg:hidden">
         <span className="font-display font-bold">Mobixa Admin</span>
         <button
           type="button"
@@ -114,7 +114,7 @@ export function AdminShell({ email, name, children }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-50 flex bg-slate-900/50 lg:hidden"
+            className="fixed inset-0 z-50 flex bg-stone-900/50 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

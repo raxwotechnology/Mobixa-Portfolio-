@@ -14,7 +14,7 @@ export default function PreviewPage() {
   if (!data) return <Spinner />;
   return (
     <div className="-m-4 sm:-m-8">
-      <div className="sticky top-0 z-[120] bg-amber-400 px-4 py-2 text-center text-sm font-semibold text-slate-900">
+      <div className="sticky top-0 z-[120] bg-amber-400 px-4 py-2 text-center text-sm font-semibold text-stone-900">
         Preview — includes draft media that visitors cannot see yet.
       </div>
       <div className="bg-ink-950 text-mist-100">

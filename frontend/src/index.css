@@ -59,35 +59,35 @@
   }
   /* Admin-side form controls */
   .field {
-    @apply min-h-[44px] w-full rounded-[10px] border border-slate-300 bg-white px-3 text-[15px] text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/25 disabled:cursor-not-allowed disabled:bg-slate-100;
+    @apply min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-3 text-[15px] text-stone-900 shadow-sm transition placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 disabled:cursor-not-allowed disabled:bg-stone-100;
   }
   textarea.field {
     @apply py-2.5;
   }
   .btn-admin {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-blue-600 px-5 text-[15px] font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-brand px-5 text-[15px] font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-admin-ghost {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-slate-300 bg-white px-4 text-[15px] font-medium text-slate-900 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-4 text-[15px] font-medium text-stone-900 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-admin-danger {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-red-300 bg-white px-4 text-[15px] font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-red-300 bg-white px-4 text-[15px] font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
 
 /* Admin is built light-first with slate/white utilities; remap them when dark. */
-html.dark .admin-root { background: #0b1120; color: #e2e8f0; }
-html.dark .admin-root .bg-white { background-color: #111a2e; }
-html.dark .admin-root .bg-slate-50, html.dark .admin-root .bg-slate-100 { background-color: #17223a; }
-html.dark .admin-root .bg-blue-50 { background-color: rgb(37 99 235 / 0.2); }
+html.dark .admin-root { background: #12110f; color: #ece8df; }
+html.dark .admin-root .bg-white { background-color: #1c1a17; }
+html.dark .admin-root .bg-stone-50, html.dark .admin-root .bg-stone-100 { background-color: #25221e; }
+html.dark .admin-root .bg-brand\/10 { background-color: rgb(201 68 27 / 0.2); }
 html.dark .admin-root .bg-red-50 { background-color: rgb(220 38 38 / 0.15); }
 html.dark .admin-root .bg-emerald-50 { background-color: rgb(16 185 129 / 0.15); }
 html.dark .admin-root .bg-amber-50 { background-color: rgb(245 158 11 / 0.15); }
-html.dark .admin-root .border-slate-200, html.dark .admin-root .border-slate-300 { border-color: #2a3858; }
-html.dark .admin-root .text-slate-900, html.dark .admin-root .text-slate-700 { color: #e2e8f0; }
-html.dark .admin-root .text-slate-600, html.dark .admin-root .text-slate-500 { color: #94a3b8; }
-html.dark .admin-root .text-blue-700, html.dark .admin-root .text-blue-800 { color: #93c5fd; }
+html.dark .admin-root .border-stone-200, html.dark .admin-root .border-stone-300 { border-color: #3b3731; }
+html.dark .admin-root .text-stone-900, html.dark .admin-root .text-stone-700 { color: #ece8df; }
+html.dark .admin-root .text-stone-600, html.dark .admin-root .text-stone-500 { color: #a39d90; }
+html.dark .admin-root .text-brand-dark, html.dark .admin-root .text-brand-dark { color: #ff9b73; }
 html.dark .admin-root .text-red-600, html.dark .admin-root .text-red-700, html.dark .admin-root .text-red-800 { color: #fca5a5; }
 html.dark .admin-root .text-emerald-800 { color: #6ee7b7; }
 html.dark .admin-root .text-amber-800, html.dark .admin-root .text-amber-900 { color: #fcd34d; }
-html.dark .admin-root .hover\:bg-slate-50:hover { background-color: #17223a; }
+html.dark .admin-root .hover\:bg-stone-50:hover { background-color: #25221e; }

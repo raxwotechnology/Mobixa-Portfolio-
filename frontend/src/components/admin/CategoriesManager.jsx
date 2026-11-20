@@ -87,7 +87,7 @@ export function CategoriesManager({ initial }) {
 
         <Card title={`All categories (${cats.length})`}>
           {cats.length === 0 ? (
-            <p className="text-slate-500">No categories yet.</p>
+            <p className="text-stone-500">No categories yet.</p>
           ) : (
             <Sortable
               items={cats}
@@ -95,7 +95,7 @@ export function CategoriesManager({ initial }) {
               onReorder={reorder}
               className="flex flex-col gap-2"
               render={(c, handle) => (
-                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5">
+                <div className="flex items-center gap-3 rounded-md border border-stone-200 bg-white p-2.5">
                   {handle}
                   {editing === c.id ? (
                     <form
@@ -121,7 +121,7 @@ export function CategoriesManager({ initial }) {
                   ) : (
                     <>
                       <span className="min-w-0 flex-1 truncate font-medium">{c.name}</span>
-                      <label className="flex items-center gap-2 text-sm text-slate-600">
+                      <label className="flex items-center gap-2 text-sm text-stone-600">
                         <input
                           type="checkbox"
                           className="h-4 w-4"
@@ -153,7 +153,7 @@ export function CategoriesManager({ initial }) {
       </div>
 
       <Modal open={!!deleting} title="Delete category?" onClose={() => setDeleting(null)}>
-        <p className="text-slate-600">
+        <p className="text-stone-600">
           “{deleting?.name}” will be removed. Categories that still contain media cannot be deleted; move that
           media first.
         </p>
