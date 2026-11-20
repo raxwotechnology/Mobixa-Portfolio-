@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
 import { optimizeImage } from "@/lib/media-utils";
 import { PlaceholderShot } from "./PlaceholderShot";
+import { PhoneMockup } from "./PhoneMockup";
 const EASE = [0.22, 1, 0.36, 1];
 const rise = (delay) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.8, delay, ease: EASE },
 });
-export function Hero({ project, featured }) {
+export function Hero({ project, featured, media = [] }) {
   const src = featured?.thumbnailUrl || (featured?.type === "image" ? featured.url : "");
   const tech = project.technologies.slice(0, 6).map((t) => t.name);
   return (
@@ -48,7 +49,8 @@ export function Hero({ project, featured }) {
       </div>
 
       <motion.div {...rise(0.6)} className="container-page relative pb-24">
-        <div className="relative mx-auto aspect-[16/9] max-w-[1000px] overflow-hidden rounded-2xl border border-ink-600 bg-ink-800 shadow-[0_30px_100px_-30px_rgba(16,185,129,0.45)]">
+        <div className="relative mx-auto max-w-[1000px]">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-ink-600 bg-ink-800 shadow-[0_30px_100px_-30px_rgba(16,185,129,0.45)]">
           {src ? (
             <img
               src={optimizeImage(src, 1600)}
@@ -68,8 +70,12 @@ export function Hero({ project, featured }) {
             </a>
           )}
         </div>
+        <div className="absolute -bottom-8 right-3 w-[24%] min-w-[96px] max-w-[190px] sm:-bottom-12 sm:right-8">
+          <PhoneMockup media={media} />
+        </div>
+        </div>
         {tech.length > 0 && (
-          <p className="mt-5 text-center font-mono text-[12px] uppercase tracking-[0.16em] text-mist-400">{tech.join("  ✦  ")}</p>
+          <p className="mt-16 text-center font-mono text-[12px] uppercase tracking-[0.16em] text-mist-400">{tech.join("  ✦  ")}</p>
         )}
       </motion.div>
     </section>

@@ -23,7 +23,7 @@ export function PortfolioPage({ content }) {
       <ScrollProgress />
       <Navbar title={project.title} liveUrl={project.liveUrl} hasResults={project.outcomes.length > 0} />
       <main id="main">
-        <Hero project={project} featured={featured} />
+        <Hero project={project} featured={featured} media={media} />
         <Overview project={project} />
         <Features features={project.features} />
         <Gallery media={media} categories={categories} />
