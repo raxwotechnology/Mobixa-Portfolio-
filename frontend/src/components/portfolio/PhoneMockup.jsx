@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { optimizeImage } from "@/lib/media-utils";
 
@@ -32,24 +32,53 @@ function DrawnScreen({ s }) {
   );
 }
 
-export function PhoneMockup({ media = [] }) {
+// The real site, rendered at phone width and scaled down to fit the frame.
+function LiveScreen({ url }) {
+  const box = useRef(null);
+  const [scale, setScale] = useState(0.5);
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / 390));
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="relative h-full w-full overflow-hidden bg-white">
+      <iframe
+        src={url}
+        title="Live preview of the website"
+        loading="lazy"
+        tabIndex={-1}
+        sandbox="allow-scripts allow-same-origin"
+        className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+        style={{ width: 390, height: `${100 / scale}%`, transform: `scale(${scale})` }}
+      />
+    </div>
+  );
+}
+
+export function PhoneMockup({ media = [], liveUrl }) {
   const shots = media
     .filter((m) => m.type === "image")
     .slice(0, 4)
     .map((m) => ({ src: optimizeImage(m.thumbnailUrl || m.url, 600), alt: m.altText || m.title || "" }));
+  const live = !shots.length && liveUrl;
   const count = shots.length || SCREENS.length;
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (live) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((v) => (v + 1) % count), 3200);
     return () => clearInterval(t);
-  }, [count]);
+  }, [count, live]);
 
   return (
     <div className="animate-float">
       <div className="relative aspect-[9/19] w-full rounded-[2rem] border-[3px] border-ink-600 bg-ink-950 p-[5px] shadow-[0_30px_80px_-20px_rgba(16,185,129,0.55)] sm:rounded-[2.4rem]">
         <span className="absolute left-1/2 top-2.5 z-10 h-[5px] w-1/4 -translate-x-1/2 rounded-full bg-ink-700" aria-hidden="true" />
         <div className="relative h-full overflow-hidden rounded-[1.6rem] bg-ink-800 sm:rounded-[2rem]">
+          {live ? (
+            <LiveScreen url={liveUrl} />
+          ) : (
           <AnimatePresence mode="wait">
             <motion.div
               key={i}
@@ -66,6 +95,7 @@ export function PhoneMockup({ media = [] }) {
               )}
             </motion.div>
           </AnimatePresence>
+          )}
         </div>
       </div>
     </div>
