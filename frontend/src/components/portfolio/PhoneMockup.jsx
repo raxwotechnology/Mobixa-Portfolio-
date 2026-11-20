@@ -25,7 +25,7 @@ export function PhoneMockup({ media = [] }) {
 
   return (
     <div className="animate-float">
-      <div className="relative aspect-[9/19] w-full rounded-[2rem] border-[3px] border-ink-600 bg-ink-950 p-[5px] shadow-[0_30px_80px_-20px_rgba(16,185,129,0.55)] sm:rounded-[2.4rem]">
+      <div className="relative aspect-[9/19] w-full rounded-[2rem] border-[3px] border-ink-600 bg-ink-950 p-[5px] shadow-[0_30px_80px_-20px_rgba(59,130,246,0.55)] sm:rounded-[2.4rem]">
         <span className="absolute left-1/2 top-2.5 z-10 h-[5px] w-1/4 -translate-x-1/2 rounded-full bg-ink-700" aria-hidden="true" />
         <div className="relative h-full overflow-hidden rounded-[1.6rem] bg-ink-800 sm:rounded-[2rem]">
           <AnimatePresence mode="wait">

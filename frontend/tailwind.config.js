@@ -14,7 +14,7 @@ const config = {
           600: v("ink-600"),
         },
         mist: { 100: v("mist-100"), 200: v("mist-200"), 400: v("mist-400") },
-        brand: { DEFAULT: "#10B981", soft: v("brand-soft"), dark: "#059669" },
+        brand: { DEFAULT: "#2563EB", soft: v("brand-soft"), dark: "#1D4ED8" },
       },
       fontFamily: {
         sans: ["'Outfit Variable'", "system-ui", "sans-serif"],

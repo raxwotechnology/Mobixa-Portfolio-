@@ -17,7 +17,7 @@ export function Hero({ project, featured, media = [] }) {
 
       <div className="container-page relative pb-12 pt-16 text-center sm:pt-24">
         <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-ink-600 bg-mist-100/[0.04] px-4 py-1.5 font-mono text-[12px] uppercase tracking-[0.16em] text-brand-soft">
-          <span className="h-2 w-2 rounded-full bg-brand shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
+          <span className="h-2 w-2 rounded-full bg-brand shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
           {project.eyebrow || "Case study"}
         </motion.span>
 
@@ -49,7 +49,7 @@ export function Hero({ project, featured, media = [] }) {
 
       <motion.div {...rise(0.6)} className="container-page relative pb-24">
         <div className="relative mx-auto max-w-[1000px]">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-ink-600 bg-ink-800 shadow-[0_30px_100px_-30px_rgba(16,185,129,0.45)]">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-ink-600 bg-ink-800 shadow-[0_30px_100px_-30px_rgba(59,130,246,0.45)]">
           {src ? (
             <img
               src={optimizeImage(src, 1600)}
@@ -63,7 +63,7 @@ export function Hero({ project, featured, media = [] }) {
           )}
           {featured?.type === "video" && (
             <a href="#gallery" aria-label={`Watch ${featured.title} in the gallery`} className="absolute inset-0 flex items-center justify-center bg-ink-950/30">
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand text-[#022c22]">
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand text-white">
                 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
               </span>
             </a>

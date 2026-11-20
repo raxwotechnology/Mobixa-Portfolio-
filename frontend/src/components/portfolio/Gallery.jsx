@@ -60,7 +60,7 @@ function Tile({ item, onOpen }) {
         )}
         {item.type === "video" && (
           <span
-            className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand/90 text-[#022c22] shadow-xl transition-transform group-hover:scale-110"
+            className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand/90 text-white shadow-xl transition-transform group-hover:scale-110"
             aria-hidden="true"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -123,7 +123,7 @@ export function Gallery({ media, categories }) {
                       aria-selected={active === t.id}
                       type="button"
                       onClick={() => setActive(t.id)}
-                      className={`relative rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active === t.id ? "border-transparent text-[#022c22]" : "border-ink-600 text-mist-200 hover:border-brand/60"}`}
+                      className={`relative rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active === t.id ? "border-transparent text-white" : "border-ink-600 text-mist-200 hover:border-brand/60"}`}
                     >
                       {active === t.id && (
                         <motion.span

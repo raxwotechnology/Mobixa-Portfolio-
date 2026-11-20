@@ -6,12 +6,12 @@
   /* Theme palette as RGB channels; html.light overrides. Default (no class) is dark. */
   :root {
     --ink-950: 2 6 23; --ink-900: 8 14 30; --ink-800: 15 23 42; --ink-700: 30 41 59; --ink-600: 51 65 85;
-    --mist-100: 248 250 252; --mist-200: 203 213 225; --mist-400: 148 163 184; --brand-soft: 52 211 153;
+    --mist-100: 248 250 252; --mist-200: 203 213 225; --mist-400: 148 163 184; --brand-soft: 96 165 250;
     color-scheme: dark;
   }
   html.light {
     --ink-950: 248 250 252; --ink-900: 255 255 255; --ink-800: 241 245 249; --ink-700: 226 232 240; --ink-600: 203 213 225;
-    --mist-100: 15 23 42; --mist-200: 51 65 85; --mist-400: 100 116 139; --brand-soft: 5 150 105;
+    --mist-100: 15 23 42; --mist-200: 51 65 85; --mist-400: 100 116 139; --brand-soft: 29 78 216;
     color-scheme: light;
   }
   html {
@@ -23,11 +23,11 @@
     @apply bg-ink-950 font-sans text-mist-100 antialiased;
   }
   ::selection {
-    background: #10b981;
-    color: #022c22;
+    background: #2563eb;
+    color: #fff;
   }
   :focus-visible {
-    outline: 2px solid #10b981;
+    outline: 2px solid #3b82f6;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -53,7 +53,7 @@
     @apply text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl;
   }
   .btn-primary {
-    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand px-7 font-semibold text-[#022c22] shadow-[0_0_24px_-4px_rgba(16,185,129,0.55)] transition hover:bg-brand-soft hover:shadow-[0_0_34px_-2px_rgba(16,185,129,0.75)];
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand px-7 font-semibold text-white shadow-[0_0_24px_-4px_rgba(59,130,246,0.55)] transition hover:bg-brand-soft hover:shadow-[0_0_34px_-2px_rgba(59,130,246,0.75)];
   }
   .btn-ghost {
     @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-ink-600 px-7 font-medium text-mist-100 transition hover:border-brand hover:text-brand-soft;
@@ -94,14 +94,14 @@
 html.dark .admin-root { background: #12110f; color: #ece8df; }
 html.dark .admin-root .bg-white { background-color: #1c1a17; }
 html.dark .admin-root .bg-stone-50, html.dark .admin-root .bg-stone-100 { background-color: #25221e; }
-html.dark .admin-root .bg-brand\/10 { background-color: rgb(16 185 129 / 0.2); }
+html.dark .admin-root .bg-brand\/10 { background-color: rgb(37 99 235 / 0.2); }
 html.dark .admin-root .bg-red-50 { background-color: rgb(220 38 38 / 0.15); }
 html.dark .admin-root .bg-emerald-50 { background-color: rgb(16 185 129 / 0.15); }
 html.dark .admin-root .bg-amber-50 { background-color: rgb(245 158 11 / 0.15); }
 html.dark .admin-root .border-stone-200, html.dark .admin-root .border-stone-300 { border-color: #3b3731; }
 html.dark .admin-root .text-stone-900, html.dark .admin-root .text-stone-700 { color: #ece8df; }
 html.dark .admin-root .text-stone-600, html.dark .admin-root .text-stone-500 { color: #a39d90; }
-html.dark .admin-root .text-brand-dark, html.dark .admin-root .text-brand-dark { color: #6ee7b7; }
+html.dark .admin-root .text-brand-dark, html.dark .admin-root .text-brand-dark { color: #93c5fd; }
 html.dark .admin-root .text-red-600, html.dark .admin-root .text-red-700, html.dark .admin-root .text-red-800 { color: #fca5a5; }
 html.dark .admin-root .text-emerald-800 { color: #6ee7b7; }
 html.dark .admin-root .text-amber-800, html.dark .admin-root .text-amber-900 { color: #fcd34d; }
