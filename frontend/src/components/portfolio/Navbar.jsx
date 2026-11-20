@@ -39,7 +39,7 @@ export function Navbar({ title, liveUrl, hasResults }) {
             whileHover={{ rotate: -8, scale: 1.08 }}
             className="h-9 w-9 rounded-lg object-contain"
           />
-          <span className="font-display text-2xl font-medium tracking-tight">{title}</span>
+          <span className="text-xl font-bold tracking-tight">{title}</span>
           <span className="hidden text-[13px] text-mist-400 sm:inline">Case study</span>
         </a>
 

@@ -23,7 +23,7 @@ function Tile({ item, onOpen }) {
         type="button"
         onClick={onOpen}
         aria-label={`${item.type === "video" ? "Play" : "View"} ${item.title}`}
-        className="group relative block aspect-[4/3] w-full overflow-hidden rounded-none border border-ink-700 bg-ink-800 text-left transition-colors hover:border-brand/60"
+        className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-ink-700 bg-ink-800 text-left transition-colors hover:border-brand/60"
       >
         {src ? (
           <img
@@ -52,7 +52,7 @@ function Tile({ item, onOpen }) {
         )}
         {item.type === "video" && (
           <span
-            className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand/90 text-white shadow-xl transition-transform group-hover:scale-110"
+            className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand/90 text-[#022c22] shadow-xl transition-transform group-hover:scale-110"
             aria-hidden="true"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -97,7 +97,7 @@ export function Gallery({ media, categories }) {
               {PLACEHOLDER_LABELS.map((l, i) => (
                 <Reveal key={l} delay={i * 0.06}>
                   <li className="list-none">
-                    <div className="aspect-[4/3] overflow-hidden rounded-none border border-ink-700">
+                    <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-ink-700">
                       <PlaceholderShot compact label={l} />
                     </div>
                     <p className="mt-2 text-sm text-mist-400">{l}</p>

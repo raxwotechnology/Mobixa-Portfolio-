@@ -14,12 +14,12 @@ const config = {
           600: v("ink-600"),
         },
         mist: { 100: v("mist-100"), 200: v("mist-200"), 400: v("mist-400") },
-        brand: { DEFAULT: "#C9441B", soft: v("brand-soft"), dark: "#A53514" },
+        brand: { DEFAULT: "#10B981", soft: v("brand-soft"), dark: "#059669" },
       },
       fontFamily: {
-        sans: ["'Inter Variable'", "Inter", "system-ui", "sans-serif"],
-        display: ["'Fraunces Variable'", "Georgia", "serif"],
-        mono: ["ui-monospace", "'SF Mono'", "Menlo", "Consolas", "monospace"],
+        sans: ["'Outfit Variable'", "system-ui", "sans-serif"],
+        display: ["'Outfit Variable'", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
       },
       keyframes: {
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },

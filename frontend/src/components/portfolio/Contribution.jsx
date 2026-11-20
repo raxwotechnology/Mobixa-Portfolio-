@@ -2,22 +2,22 @@ import { Reveal } from "./Reveal";
 export function Contribution({ items }) {
   if (!items.length) return null;
   return (
-    <section className="border-y border-ink-700 bg-ink-900">
-      <div className="container-page py-24">
-        <div className="sec-head"><p className="eyebrow">05 — My contribution</p></div>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+    <section className="container-page py-24">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <Reveal className="flex flex-col gap-3">
+          <p className="eyebrow">My contribution</p>
           <h2 className="h-section">What I built</h2>
-          <ul>
-            {items.map((t, i) => (
-              <Reveal key={`${t}-${i}`} y={12}>
-                <li className="flex gap-5 border-t border-ink-700 py-4 text-lg last:border-b">
-                  <span className="font-mono text-[13px] leading-[1.9] text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{t}</span>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        </Reveal>
+        <ul className="flex flex-col gap-3">
+          {items.map((t, i) => (
+            <Reveal key={`${t}-${i}`} delay={i * 0.05} y={14}>
+              <li className="glass flex items-center gap-4 px-5 py-4">
+                <span className="font-mono text-[12px] tracking-[0.14em] text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-mist-200">{t}</span>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
