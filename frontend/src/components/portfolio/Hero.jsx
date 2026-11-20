@@ -21,7 +21,7 @@ export function Hero({ project, featured }) {
           {project.eyebrow || "Case study"}
         </motion.span>
 
-        <motion.h1 {...rise(0.1)} className="mt-8 text-[clamp(64px,13vw,168px)] font-bold leading-[0.95] tracking-tighter">
+        <motion.h1 {...rise(0.1)} className="mt-8 text-[clamp(48px,14vw,168px)] font-bold leading-[0.95] tracking-tighter">
           {project.title}
           <span className="text-brand">.</span>
         </motion.h1>

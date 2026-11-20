@@ -111,7 +111,12 @@ export function Navbar({ title, liveUrl, hasResults }) {
                 >
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      // Close the menu first, then scroll; relying on the default hash jump loses to the menu collapsing.
+                      e.preventDefault();
+                      setOpen(false);
+                      setTimeout(() => document.querySelector(l.href)?.scrollIntoView({ behavior: "smooth" }), 50);
+                    }}
                     className="flex min-h-[48px] items-center rounded-lg px-3 text-lg text-mist-100 hover:bg-mist-100/5"
                   >
                     {l.label}

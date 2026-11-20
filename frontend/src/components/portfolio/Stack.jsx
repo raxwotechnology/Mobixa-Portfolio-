@@ -13,7 +13,7 @@ export function Stack({ technologies }) {
         <p className="eyebrow">Tech stack</p>
         <h2 className="h-section">Built with</h2>
       </Reveal>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from(groups.entries()).map(([cat, list], i) => (
           <Reveal key={cat} delay={i * 0.06}>
             <div className="glass h-full p-6">

@@ -7,7 +7,7 @@ export function Features({ features }) {
         <p className="eyebrow">Key features</p>
         <h2 className="h-section">What shoppers can do</h2>
       </Reveal>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {features.map((f, i) => (
           <Reveal key={`${f.title}-${i}`} delay={(i % 4) * 0.06} y={20}>
             <li className="glass group flex h-full flex-col gap-3 p-6 hover:-translate-y-1 hover:shadow-[0_0_30px_-8px_rgba(16,185,129,0.5)]">

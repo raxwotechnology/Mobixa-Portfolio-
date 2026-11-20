@@ -19,6 +19,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    overflow-x: clip;
     @apply bg-ink-950 font-sans text-mist-100 antialiased;
   }
   ::selection {

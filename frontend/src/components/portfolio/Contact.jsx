@@ -24,7 +24,7 @@ export function Contact({ settings, liveUrl }) {
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-2">
               {settings.contactEmail && (
-                <a href={`mailto:${settings.contactEmail}`} className="btn-primary">{settings.contactEmail}</a>
+                <a href={`mailto:${settings.contactEmail}`} className="btn-primary max-w-full break-all py-3 text-center">{settings.contactEmail}</a>
               )}
               {liveUrl && (
                 <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">Visit live site</a>
