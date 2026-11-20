@@ -1,13 +1,6 @@
-import type { CategoryDoc } from "@/models/Category";
-import type { MediaDoc } from "@/models/Media";
-import type { ProjectDoc } from "@/models/Project";
-import type { SettingsDoc } from "@/models/Settings";
-import type { ActivityDoc } from "@/models/ActivityLog";
-import type { ActivityDTO, CategoryDTO, MediaDTO, ProjectDTO, SettingsDTO } from "./types";
-import { DEFAULT_PROJECT, DEFAULT_SETTINGS } from "./defaults";
-import { embedUrl } from "./media-utils";
-
-export function toCategoryDTO(c: CategoryDoc): CategoryDTO {
+import { DEFAULT_PROJECT, DEFAULT_SETTINGS } from "./defaults.js";
+import { embedUrl } from "./media-utils.js";
+export function toCategoryDTO(c) {
   return {
     id: String(c._id),
     name: c.name,
@@ -16,8 +9,7 @@ export function toCategoryDTO(c: CategoryDoc): CategoryDTO {
     isVisible: c.isVisible !== false,
   };
 }
-
-export function toMediaDTO(m: MediaDoc, categoryNames: Map<string, string>): MediaDTO {
+export function toMediaDTO(m, categoryNames) {
   const categoryId = m.categoryId ? String(m.categoryId) : null;
   return {
     id: String(m._id),
@@ -29,10 +21,9 @@ export function toMediaDTO(m: MediaDoc, categoryNames: Map<string, string>): Med
     url: m.url,
     externalId: m.externalId ?? "",
     embedUrl: m.type === "video" ? embedUrl(m.source, m.externalId ?? "") : "",
-    publicId: m.publicId ?? "",
     thumbnailUrl: m.thumbnailUrl || (m.type === "image" ? m.url : ""),
     categoryId,
-    categoryName: categoryId ? categoryNames.get(categoryId) ?? "" : "",
+    categoryName: categoryId ? (categoryNames.get(categoryId) ?? "") : "",
     displayOrder: m.displayOrder ?? 0,
     isFeatured: Boolean(m.isFeatured),
     status: m.status,
@@ -40,10 +31,7 @@ export function toMediaDTO(m: MediaDoc, categoryNames: Map<string, string>): Med
     createdAt: new Date(m.createdAt).toISOString(),
   };
 }
-
-type Lean<T> = Partial<Omit<T, "_id">> | null | undefined;
-
-export function toProjectDTO(p: Lean<ProjectDoc>): ProjectDTO {
+export function toProjectDTO(p) {
   if (!p) return DEFAULT_PROJECT;
   const d = DEFAULT_PROJECT;
   return {
@@ -61,8 +49,7 @@ export function toProjectDTO(p: Lean<ProjectDoc>): ProjectDTO {
     outcomes: (p.outcomes ?? d.outcomes).map((o) => ({ title: o.title, description: o.description })),
   };
 }
-
-export function toSettingsDTO(s: Lean<SettingsDoc>): SettingsDTO {
+export function toSettingsDTO(s) {
   if (!s) return DEFAULT_SETTINGS;
   const d = DEFAULT_SETTINGS;
   return {
@@ -73,8 +60,7 @@ export function toSettingsDTO(s: Lean<SettingsDoc>): SettingsDTO {
     seoDescription: s.seoDescription || d.seoDescription,
   };
 }
-
-export function toActivityDTO(a: ActivityDoc): ActivityDTO {
+export function toActivityDTO(a) {
   return {
     id: String(a._id),
     adminEmail: a.adminEmail,

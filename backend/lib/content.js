@@ -1,25 +1,22 @@
-import { connectDb, hasDb } from "./db";
-import { Project } from "@/models/Project";
-import { Settings } from "@/models/Settings";
-import { Category } from "@/models/Category";
-import { Media } from "@/models/Media";
-import { toCategoryDTO, toMediaDTO, toProjectDTO, toSettingsDTO } from "./dto";
-import { DEFAULT_CATEGORIES, DEFAULT_PROJECT, DEFAULT_SETTINGS } from "./defaults";
-import type { PublicContent } from "./types";
-
-const fallback: PublicContent = {
+import { connectDb, hasDb } from "./db.js";
+import { Project } from "../models/Project.js";
+import { Settings } from "../models/Settings.js";
+import { Category } from "../models/Category.js";
+import { Media } from "../models/Media.js";
+import { toCategoryDTO, toMediaDTO, toProjectDTO, toSettingsDTO } from "./dto.js";
+import { DEFAULT_CATEGORIES, DEFAULT_PROJECT, DEFAULT_SETTINGS } from "./defaults.js";
+const fallback = {
   project: DEFAULT_PROJECT,
   settings: DEFAULT_SETTINGS,
   categories: DEFAULT_CATEGORIES,
   media: [],
   usingDefaults: true,
 };
-
 /**
  * Everything the public page needs. Only published media is returned unless includeDrafts is set
  * (used by the admin preview). Falls back to built-in sample content if the database is unavailable.
  */
-export async function getPublicContent(opts: { includeDrafts?: boolean } = {}): Promise<PublicContent> {
+export async function getPublicContent(opts = {}) {
   if (!hasDb()) return fallback;
   try {
     await connectDb();

@@ -1,9 +1,7 @@
-// Edge-safe session token helpers (used by middleware and server code).
+// Session token helpers.
 import { SignJWT, jwtVerify } from "jose";
-
 export const SESSION_COOKIE = "mobixa_admin";
 export const SESSION_SECONDS = 60 * 60 * 12; // 12 hours
-
 function secretKey() {
   const secret = process.env.AUTH_SECRET;
   if (!secret || secret.length < 32) {
@@ -11,14 +9,7 @@ function secretKey() {
   }
   return new TextEncoder().encode(secret);
 }
-
-export interface SessionPayload {
-  sub: string;
-  email: string;
-  tv: number;
-}
-
-export async function signSession(p: SessionPayload) {
+export async function signSession(p) {
   return new SignJWT({ email: p.email, tv: p.tv })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(p.sub)
@@ -26,8 +17,7 @@ export async function signSession(p: SessionPayload) {
     .setExpirationTime(`${SESSION_SECONDS}s`)
     .sign(secretKey());
 }
-
-export async function verifySession(token: string | undefined | null): Promise<SessionPayload | null> {
+export async function verifySession(token) {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });

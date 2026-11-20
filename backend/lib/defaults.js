@@ -1,9 +1,6 @@
-import type { CategoryDTO, ProjectDTO, SettingsDTO } from "./types";
-
 // Content shown until the admin saves their own. Also used when no database is configured,
 // so the public site always renders something useful.
-
-export const DEFAULT_PROJECT: ProjectDTO = {
+export const DEFAULT_PROJECT = {
   title: "Mobixa",
   subtitle: "Elevate your tech lifestyle.",
   eyebrow: "E-commerce web application · Full-stack build",
@@ -47,8 +44,7 @@ export const DEFAULT_PROJECT: ProjectDTO = {
   ],
   outcomes: [],
 };
-
-export const DEFAULT_SETTINGS: SettingsDTO = {
+export const DEFAULT_SETTINGS = {
   ownerName: "",
   contactEmail: "",
   socialLinks: [],
@@ -56,10 +52,8 @@ export const DEFAULT_SETTINGS: SettingsDTO = {
   seoDescription:
     "Case study of Mobixa, a full-stack e-commerce website for smartphones, laptops, audio and accessories, built with the MERN stack.",
 };
-
 export const DEFAULT_CATEGORY_NAMES = ["Home", "Products", "Cart", "Checkout", "Mobile"];
-
-export const DEFAULT_CATEGORIES: CategoryDTO[] = DEFAULT_CATEGORY_NAMES.map((name, i) => ({
+export const DEFAULT_CATEGORIES = DEFAULT_CATEGORY_NAMES.map((name, i) => ({
   id: `default-${i}`,
   name,
   slug: name.toLowerCase(),

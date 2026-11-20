@@ -1,25 +1,21 @@
-import { connectDb } from "./db";
-import { Project } from "@/models/Project";
-import { Settings } from "@/models/Settings";
-import { Category } from "@/models/Category";
-import { Media } from "@/models/Media";
-import { ActivityLog } from "@/models/ActivityLog";
-import { toActivityDTO, toCategoryDTO, toMediaDTO, toProjectDTO, toSettingsDTO } from "./dto";
-import type { ActivityDTO, CategoryDTO, DashboardStats, MediaDTO, ProjectDTO, SettingsDTO } from "./types";
-
-export async function listCategories(): Promise<CategoryDTO[]> {
+import { connectDb } from "./db.js";
+import { Project } from "../models/Project.js";
+import { Settings } from "../models/Settings.js";
+import { Category } from "../models/Category.js";
+import { Media } from "../models/Media.js";
+import { ActivityLog } from "../models/ActivityLog.js";
+import { toActivityDTO, toCategoryDTO, toMediaDTO, toProjectDTO, toSettingsDTO } from "./dto.js";
+export async function listCategories() {
   await connectDb();
   const cats = await Category.find().sort({ displayOrder: 1 }).lean();
   return cats.map(toCategoryDTO);
 }
-
-export async function categoryNameMap(): Promise<Map<string, string>> {
+export async function categoryNameMap() {
   await connectDb();
   const cats = await Category.find().lean();
   return new Map(cats.map((c) => [String(c._id), c.name]));
 }
-
-export async function listMedia(): Promise<MediaDTO[]> {
+export async function listMedia() {
   await connectDb();
   const [cats, media] = await Promise.all([
     Category.find().lean(),
@@ -28,24 +24,20 @@ export async function listMedia(): Promise<MediaDTO[]> {
   const names = new Map(cats.map((c) => [String(c._id), c.name]));
   return media.map((m) => toMediaDTO(m, names));
 }
-
-export async function getProjectForEdit(): Promise<ProjectDTO> {
+export async function getProjectForEdit() {
   await connectDb();
   return toProjectDTO(await Project.findOne({ slug: "mobixa" }).lean());
 }
-
-export async function getSettingsForEdit(): Promise<SettingsDTO> {
+export async function getSettingsForEdit() {
   await connectDb();
   return toSettingsDTO(await Settings.findOne({ key: "main" }).lean());
 }
-
-export async function listActivity(limit = 100): Promise<ActivityDTO[]> {
+export async function listActivity(limit = 100) {
   await connectDb();
   const rows = await ActivityLog.find().sort({ createdAt: -1 }).limit(limit).lean();
   return rows.map(toActivityDTO);
 }
-
-export async function getStats(): Promise<DashboardStats> {
+export async function getStats() {
   await connectDb();
   const [published, drafts, hidden, videos, categories, missingAlt] = await Promise.all([
     Media.countDocuments({ status: "published" }),

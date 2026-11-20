@@ -1,13 +1,5 @@
-import mongoose, { Schema, type Model } from "mongoose";
-import type { ProjectDTO } from "@/lib/types";
-
-export interface ProjectDoc extends ProjectDTO {
-  _id: mongoose.Types.ObjectId;
-  slug: string;
-  updatedAt: Date;
-}
-
-const ProjectSchema = new Schema<ProjectDoc>(
+import mongoose, { Schema } from "mongoose";
+const ProjectSchema = new Schema(
   {
     slug: { type: String, required: true, unique: true, default: "mobixa" },
     title: { type: String, required: true, trim: true },
@@ -23,8 +15,6 @@ const ProjectSchema = new Schema<ProjectDoc>(
     responsibilities: [String],
     outcomes: [{ _id: false, title: String, description: String }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
-
-export const Project: Model<ProjectDoc> =
-  mongoose.models.Project || mongoose.model<ProjectDoc>("Project", ProjectSchema);
+export const Project = mongoose.models.Project || mongoose.model("Project", ProjectSchema);

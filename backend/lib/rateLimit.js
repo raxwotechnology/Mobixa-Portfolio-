@@ -1,19 +1,16 @@
-import { LoginAttempt } from "@/models/LoginAttempt";
-
+import { LoginAttempt } from "../models/LoginAttempt.js";
 const MAX_FAILURES = 5;
 const WINDOW_MS = 10 * 60 * 1000;
 const BLOCK_MS = 15 * 60 * 1000;
-
 /** Returns seconds to wait if this client is blocked, otherwise 0. */
-export async function loginBlockedFor(key: string): Promise<number> {
+export async function loginBlockedFor(key) {
   const doc = await LoginAttempt.findOne({ key }).lean();
   if (doc?.blockedUntil && doc.blockedUntil.getTime() > Date.now()) {
     return Math.ceil((doc.blockedUntil.getTime() - Date.now()) / 1000);
   }
   return 0;
 }
-
-export async function recordLoginFailure(key: string): Promise<boolean> {
+export async function recordLoginFailure(key) {
   const now = Date.now();
   const doc = await LoginAttempt.findOne({ key });
   let count = 1;
@@ -32,11 +29,10 @@ export async function recordLoginFailure(key: string): Promise<boolean> {
       blockedUntil: blocked ? new Date(now + BLOCK_MS) : null,
       expiresAt: new Date(now + BLOCK_MS + WINDOW_MS),
     },
-    { upsert: true }
+    { upsert: true },
   );
   return blocked;
 }
-
-export async function clearLoginFailures(key: string) {
+export async function clearLoginFailures(key) {
   await LoginAttempt.deleteOne({ key });
 }
