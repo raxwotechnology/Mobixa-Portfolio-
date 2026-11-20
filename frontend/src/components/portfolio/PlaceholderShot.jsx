@@ -13,9 +13,9 @@ export function PlaceholderShot({ label, compact = false }) {
       </div>
       <div className={`flex flex-1 flex-col ${compact ? "gap-2 p-3" : "gap-4 p-5"}`}>
         {!compact && <div className="h-3 w-2/5 rounded bg-ink-700" />}
-        <div className="flex flex-1 flex-col justify-center gap-2.5 rounded-xl border border-brand/30 bg-brand/15 p-4">
-          <div className="h-3.5 w-3/5 rounded bg-white/50" />
-          <div className="h-2.5 w-2/5 rounded bg-white/25" />
+        <div className="flex flex-1 flex-col justify-center gap-2.5 border border-ink-600 bg-ink-700 p-4">
+          <div className="h-3.5 w-3/5 rounded bg-mist-100/40" />
+          <div className="h-2.5 w-2/5 rounded bg-mist-100/20" />
           {!compact && <div className="mt-2 h-8 w-28 rounded-lg bg-brand" />}
         </div>
         <div className="grid h-1/4 min-h-[28px] grid-cols-3 gap-2">

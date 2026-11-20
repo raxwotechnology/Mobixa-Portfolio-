@@ -28,7 +28,7 @@ export function Navbar({ title, liveUrl, hasResults }) {
     <motion.header
       animate={{ y: hidden ? "-100%" : 0 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "border-b border-ink-700/70 bg-ink-950/80 backdrop-blur-xl" : "border-b border-transparent"}`}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "border-b border-ink-700/70 bg-ink-950/90 backdrop-blur-md" : "border-b border-transparent"}`}
     >
       <div className="container-page flex h-[72px] items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5" aria-label={`${title} — back to top`}>
@@ -39,7 +39,7 @@ export function Navbar({ title, liveUrl, hasResults }) {
             whileHover={{ rotate: -8, scale: 1.08 }}
             className="h-9 w-9 rounded-lg object-contain"
           />
-          <span className="font-display text-xl font-bold">{title}</span>
+          <span className="font-display text-2xl font-medium tracking-tight">{title}</span>
           <span className="hidden text-[13px] text-mist-400 sm:inline">Case study</span>
         </a>
 

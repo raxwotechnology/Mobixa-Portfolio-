@@ -5,13 +5,13 @@
 @layer base {
   /* Theme palette as RGB channels; html.light overrides. Default (no class) is dark. */
   :root {
-    --ink-950: 10 14 26; --ink-900: 15 22 38; --ink-800: 17 24 39; --ink-700: 31 42 68; --ink-600: 42 56 88;
-    --mist-100: 234 240 255; --mist-200: 199 210 234; --mist-400: 163 175 200; --brand-soft: 127 176 255;
+    --ink-950: 17 16 14; --ink-900: 24 22 20; --ink-800: 32 30 27; --ink-700: 56 53 48; --ink-600: 90 86 80;
+    --mist-100: 240 236 228; --mist-200: 205 199 188; --mist-400: 150 144 134; --brand-soft: 255 122 77;
     color-scheme: dark;
   }
   html.light {
-    --ink-950: 247 249 252; --ink-900: 255 255 255; --ink-800: 241 245 249; --ink-700: 213 221 235; --ink-600: 184 196 218;
-    --mist-100: 15 22 38; --mist-200: 42 56 88; --mist-400: 91 103 129; --brand-soft: 37 99 235;
+    --ink-950: 244 241 234; --ink-900: 250 248 243; --ink-800: 236 232 222; --ink-700: 212 206 192; --ink-600: 160 152 138;
+    --mist-100: 24 22 20; --mist-200: 60 56 50; --mist-400: 105 99 89; --brand-soft: 190 58 24;
     color-scheme: light;
   }
   html {
@@ -22,11 +22,11 @@
     @apply bg-ink-950 font-sans text-mist-100 antialiased;
   }
   ::selection {
-    background: rgba(76, 141, 255, 0.35);
+    background: #c9441b;
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid #7fb0ff;
+    outline: 2px solid #c9441b;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -42,37 +42,20 @@
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
   .eyebrow {
-    @apply text-[13px] font-medium uppercase tracking-[0.14em] text-brand-soft;
+    @apply font-mono text-[12px] uppercase tracking-[0.18em] text-brand-soft;
   }
   .h-section {
-    @apply font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-[44px];
+    @apply font-display text-4xl font-medium leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl;
   }
   .btn-primary {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-brand px-6 font-semibold text-[#05101F] transition hover:bg-brand-soft hover:shadow-[0_8px_30px_-8px_rgba(76,141,255,0.8)];
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-brand px-7 font-medium text-white transition hover:bg-brand-dark;
   }
   .btn-ghost {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-ink-600 px-6 font-medium text-mist-100 transition hover:border-brand-soft hover:bg-mist-100/5;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-mist-100/30 px-7 font-medium text-mist-100 transition hover:bg-mist-100 hover:text-ink-950;
   }
-  .text-gradient {
-    background-image: linear-gradient(90deg, #7fb0ff, #4c8dff, #9ee7ff, #7fb0ff);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .grid-bg {
-    background-image: linear-gradient(rgba(76, 141, 255, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(76, 141, 255, 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-  }
-  .spotlight {
-    background: radial-gradient(
-      320px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(76, 141, 255, 0.18),
-      transparent 70%
-    );
+  /* Section header: number + rule, the editorial signature of the page */
+  .sec-head {
+    @apply mb-14 flex items-end justify-between gap-6 border-t border-mist-100/80 pt-4;
   }
   /* Admin-side form controls */
   .field {

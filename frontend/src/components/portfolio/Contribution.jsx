@@ -3,37 +3,21 @@ export function Contribution({ items }) {
   if (!items.length) return null;
   return (
     <section className="border-y border-ink-700 bg-ink-900">
-      <div className="container-page grid gap-12 py-24 lg:grid-cols-[1fr_1.2fr]">
-        <Reveal className="flex flex-col gap-3">
-          <p className="eyebrow">My contribution</p>
+      <div className="container-page py-24">
+        <div className="sec-head"><p className="eyebrow">05 — My contribution</p></div>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <h2 className="h-section">What I built</h2>
-        </Reveal>
-        <ul className="flex flex-col gap-3">
-          {items.map((t, i) => (
-            <Reveal key={`${t}-${i}`} delay={i * 0.06}>
-              <li className="flex items-start gap-4 rounded-xl border border-ink-700 bg-ink-800 px-5 py-4">
-                <span
-                  className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/20 text-brand-soft"
-                  aria-hidden="true"
-                >
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12l5 5 9-10" />
-                  </svg>
-                </span>
-                <span className="text-mist-200">{t}</span>
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+          <ul>
+            {items.map((t, i) => (
+              <Reveal key={`${t}-${i}`} y={12}>
+                <li className="flex gap-5 border-t border-ink-700 py-4 text-lg last:border-b">
+                  <span className="font-mono text-[13px] leading-[1.9] text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{t}</span>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

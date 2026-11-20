@@ -1,5 +1,4 @@
 import { ScrollProgress } from "./ScrollProgress";
-import { CursorGlow } from "./CursorGlow";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { Overview } from "./Overview";
@@ -17,12 +16,11 @@ export function PortfolioPage({ content }) {
     <>
       <a
         href="#main"
-        className="sr-only z-[200] rounded-lg bg-brand px-4 py-2 font-semibold text-[#05101F] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[200] rounded-lg bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
       <ScrollProgress />
-      <CursorGlow />
       <Navbar title={project.title} liveUrl={project.liveUrl} hasResults={project.outcomes.length > 0} />
       <main id="main">
         <Hero project={project} featured={featured} />
