@@ -4,7 +4,15 @@ import { optimizeImage } from "@/lib/media-utils";
 import { Reveal } from "./Reveal";
 import { Lightbox } from "./Lightbox";
 import { PlaceholderShot } from "./PlaceholderShot";
-const PLACEHOLDER_LABELS = ["Home", "Products", "Cart", "Checkout", "Mobile", "Product detail"];
+// Shown until real media is published from the admin panel (Pexels, free to use).
+const SAMPLE_PHOTOS = [
+  { label: "Our store", src: "/photos/store.jpg" },
+  { label: "Android flagships", src: "/photos/phones-lineup.jpg" },
+  { label: "Premium iPhones", src: "/photos/phone-dark.jpg" },
+  { label: "Easy checkout", src: "/photos/phone-cart.jpg" },
+  { label: "On display", src: "/photos/phone-display.jpg" },
+  { label: "Tap to pay", src: "/photos/phone-pay.jpg" },
+];
 function tileSrc(m) {
   if (m.thumbnailUrl) return optimizeImage(m.thumbnailUrl, 700);
   return m.type === "image" ? optimizeImage(m.url, 700) : "";
@@ -92,23 +100,17 @@ export function Gallery({ media, categories }) {
         </Reveal>
 
         {media.length === 0 ? (
-          <>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {PLACEHOLDER_LABELS.map((l, i) => (
-                <Reveal key={l} delay={i * 0.06}>
-                  <li className="list-none">
-                    <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-ink-700">
-                      <PlaceholderShot compact label={l} />
-                    </div>
-                    <p className="mt-2 text-sm text-mist-400">{l}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-mist-400">
-              Screenshots and videos will appear here once they are published from the admin panel.
-            </p>
-          </>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SAMPLE_PHOTOS.map((p, i) => (
+              <Reveal key={p.src} delay={i * 0.06}>
+                <li className="group relative aspect-[4/3] list-none overflow-hidden rounded-2xl border border-ink-700 bg-ink-800">
+                  <img src={p.src} alt={p.label} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-transparent to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 p-4 font-medium text-white">{p.label}</span>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
         ) : (
           <>
             {tabs.length > 2 && (
@@ -121,7 +123,7 @@ export function Gallery({ media, categories }) {
                       aria-selected={active === t.id}
                       type="button"
                       onClick={() => setActive(t.id)}
-                      className={`relative rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active === t.id ? "border-transparent text-white" : "border-ink-600 text-mist-200 hover:border-brand/60"}`}
+                      className={`relative rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active === t.id ? "border-transparent text-[#022c22]" : "border-ink-600 text-mist-200 hover:border-brand/60"}`}
                     >
                       {active === t.id && (
                         <motion.span
