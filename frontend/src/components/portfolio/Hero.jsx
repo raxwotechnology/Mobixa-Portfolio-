@@ -59,7 +59,7 @@ export function Hero({ project, featured, media = [] }) {
               decoding="async"
             />
           ) : (
-            <img src="/shots/desktop.png" alt="Mobixa storefront home page" className="h-full w-full object-cover object-top" loading="eager" decoding="async" />
+            <img src="/photos/store.jpg" alt="Phone store interior with devices on display" className="h-full w-full object-cover object-top" loading="eager" decoding="async" />
           )}
           {featured?.type === "video" && (
             <a href="#gallery" aria-label={`Watch ${featured.title} in the gallery`} className="absolute inset-0 flex items-center justify-center bg-ink-950/30">
@@ -70,7 +70,7 @@ export function Hero({ project, featured, media = [] }) {
           )}
         </div>
         <div className="absolute -bottom-8 right-3 w-[24%] min-w-[96px] max-w-[190px] sm:-bottom-12 sm:right-8">
-          <PhoneMockup media={media} liveUrl={project.liveUrl} />
+          <PhoneMockup media={media} />
         </div>
         </div>
         {tech.length > 0 && (

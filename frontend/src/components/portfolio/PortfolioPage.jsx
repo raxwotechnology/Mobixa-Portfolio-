@@ -2,6 +2,7 @@ import { ScrollProgress } from "./ScrollProgress";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { Overview } from "./Overview";
+import { PhotoStrip } from "./PhotoStrip";
 import { Features } from "./Features";
 import { Gallery } from "./Gallery";
 import { Stack } from "./Stack";
@@ -25,6 +26,7 @@ export function PortfolioPage({ content }) {
       <main id="main">
         <Hero project={project} featured={featured} media={media} />
         <Overview project={project} />
+        <PhotoStrip />
         <Features features={project.features} />
         <Gallery media={media} categories={categories} />
         <Stack technologies={project.technologies} />
