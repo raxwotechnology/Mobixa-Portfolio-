@@ -22,6 +22,8 @@ const config = {
         mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
       },
       keyframes: {
+        orbit: { to: { transform: "rotate(360deg)" } },
+        "orbit-rev": { to: { transform: "rotate(-360deg)" } },
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
         float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-14px)" } },
         orb: {
@@ -31,6 +33,8 @@ const config = {
         shimmer: { "0%": { backgroundPosition: "0% 50%" }, "100%": { backgroundPosition: "200% 50%" } },
       },
       animation: {
+        orbit: "orbit 45s linear infinite",
+        "orbit-rev": "orbit-rev 45s linear infinite",
         marquee: "marquee 28s linear infinite",
         float: "float 6s ease-in-out infinite",
         orb: "orb 14s ease-in-out infinite",
