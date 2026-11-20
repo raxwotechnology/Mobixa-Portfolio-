@@ -32,13 +32,13 @@ export function Navbar({ title, liveUrl, hasResults }) {
     >
       <div className="container-page flex h-[72px] items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5" aria-label={`${title} — back to top`}>
-          <motion.span
+          <motion.img
+            src="/logo.jpg"
+            alt=""
             aria-hidden="true"
             whileHover={{ rotate: -8, scale: 1.08 }}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand font-display font-bold text-[#05101F]"
-          >
-            {title.slice(0, 1).toUpperCase()}
-          </motion.span>
+            className="h-9 w-9 rounded-lg object-contain"
+          />
           <span className="font-display text-xl font-bold">{title}</span>
           <span className="hidden text-[13px] text-mist-400 sm:inline">Case study</span>
         </a>
