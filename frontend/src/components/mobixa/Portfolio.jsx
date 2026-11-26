@@ -101,11 +101,11 @@ function Phone({ shot, label, className = 'w-52' }) {
 
 function SectionTitle({ id, kicker, title, sub, light = false }) {
   return (
-    <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+    <Reveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
       <div id={id} className="scroll-mt-24" />
       <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-sky-200' : 'bg-blue-50 text-blue-700'}`}>{kicker}</span>
-      <h2 className={`mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight md:text-5xl ${light ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
-      {sub && <p className={`mt-4 text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p>}
+      <h2 className={`mt-4 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl lg:text-5xl ${light ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
+      {sub && <p className={`mt-3 text-sm sm:text-base md:text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p>}
     </Reveal>
   );
 }
@@ -143,7 +143,7 @@ function Header() {
       <div className={`${WRAP} flex h-[68px] items-center justify-between`}>
         <a href="#top" className="flex items-center gap-2.5">
           <img src={BRAND.icon} alt="Mobixa" className="h-9 w-9 rounded-xl bg-white object-contain p-0.5" />
-          <span className={`text-xl font-extrabold tracking-tight transition-colors ${solid ? 'text-slate-900' : 'text-white'}`}>Mobixa</span>
+          <span className={`text-xl font-bold tracking-tight transition-colors ${solid ? 'text-slate-900' : 'text-white'}`}>Mobixa</span>
         </a>
         <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV.map(([id, label]) => (
@@ -201,15 +201,15 @@ function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-20 h-[380px] w-[380px] animate-orb rounded-full bg-sky-400/30 blur-[100px] motion-reduce:animate-none" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-60 h-[420px] w-[420px] animate-orb rounded-full bg-blue-400/30 blur-[110px] [animation-delay:-7s] motion-reduce:animate-none" />
 
-      <div className={`${WRAP} relative grid items-center gap-14 pb-28 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-20`}>
+      <div className={`${WRAP} relative grid items-center gap-10 pb-24 pt-10 md:gap-14 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-20`}>
         <div>
           <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
             A product of {BRAND.company}
           </motion.span>
-          <motion.h1 {...rise(0.1)} className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl xl:text-7xl">{hero.headline}</motion.h1>
-          <motion.p {...rise(0.25)} className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">{hero.sub}</motion.p>
-          <motion.div {...rise(0.35)} className="mt-6 flex h-10 items-center gap-3 text-lg font-bold">
+          <motion.h1 {...rise(0.1)} className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl xl:text-6xl">{hero.headline}</motion.h1>
+          <motion.p {...rise(0.25)} className="mt-5 max-w-xl text-sm leading-relaxed text-blue-100/90 sm:text-base md:text-lg">{hero.sub}</motion.p>
+          <motion.div {...rise(0.35)} className="mt-5 flex h-10 items-center gap-3 text-sm font-bold sm:text-base md:text-lg">
             <span className="text-blue-200">Built for</span>
             <span className="relative inline-block h-10 w-44 overflow-hidden">
               <AnimatePresence mode="wait">
@@ -219,10 +219,10 @@ function Hero() {
             </span>
           </motion.div>
           <motion.div {...rise(0.45)} className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="group rounded-full bg-white px-8 py-4 text-base font-bold text-blue-700 shadow-xl shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-2xl">
+            <a href="#contact" className="group rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 sm:px-8 sm:py-4 sm:text-base shadow-xl shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-2xl">
               Book a free demo <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </a>
-            <a href="#features" className="rounded-full border-2 border-white/40 px-8 py-4 text-base font-bold transition hover:bg-white/10">See what it does</a>
+            <a href="#features" className="rounded-full border-2 border-white/40 px-6 py-3 text-sm font-bold sm:px-8 sm:py-4 sm:text-base transition hover:bg-white/10">See what it does</a>
           </motion.div>
           <motion.ul {...rise(0.55)} className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-blue-100">
             {['Free setup & training', 'Works on any device', 'Made in Sri Lanka'].map((t) => <li key={t}>✓ {t}</li>)}
@@ -237,7 +237,7 @@ function Hero() {
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1 }}
             className="absolute -left-2 top-6 hidden rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-xl sm:block">
             <div className="text-xs font-semibold text-slate-400">Today's sales</div>
-            <div className="text-xl font-extrabold text-blue-700">LKR 192,500</div>
+            <div className="text-xl font-bold text-blue-700">LKR 192,500</div>
           </motion.div>
         </motion.div>
       </div>
@@ -287,16 +287,16 @@ function Overview() {
   const ring = (n) => (step === n ? 'border-blue-500 shadow-[0_0_0_4px_rgba(59,130,246,0.15)]' : 'border-blue-100');
 
   return (
-    <section data-section="overview" className={`${WRAP} py-20`}>
+    <section data-section="overview" className={`${WRAP} py-14 md:py-20`}>
       <SectionTitle id="overview" kicker="Overview" title={<>Mobixa by <span className="text-blue-600">{BRAND.company}</span></>}
         sub="Built with real mobile shop owners. Everything your shop does every day, in one place." />
 
       <div className="mb-16 grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map(([e, n, l], i) => (
           <Reveal key={l} delay={i * 0.08}>
-            <div className="group h-full rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 p-6 text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-1.5">
-              <div className="text-3xl transition group-hover:scale-110">{e}</div>
-              <div className="mt-3 text-4xl font-extrabold tracking-tight"><Counter value={n} /></div>
+            <div className="group h-full rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 p-4 text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-1.5 md:p-6">
+              <div className="text-2xl transition md:text-3xl group-hover:scale-110">{e}</div>
+              <div className="mt-3 text-2xl font-bold tracking-tight md:text-4xl"><Counter value={n} /></div>
               <div className="mt-1 text-sm text-blue-100">{l}</div>
             </div>
           </Reveal>
@@ -306,7 +306,7 @@ function Overview() {
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <Card className="h-full p-6 md:p-8">
-            <h3 className="mb-5 text-2xl font-extrabold">Complete a sale in 3 steps</h3>
+            <h3 className="mb-5 text-xl font-bold md:text-2xl">Complete a sale in 3 steps</h3>
             <div className="space-y-3">
               {steps.map(([e, t, d], i) => (
                 <button type="button" key={t} onClick={() => setStep(i)}
@@ -379,7 +379,7 @@ function Features() {
   if (!role) return null;
 
   return (
-    <section data-section="features" className="bg-gradient-to-b from-blue-50 to-white py-20">
+    <section data-section="features" className="bg-gradient-to-b from-blue-50 to-white py-14 md:py-20">
       <div className={WRAP}>
         <SectionTitle id="features" kicker="Features by user role" title="Every user gets their own screen"
           sub="Pick a role to see what they can do, step by step, with real screenshots on PC, tablet and mobile." />
@@ -398,7 +398,7 @@ function Features() {
 
         <AnimatePresence mode="wait">
           <motion.p key={role.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="mx-auto mb-6 max-w-2xl text-center text-xl font-semibold text-slate-700">{role.emoji} {role.intro}</motion.p>
+            className="mx-auto mb-6 max-w-2xl text-center text-base font-semibold text-slate-700 md:text-xl">{role.emoji} {role.intro}</motion.p>
         </AnimatePresence>
 
         <div className="mb-10 flex justify-center gap-2">
@@ -415,13 +415,13 @@ function Features() {
             const label = `${role.name} — ${m.title}`;
             return (
               <motion.div key={`${role.id}-${m.shot}`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7, ease: EASE }}>
-                <Card className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-2">
+                <Card className="grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2">
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
                     <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-sky-50 text-4xl">{m.emoji}</div>
-                    <h3 className="text-3xl font-extrabold tracking-tight">{m.title}</h3>
-                    <p className="mt-2 text-lg text-slate-600">{m.desc}</p>
+                    <h3 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">{m.title}</h3>
+                    <p className="mt-2 text-sm text-slate-600 sm:text-base md:text-lg">{m.desc}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {m.subtopics.map((s) => <span key={s} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">✓ {s}</span>)}
+                      {m.subtopics.map((s) => <span key={s} className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 sm:text-xs">✓ {s}</span>)}
                     </div>
                     <div className="mt-7">
                       <div className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">How to use</div>
@@ -429,7 +429,7 @@ function Features() {
                         {m.steps.map((s, i) => (
                           <li key={s} className="relative">
                             <span className="absolute -left-[37px] flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white ring-4 ring-white">{i + 1}</span>
-                            <span className="text-slate-700">{s}</span>
+                            <span className="text-sm text-slate-700 sm:text-base">{s}</span>
                           </li>
                         ))}
                       </ol>
@@ -460,7 +460,7 @@ function Videos() {
   const added = useKind('video');
   const videos = added.length ? added : VIDEOS;
   return (
-    <section data-section="videos" className={`${WRAP} py-20`}>
+    <section data-section="videos" className={`${WRAP} py-14 md:py-20`}>
       <SectionTitle id="videos" kicker="Feature videos" title="Watch it work, one feature at a time" />
       <div className="space-y-8">
         {videos.map((v, idx) => (
@@ -471,12 +471,12 @@ function Videos() {
               </div>
               <div>
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold tracking-widest text-blue-700">VIDEO {idx + 1}</span>
-                <h3 className="mt-3 text-3xl font-extrabold tracking-tight">{v.title}</h3>
+                <h3 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">{v.title}</h3>
                 <div className="mt-5 space-y-3">
                   {v.steps.map((s, i) => (
                     <div key={s} className="flex items-start gap-3 rounded-2xl bg-blue-50/70 p-3">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">{i + 1}</span>
-                      <span className="pt-0.5 text-slate-700">{s}</span>
+                      <span className="pt-0.5 text-sm text-slate-700 sm:text-base">{s}</span>
                     </div>
                   ))}
                 </div>
@@ -517,13 +517,13 @@ function Pricing() {
           {plans.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
               <div className={`relative flex h-full flex-col rounded-3xl p-7 transition hover:-translate-y-2 ${p.popular ? 'bg-white text-slate-900 shadow-[0_20px_60px_-10px_rgba(56,189,248,0.55)] lg:-mt-4 lg:pb-11' : 'bg-white/[0.06] ring-1 ring-white/15 backdrop-blur'}`}>
-                {p.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-400 to-blue-600 px-4 py-1 text-xs font-extrabold tracking-wide text-white">⭐ MOST POPULAR</span>}
+                {p.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-400 to-blue-600 px-4 py-1 text-xs font-bold tracking-wide text-white">⭐ MOST POPULAR</span>}
                 <div className="text-3xl">{p.emoji}</div>
-                <h3 className="mt-2 text-2xl font-extrabold">{p.name}</h3>
+                <h3 className="mt-2 text-xl font-bold md:text-2xl">{p.name}</h3>
                 <p className={`text-sm ${p.popular ? 'text-slate-500' : 'text-blue-100/70'}`}>{p.for}</p>
                 <div className="mt-5 overflow-hidden">
                   <AnimatePresence mode="wait">
-                    <motion.div key={cur} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.25 }} className="text-3xl font-extrabold tracking-tight">{price(p)}</motion.div>
+                    <motion.div key={cur} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.25 }} className="text-2xl font-bold tracking-tight md:text-3xl">{price(p)}</motion.div>
                   </AnimatePresence>
                 </div>
                 {p[cur] != null && <div className={`text-sm ${p.popular ? 'text-slate-500' : 'text-blue-100/70'}`}>per month</div>}
@@ -540,7 +540,7 @@ function Pricing() {
           ))}
         </div>
 
-        <h3 className="mb-6 mt-24 text-center text-3xl font-extrabold tracking-tight">Compare plans</h3>
+        <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight md:mt-24 md:text-3xl">Compare plans</h3>
         <Reveal>
           <div className="overflow-x-auto rounded-3xl bg-white/[0.06] ring-1 ring-white/15 backdrop-blur">
             <table className="w-full min-w-[680px] text-sm">
@@ -578,7 +578,7 @@ function Feedback() {
   const testimonials = addedT.length ? addedT : TESTIMONIALS;
   const voices = addedV.length ? addedV : VOICE_VIDEOS;
   return (
-    <section data-section="feedback" className={`${WRAP} py-24`}>
+    <section data-section="feedback" className={`${WRAP} py-16 md:py-24`}>
       <SectionTitle id="feedback" kicker="Client feedback" title="What shop owners say" />
       <div className="grid gap-6 md:grid-cols-3">
         {testimonials.map((t, i) => (
@@ -586,7 +586,7 @@ function Feedback() {
             <Card className="relative h-full overflow-hidden p-7 transition hover:-translate-y-1.5">
               <span aria-hidden="true" className="absolute -right-2 -top-6 text-[110px] font-black leading-none text-blue-50">”</span>
               <div className="relative text-lg tracking-widest text-amber-400">{'★'.repeat(t.rating)}</div>
-              <p className="relative mt-4 text-lg leading-relaxed text-slate-700">“{t.text}”</p>
+              <p className="relative mt-4 text-sm leading-relaxed text-slate-700 sm:text-base md:text-lg">“{t.text}”</p>
               <div className="relative mt-6 flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 font-bold text-white">{t.name[0]}</span>
                 <div><div className="font-bold">{t.name}</div><div className="text-sm text-slate-500">{t.shop}</div></div>
@@ -595,7 +595,7 @@ function Feedback() {
           </Reveal>
         ))}
       </div>
-      <h3 className="mb-8 mt-20 text-center text-3xl font-extrabold tracking-tight">In their own voice</h3>
+      <h3 className="mb-8 mt-14 text-center text-2xl font-bold tracking-tight md:mt-20 md:text-3xl">In their own voice</h3>
       <div className="grid gap-6 md:grid-cols-3">
         {voices.map((v, i) => (
           <Reveal key={v.id ?? v.file} delay={i * 0.1}>
@@ -615,7 +615,7 @@ function Feedback() {
 function WhyUs() {
   const why = useSection('why', WHY_US);
   return (
-    <section className="bg-blue-50 py-24">
+    <section className="bg-blue-50 py-16 md:py-24">
       <div className={WRAP}>
         <SectionTitle kicker="Why choose us" title="Why shops choose Mobixa" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -623,8 +623,8 @@ function WhyUs() {
             <Reveal key={t} delay={(i % 4) * 0.08}>
               <div className="group h-full rounded-3xl border border-blue-100 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl hover:shadow-blue-600/15">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-2xl shadow-lg shadow-blue-600/30 transition group-hover:rotate-6 group-hover:scale-110">{e}</div>
-                <h3 className="mt-4 text-xl font-extrabold tracking-tight">{t}</h3>
-                <p className="mt-1.5 text-slate-600">{d}</p>
+                <h3 className="mt-4 text-base font-bold tracking-tight md:text-xl">{t}</h3>
+                <p className="mt-1.5 text-sm text-slate-600 md:text-base">{d}</p>
               </div>
             </Reveal>
           ))}
@@ -653,7 +653,7 @@ function Gallery() {
   }, [zoom]);
 
   return (
-    <section data-section="gallery" className={`${WRAP} py-24`}>
+    <section data-section="gallery" className={`${WRAP} py-16 md:py-24`}>
       <SectionTitle id="gallery" kicker="Gallery" title="The system & the shops using it" />
       <div className="mb-10 flex justify-center gap-2">
         {[['all', '🌟 All'], ['system', '💻 System'], ['shop', '🏪 In shops']].map(([f, l]) => (
@@ -695,14 +695,14 @@ function Gallery() {
 function Stack() {
   const stack = useSection('stack', STACK);
   return (
-    <section data-section="stack" className="bg-gradient-to-b from-white to-blue-50 py-24">
+    <section data-section="stack" className="bg-gradient-to-b from-white to-blue-50 py-16 md:py-24">
       <div className={WRAP}>
         <SectionTitle id="stack" kicker="Tech stack" title="Modern, fast and reliable" sub="Hosted on trusted cloud servers with daily backups." />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {stack.map((s, i) => (
             <Reveal key={s.group} delay={i * 0.08}>
               <Card className="h-full p-6">
-                <h3 className="mb-4 text-lg font-extrabold text-blue-800">{s.group}</h3>
+                <h3 className="mb-4 text-base font-bold text-blue-800 md:text-lg">{s.group}</h3>
                 <div className="grid grid-cols-2 gap-3">
                   {s.items.map(([e, n]) => (
                     <motion.div whileHover={{ y: -4, scale: 1.04 }} key={n} className="flex cursor-default flex-col items-center gap-1 rounded-2xl bg-blue-50 p-4 text-center">
@@ -727,15 +727,15 @@ function About() {
   const about = useSection('about', RAXWO);
   const websites = about.websites.map((w, i) => ({ images: RAXWO.websites[i]?.images ?? [], ...w }));
   return (
-    <section data-section="about" className={`${WRAP} py-24`}>
+    <section data-section="about" className={`${WRAP} py-16 md:py-24`}>
       <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={about.about} />
       <div className="mb-16 grid gap-5 md:grid-cols-3">
         {about.values.map(([e, t, d], i) => (
           <Reveal key={t} delay={i * 0.1}>
             <div className="h-full rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 p-7 text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-1.5">
               <div className="text-4xl">{e}</div>
-              <h3 className="mt-3 text-2xl font-extrabold">{t}</h3>
-              <p className="mt-1.5 text-blue-100">{d}</p>
+              <h3 className="mt-3 text-xl font-bold md:text-2xl">{t}</h3>
+              <p className="mt-1.5 text-sm text-blue-100 md:text-base">{d}</p>
             </div>
           </Reveal>
         ))}
@@ -745,7 +745,7 @@ function About() {
           <Reveal key={w.name} delay={i * 0.1}>
             <Card className="p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-extrabold">🌐 {w.name}</h3>
+                <h3 className="text-lg font-bold">🌐 {w.name}</h3>
                 {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="rounded-full bg-blue-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-blue-700">Visit ↗</a>}
               </div>
               <div className="overflow-hidden rounded-xl border border-blue-100">
@@ -783,14 +783,14 @@ function Contact() {
 
   const input = 'mt-1.5 w-full rounded-xl border-2 border-blue-100 bg-blue-50/40 px-4 py-3 outline-none transition focus:border-blue-500 focus:bg-white focus:shadow-[0_0_0_4px_rgba(59,130,246,0.12)]';
   return (
-    <section data-section="contact" className="bg-gradient-to-b from-blue-50 to-white py-24">
+    <section data-section="contact" className="bg-gradient-to-b from-blue-50 to-white py-16 md:py-24">
       <div className={`${WRAP} grid gap-8 lg:grid-cols-[1fr_1.3fr]`}>
         <Reveal>
           <div id="contact" className="relative h-full scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 p-8 text-white shadow-2xl shadow-blue-700/30 md:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-300/30 blur-3xl" />
             <span className="relative inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em]">Contact us</span>
-            <h2 className="relative mt-5 text-4xl font-extrabold leading-tight tracking-tight">Book your free demo</h2>
-            <p className="relative mt-3 text-blue-100">Tell us about your shop. We will show you Mobixa live and set it up for you.</p>
+            <h2 className="relative mt-4 text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-4xl">Book your free demo</h2>
+            <p className="relative mt-3 text-sm text-blue-100 md:text-base">Tell us about your shop. We will show you Mobixa live and set it up for you.</p>
             <div className="relative mt-8 space-y-3">
               {[['💬', 'WhatsApp', BRAND.phone, `https://wa.me/${BRAND.whatsapp}`], ['✉️', 'Email', BRAND.email, `mailto:${BRAND.email}`], ['📍', 'Location', BRAND.address, null]].map(([e, k, v, href]) => (
                 <div key={k} className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 backdrop-blur transition hover:bg-white/20">
@@ -806,7 +806,7 @@ function Contact() {
             {sent ? (
               <div className="py-16 text-center">
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} className="text-6xl">🎉</motion.div>
-                <h3 className="mt-4 text-3xl font-extrabold">Thank you!</h3>
+                <h3 className="mt-4 text-2xl font-bold md:text-3xl">Thank you!</h3>
                 <p className="mt-2 text-slate-500">Send the WhatsApp message that just opened and our team will reply soon.</p>
                 <button type="button" onClick={() => setSent(false)} className="mt-6 font-bold text-blue-600">Send another →</button>
               </div>
@@ -841,7 +841,7 @@ function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <img src={BRAND.icon} alt="" className="h-10 w-10 rounded-xl bg-white object-contain p-0.5" />
-            <span className="text-2xl font-extrabold text-white">Mobixa</span>
+            <span className="text-2xl font-bold text-white">Mobixa</span>
           </div>
           <p className="mt-4 text-sm">{BRAND.tagline}</p>
           <p className="mt-2 text-sm">A product of {BRAND.company}</p>
