@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
   VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO,
@@ -11,10 +11,11 @@ const WRAP = 'mx-auto max-w-7xl px-4 lg:px-8';
 
 /* ---------- motion helpers ---------- */
 
-function Reveal({ children, delay = 0, y = 32, x = 0, className = '' }) {
+function Reveal({ children, delay = 0, y = 56, x = 0, className = '' }) {
   return (
-    <motion.div className={className} initial={{ opacity: 0, y, x }} whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, delay, ease: EASE }}>
+    <motion.div className={className} initial={{ opacity: 0, y, x, scale: 0.94, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, delay, ease: EASE }}>
       {children}
     </motion.div>
   );
@@ -34,6 +35,42 @@ function Counter({ value }) {
     return () => c.stop();
   }, [inView, target]); // eslint-disable-line react-hooks/exhaustive-deps
   return <span ref={ref}>{m ? `${n.toFixed(decimals)}${m[2]}` : value}</span>;
+}
+
+// Card tilts a few degrees toward the pointer. Off for visitors who ask for reduced motion.
+function Tilt({ children, className = '' }) {
+  const reduce = useReducedMotion();
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 200, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 200, damping: 18 });
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div className={className} style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
+      }}
+      onPointerLeave={() => { rx.set(0); ry.set(0); }}>
+      {children}
+    </motion.div>
+  );
+}
+
+// Soft drifting colour behind a section.
+const Blob = ({ className }) => <div aria-hidden="true" className={`pointer-events-none absolute animate-orb rounded-full blur-3xl motion-reduce:animate-none ${className}`} />;
+
+function Band({ reverse = false }) {
+  const words = ['IMEI stock', 'POS billing', 'Repairs', 'Warranty', 'Payroll', 'Online shop', 'AI reports', 'WhatsApp invoices'];
+  const half = [...words, ...words];
+  return (
+    <div aria-hidden="true" className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 py-4 text-white">
+      <div className={`flex w-max gap-10 whitespace-nowrap text-lg font-bold md:text-2xl ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} motion-reduce:animate-none`}>
+        {[...half, ...half].map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-sky-300">✦</span></span>)}
+      </div>
+    </div>
+  );
 }
 
 /* ---------- media blocks ---------- */
@@ -100,13 +137,27 @@ function Phone({ shot, label, className = 'w-52' }) {
 }
 
 function SectionTitle({ id, kicker, title, sub, light = false }) {
+  const words = typeof title === 'string' ? title.split(' ') : null;
   return (
-    <Reveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+    <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
       <div id={id} className="scroll-mt-24" />
-      <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-sky-200' : 'bg-blue-50 text-blue-700'}`}>{kicker}</span>
-      <h2 className={`mt-4 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl lg:text-5xl ${light ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
-      {sub && <p className={`mt-3 text-sm sm:text-base md:text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p>}
-    </Reveal>
+      <Reveal y={16}>
+        <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-sky-200' : 'bg-blue-50 text-blue-700'}`}>{kicker}</span>
+      </Reveal>
+      <h2 className={`mt-4 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-slate-900'}`}>
+        {words ? words.map((w, i) => (
+          <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.15em] align-bottom">
+            <motion.span className="inline-block" initial={{ y: '115%' }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: 0.07 * i, ease: EASE }}>{w}</motion.span>
+          </span>
+        )) : (
+          <motion.span className="inline-block" initial={{ y: 24, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: EASE }}>{title}</motion.span>
+        )}
+      </h2>
+      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
+        className="mx-auto mt-4 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
+      {sub && <Reveal delay={0.2} y={16}><p className={`mt-4 text-sm sm:text-base md:text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p></Reveal>}
+    </div>
   );
 }
 
@@ -189,6 +240,9 @@ function Hero() {
   const BRAND = useBrand();
   const hero = useSection('hero', HERO);
   const [w, setW] = useState(0);
+  const { scrollY } = useScroll();
+  const yDev = useTransform(scrollY, [0, 700], [0, -70]);
+  const yBlob = useTransform(scrollY, [0, 700], [0, 140]);
   useEffect(() => {
     const t = setInterval(() => setW((x) => (x + 1) % ROTATE.length), 2000);
     return () => clearInterval(t);
@@ -198,7 +252,7 @@ function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-800 to-blue-950 pt-[68px] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_30%,transparent_80%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-20 h-[380px] w-[380px] animate-orb rounded-full bg-sky-400/30 blur-[100px] motion-reduce:animate-none" />
+      <motion.div aria-hidden="true" style={{ y: yBlob }} className="pointer-events-none absolute -left-24 top-20 h-[380px] w-[380px] animate-orb rounded-full bg-sky-400/30 blur-[100px] motion-reduce:animate-none" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-60 h-[420px] w-[420px] animate-orb rounded-full bg-blue-400/30 blur-[110px] [animation-delay:-7s] motion-reduce:animate-none" />
 
       <div className={`${WRAP} relative grid items-center gap-10 pb-24 pt-10 md:gap-14 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-20`}>
@@ -207,7 +261,13 @@ function Hero() {
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
             A product of {BRAND.company}
           </motion.span>
-          <motion.h1 {...rise(0.1)} className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl xl:text-6xl">{hero.headline}</motion.h1>
+          <h1 className="mt-5 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl xl:text-5xl">
+            {hero.headline.split(' ').map((w, i) => (
+              <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.1em] align-bottom">
+                <motion.span className="inline-block" initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>
+              </span>
+            ))}
+          </h1>
           <motion.p {...rise(0.25)} className="mt-5 max-w-xl text-sm leading-relaxed text-blue-100/90 sm:text-base md:text-lg">{hero.sub}</motion.p>
           <motion.div {...rise(0.35)} className="mt-5 flex h-10 items-center gap-3 text-sm font-bold sm:text-base md:text-lg">
             <span className="text-blue-200">Built for</span>
@@ -219,7 +279,7 @@ function Hero() {
             </span>
           </motion.div>
           <motion.div {...rise(0.45)} className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="group rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 sm:px-8 sm:py-4 sm:text-base shadow-xl shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-2xl">
+            <a href="#contact" className="group animate-glow rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 sm:px-8 sm:py-4 sm:text-base shadow-xl shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-2xl">
               Book a free demo <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a href="#features" className="rounded-full border-2 border-white/40 px-6 py-3 text-sm font-bold sm:px-8 sm:py-4 sm:text-base transition hover:bg-white/10">See what it does</a>
@@ -229,6 +289,7 @@ function Hero() {
           </motion.ul>
         </div>
 
+        <motion.div style={{ y: yDev }}>
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }} className="relative pb-10">
           <div className="animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" label="Admin dashboard (PC)" /></div>
           <div className="absolute -bottom-2 right-0 md:right-4">
@@ -239,6 +300,7 @@ function Hero() {
             <div className="text-xs font-semibold text-slate-400">Today's sales</div>
             <div className="text-xl font-bold text-blue-700">LKR 192,500</div>
           </motion.div>
+        </motion.div>
         </motion.div>
       </div>
 
@@ -294,11 +356,13 @@ function Overview() {
       <div className="mb-16 grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map(([e, n, l], i) => (
           <Reveal key={l} delay={i * 0.08}>
+            <Tilt className="h-full">
             <div className="group h-full rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 p-4 text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-1.5 md:p-6">
               <div className="text-2xl transition md:text-3xl group-hover:scale-110">{e}</div>
               <div className="mt-3 text-2xl font-bold tracking-tight md:text-4xl"><Counter value={n} /></div>
               <div className="mt-1 text-sm text-blue-100">{l}</div>
             </div>
+            </Tilt>
           </Reveal>
         ))}
       </div>
@@ -379,8 +443,9 @@ function Features() {
   if (!role) return null;
 
   return (
-    <section data-section="features" className="bg-gradient-to-b from-blue-50 to-white py-14 md:py-20">
-      <div className={WRAP}>
+    <section data-section="features" className="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white py-14 md:py-20">
+      <Blob className="-left-24 top-40 h-80 w-80 bg-sky-200/40" />
+      <div className={`${WRAP} relative`}>
         <SectionTitle id="features" kicker="Features by user role" title="Every user gets their own screen"
           sub="Pick a role to see what they can do, step by step, with real screenshots on PC, tablet and mobile." />
 
@@ -414,7 +479,7 @@ function Features() {
           {role.modules.map((m, idx) => {
             const label = `${role.name} — ${m.title}`;
             return (
-              <motion.div key={`${role.id}-${m.shot}`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7, ease: EASE }}>
+              <motion.div key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
                 <Card className="grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2">
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
                     <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-sky-50 text-4xl">{m.emoji}</div>
@@ -427,10 +492,10 @@ function Features() {
                       <div className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-400">How to use</div>
                       <ol className="relative space-y-4 border-l-2 border-blue-100 pl-6">
                         {m.steps.map((s, i) => (
-                          <li key={s} className="relative">
+                          <motion.li key={s} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.15, duration: 0.5 }} className="relative">
                             <span className="absolute -left-[37px] flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white ring-4 ring-white">{i + 1}</span>
                             <span className="text-sm text-slate-700 sm:text-base">{s}</span>
-                          </li>
+                          </motion.li>
                         ))}
                       </ol>
                     </div>
@@ -615,17 +680,21 @@ function Feedback() {
 function WhyUs() {
   const why = useSection('why', WHY_US);
   return (
-    <section className="bg-blue-50 py-16 md:py-24">
-      <div className={WRAP}>
+    <section className="relative overflow-hidden bg-blue-50 py-16 md:py-24">
+      <Blob className="-left-20 top-10 h-72 w-72 bg-sky-300/30" />
+      <Blob className="-right-20 bottom-0 h-80 w-80 bg-blue-300/30 [animation-delay:-6s]" />
+      <div className={`${WRAP} relative`}>
         <SectionTitle kicker="Why choose us" title="Why shops choose Mobixa" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {why.map(([e, t, d], i) => (
             <Reveal key={t} delay={(i % 4) * 0.08}>
+              <Tilt className="h-full">
               <div className="group h-full rounded-3xl border border-blue-100 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl hover:shadow-blue-600/15">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-2xl shadow-lg shadow-blue-600/30 transition group-hover:rotate-6 group-hover:scale-110">{e}</div>
+                <div style={{ animationDelay: `-${(i % 4) * 1.2}s` }} className="flex h-14 w-14 animate-float items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-2xl shadow-lg shadow-blue-600/30 motion-reduce:animate-none">{e}</div>
                 <h3 className="mt-4 text-base font-bold tracking-tight md:text-xl">{t}</h3>
                 <p className="mt-1.5 text-sm text-slate-600 md:text-base">{d}</p>
               </div>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -695,12 +764,14 @@ function Gallery() {
 function Stack() {
   const stack = useSection('stack', STACK);
   return (
-    <section data-section="stack" className="bg-gradient-to-b from-white to-blue-50 py-16 md:py-24">
-      <div className={WRAP}>
+    <section data-section="stack" className="relative overflow-hidden bg-gradient-to-b from-white to-blue-50 py-16 md:py-24">
+      <Blob className="-right-24 top-0 h-80 w-80 bg-sky-200/40" />
+      <div className={`${WRAP} relative`}>
         <SectionTitle id="stack" kicker="Tech stack" title="Modern, fast and reliable" sub="Hosted on trusted cloud servers with daily backups." />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {stack.map((s, i) => (
             <Reveal key={s.group} delay={i * 0.08}>
+              <Tilt className="h-full">
               <Card className="h-full p-6">
                 <h3 className="mb-4 text-base font-bold text-blue-800 md:text-lg">{s.group}</h3>
                 <div className="grid grid-cols-2 gap-3">
@@ -712,6 +783,7 @@ function Stack() {
                   ))}
                 </div>
               </Card>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -789,7 +861,7 @@ function Contact() {
           <div id="contact" className="relative h-full scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 p-8 text-white shadow-2xl shadow-blue-700/30 md:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-300/30 blur-3xl" />
             <span className="relative inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em]">Contact us</span>
-            <h2 className="relative mt-4 text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-4xl">Book your free demo</h2>
+            <h2 className="relative mt-4 text-xl font-bold leading-tight tracking-tight sm:text-2xl md:text-3xl">Book your free demo</h2>
             <p className="relative mt-3 text-sm text-blue-100 md:text-base">Tell us about your shop. We will show you Mobixa live and set it up for you.</p>
             <div className="relative mt-8 space-y-3">
               {[['💬', 'WhatsApp', BRAND.phone, `https://wa.me/${BRAND.whatsapp}`], ['✉️', 'Email', BRAND.email, `mailto:${BRAND.email}`], ['📍', 'Location', BRAND.address, null]].map(([e, k, v, href]) => (
@@ -820,7 +892,7 @@ function Contact() {
                   <select name="plan" className={input}>{plans.map((p) => <option key={p.id}>{p.name}</option>)}<option>Not sure yet</option></select>
                 </label>
                 <label className="text-sm font-bold sm:col-span-2">Message *<textarea name="message" required rows={4} maxLength={1000} className={input} /></label>
-                <button className="rounded-full bg-gradient-to-r from-blue-600 to-blue-700 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-xl sm:col-span-2">📨 Send message</button>
+                <button className="animate-glow rounded-full bg-gradient-to-r from-blue-600 to-blue-700 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-xl sm:col-span-2">📨 Send message</button>
               </form>
             )}
           </Card>
@@ -890,7 +962,7 @@ function FloatingActions() {
         )}
       </AnimatePresence>
       <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-xl shadow-green-600/30 transition hover:scale-110">💬</a>
+        className="flex h-14 w-14 items-center justify-center rounded-full animate-glow bg-[#25D366] text-2xl text-white shadow-xl shadow-green-600/30 transition hover:scale-110">💬</a>
     </div>
   );
 }
@@ -898,17 +970,20 @@ function FloatingActions() {
 export default function Portfolio() {
   return (
     <PortfolioProvider>
+      <MotionConfig reducedMotion="user">
       {/* The site defaults to a dark theme; this page is light-only, so force light form controls/scrollbars. */}
       <div className="mobixa-page overflow-x-clip bg-white text-slate-900" style={{ colorScheme: 'light' }}>
         <Header />
         <Hero />
         <Clients />
         <Overview />
+        <Band />
         <Features />
         <Videos />
         <Pricing />
         <Feedback />
         <WhyUs />
+        <Band reverse />
         <Gallery />
         <Stack />
         <About />
@@ -916,6 +991,7 @@ export default function Portfolio() {
         <Footer />
         <FloatingActions />
       </div>
+      </MotionConfig>
     </PortfolioProvider>
   );
 }

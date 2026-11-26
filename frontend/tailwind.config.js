@@ -23,6 +23,8 @@ const config = {
       },
       keyframes: {
         orbit: { to: { transform: "rotate(360deg)" } },
+        glow: { "0%,100%": { boxShadow: "0 0 0 0 rgba(96,165,250,0.55)" }, "50%": { boxShadow: "0 0 0 14px rgba(96,165,250,0)" } },
+        "marquee-rev": { "0%": { transform: "translateX(-50%)" }, "100%": { transform: "translateX(0)" } },
         "orbit-rev": { to: { transform: "rotate(-360deg)" } },
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
         float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-14px)" } },
@@ -34,6 +36,8 @@ const config = {
       },
       animation: {
         orbit: "orbit 45s linear infinite",
+        glow: "glow 2.2s ease-out infinite",
+        "marquee-rev": "marquee-rev 30s linear infinite",
         "orbit-rev": "orbit-rev 45s linear infinite",
         marquee: "marquee 28s linear infinite",
         float: "float 6s ease-in-out infinite",
