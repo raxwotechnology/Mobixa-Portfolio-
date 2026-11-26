@@ -1,8 +1,9 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Providers } from "@/components/Providers";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ToastProvider } from "@/components/admin/Toast";
 import HomePage from "@/pages/HomePage";
+import Portfolio from "@/components/mobixa/Portfolio";
 import LoginPage from "@/pages/admin/LoginPage";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import DashboardPage from "@/pages/admin/DashboardPage";
@@ -23,10 +24,13 @@ function AdminRoot({ children }) {
 }
 
 export default function App() {
+  // The new portfolio is light-only, so the dark/light toggle is hidden there.
+  const isPortfolio = useLocation().pathname === "/";
   return (
     <Providers>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<Portfolio />} />
+        <Route path="/case-study" element={<HomePage />} />
         <Route
           path="/admin/login"
           element={
@@ -53,7 +57,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <ThemeToggle />
+      {!isPortfolio && <ThemeToggle />}
     </Providers>
   );
 }
