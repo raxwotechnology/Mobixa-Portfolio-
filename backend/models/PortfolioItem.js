@@ -3,12 +3,13 @@ import mongoose, { Schema } from "mongoose";
 // itself because Vercel's filesystem is read-only (shortcut: ~2 MB cap per image, move to object storage if it grows).
 const PortfolioItemSchema = new Schema(
   {
-    kind: { type: String, required: true, enum: ["client", "gallery", "testimonial", "video", "voice"], index: true },
+    kind: { type: String, required: true, enum: ["client", "gallery", "testimonial", "video", "voice", "screen"], index: true },
     title: String,
     name: String,
     shop: String,
     text: String,
     rating: Number,
+    device: { type: String, enum: ["pc", "tab", "mobile"] },
     galleryType: { type: String, enum: ["system", "shop"] },
     youtube: String,
     steps: [String],

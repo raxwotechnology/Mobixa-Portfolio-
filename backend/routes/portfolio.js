@@ -6,6 +6,7 @@ import { connectDb, hasDb } from "../lib/db.js";
 import { logActivity } from "../lib/activity.js";
 import { parseVideoUrl } from "../lib/media-utils.js";
 import { PortfolioItem } from "../models/PortfolioItem.js";
+import { PortfolioContent } from "../models/PortfolioContent.js";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -18,6 +19,7 @@ const toDTO = (d) => ({
   text: d.text,
   rating: d.rating,
   galleryType: d.galleryType,
+  device: d.device,
   youtube: d.youtube,
   steps: d.steps ?? [],
   imageUrl: d.image?.contentType ? `/api/portfolio/image/${d._id}` : "",
@@ -27,14 +29,15 @@ const toDTO = (d) => ({
 export const publicRouter = Router();
 
 publicRouter.get("/portfolio", async (req, res) => {
-  if (!hasDb()) return res.json({ items: [] });
+  if (!hasDb()) return res.json({ items: [], content: {} });
   try {
     await connectDb();
     const docs = await PortfolioItem.find().select("-image.data").sort({ displayOrder: 1, createdAt: 1 }).lean();
-    res.json({ items: docs.map(toDTO) });
+    const stored = await PortfolioContent.findOne({ key: "main" }).lean();
+    res.json({ items: docs.map(toDTO), content: stored?.sections ?? {} });
   } catch (err) {
     console.error("[portfolio]", err.message);
-    res.json({ items: [] }); // the page falls back to its built-in content
+    res.json({ items: [], content: {} }); // the page falls back to its built-in content
   }
 });
 
@@ -74,12 +77,13 @@ const schema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("testimonial"), name: s(80), shop: s(80), rating: z.coerce.number().int().min(1).max(5), text: s(400) }),
   z.object({ kind: z.literal("video"), title: s(100), youtube: yt, steps: z.string().max(600).optional() }),
   z.object({ kind: z.literal("voice"), name: s(80), shop: s(80), youtube: yt }),
+  z.object({ kind: z.literal("screen"), title: s(60), device: z.enum(["pc", "tab", "mobile"]) }),
 ]);
 
 router.post("/", receive, async (req, res) => {
   const body = parseBody(req, schema);
   const doc = { ...body };
-  if (body.kind === "client" || body.kind === "gallery") {
+  if (body.kind === "client" || body.kind === "gallery" || body.kind === "screen") {
     const type = req.file ? sniffImage(req.file.buffer) : null;
     if (!type) throw new ApiError(400, "Choose a JPG, PNG or WebP image");
     doc.image = { data: req.file.buffer, contentType: type };
@@ -88,11 +92,60 @@ router.post("/", receive, async (req, res) => {
   if (body.kind === "video") doc.steps = (body.steps ?? "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 6);
 
   await connectDb();
+  // One screenshot per module and device: a new upload replaces the old one.
+  if (body.kind === "screen") await PortfolioItem.deleteMany({ kind: "screen", title: body.title, device: body.device });
   const last = await PortfolioItem.findOne().sort({ displayOrder: -1 }).select("displayOrder").lean();
   doc.displayOrder = (last?.displayOrder ?? -1) + 1;
   const saved = await PortfolioItem.create(doc);
   await logActivity(req.admin.email, "portfolio-created", "portfolio", String(saved._id), `${body.kind}: ${body.title ?? body.name}`);
   res.status(201).json({ item: toDTO(saved.toObject()) });
+});
+
+// ---- editable text sections (prices, plans, stats, ...). Shapes are checked so a bad save cannot break the page.
+const str = z.string().max(600);
+const tuple3 = z.tuple([str, str, str]);
+const num = z.number().min(0).max(100000000).nullable();
+export const SECTIONS = {
+  brand: z.object({ name: str, tagline: str, company: str, whatsapp: str, email: str, phone: str, address: str }),
+  hero: z.object({ headline: str, sub: str }),
+  stats: z.array(tuple3).max(8),
+  plans: z
+    .array(z.object({ id: str, emoji: str, name: str, lkr: num, usd: num, for: str, features: z.array(str).max(20), popular: z.boolean().optional() }))
+    .max(6),
+  compare: z.array(z.array(z.union([str, z.boolean()])).min(2).max(8)).max(40),
+  why: z.array(tuple3).max(12),
+  stack: z.array(z.object({ group: str, items: z.array(z.tuple([str, str])).max(12) })).max(8),
+  about: z.object({ about: z.string().max(2000), values: z.array(tuple3).max(6), websites: z.array(z.object({ name: str, url: str })).max(4) }),
+  roles: z
+    .array(
+      z.object({
+        id: str, emoji: str, name: str, intro: str,
+        modules: z.array(z.object({ emoji: str, title: str, shot: str, desc: str, subtopics: z.array(str).max(10), steps: z.array(str).max(8) })).max(12),
+      }),
+    )
+    .max(10),
+};
+const sectionOf = (req) => {
+  if (!Object.hasOwn(SECTIONS, req.params.section)) throw new ApiError(404, "Unknown section");
+  return req.params.section;
+};
+
+router.put("/content/:section", async (req, res) => {
+  const name = sectionOf(req);
+  const data = SECTIONS[name].parse(req.body?.data);
+  await connectDb();
+  await PortfolioContent.updateOne({ key: "main" }, { $set: { [`sections.${name}`]: data } }, { upsert: true });
+  await logActivity(req.admin.email, "portfolio-content-saved", "portfolio", name, name);
+  res.json({ ok: true });
+});
+
+// Back to the built-in default for that section.
+router.delete("/content/:section", async (req, res) => {
+  const name = sectionOf(req);
+  await connectDb();
+  await PortfolioContent.updateOne({ key: "main" }, { $unset: { [`sections.${name}`]: "" } });
+  await logActivity(req.admin.email, "portfolio-content-reset", "portfolio", name, name);
+  res.json({ ok: true });
 });
 
 router.delete("/:id", async (req, res) => {

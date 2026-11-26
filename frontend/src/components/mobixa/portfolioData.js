@@ -20,6 +20,11 @@ export const BRAND = {
   address: 'Sri Lanka',
 };
 
+export const HERO = {
+  headline: 'Billing, stock, repairs and staff. One system for your mobile shop.',
+  sub: 'Mobixa runs the whole counter: IMEI stock, POS billing, warranty, payroll and the online shop, on PC, tablet and phone.',
+};
+
 export const NAV = [
   ['overview', 'Overview'],
   ['features', 'Features'],

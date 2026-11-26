@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
-  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO,
+  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO,
 } from './portfolioData';
-import { PortfolioProvider, useKind } from './adminTools';
+import { PortfolioProvider, useBrand, useKind, useSection, useShotSrcs } from './adminTools';
 
 /* ---------- small building blocks ---------- */
 
@@ -32,13 +32,11 @@ function Video({ file, youtube, label, className = '' }) {
   return <video className={`w-full aspect-video bg-black ${className}`} src={`/portfolio/videos/${file}`} controls preload="metadata" onError={() => setFailed(true)} />;
 }
 
-const shotSrcs = (shot, device) => [`/portfolio/screens/${shot}-${device}.png`, `/portfolio/screens/${shot}.png`];
-
 function Laptop({ shot, label }) {
   return (
     <div className="mx-auto w-full max-w-2xl">
       <div className="rounded-t-2xl border-[10px] border-b-[14px] border-stone-900 bg-stone-900 shadow-2xl">
-        <Img key={shot + 'pc'} srcs={shotSrcs(shot, 'pc')} label={label} className="block aspect-[16/10] w-full rounded-md" />
+        <Img key={shot + 'pc'} srcs={useShotSrcs(shot, 'pc')} label={label} className="block aspect-[16/10] w-full rounded-md" />
       </div>
       <div className="mx-auto h-3 w-[108%] -transtone-x-[3.7%] rounded-b-xl bg-stone-300" />
     </div>
@@ -48,7 +46,7 @@ function Laptop({ shot, label }) {
 function Tablet({ shot, label }) {
   return (
     <div className="mx-auto w-full max-w-md rounded-[1.75rem] border-[12px] border-stone-900 bg-stone-900 shadow-2xl">
-      <Img key={shot + 'tab'} srcs={shotSrcs(shot, 'tab')} label={label} className="block aspect-[4/3] w-full rounded-lg" />
+      <Img key={shot + 'tab'} srcs={useShotSrcs(shot, 'tab')} label={label} className="block aspect-[4/3] w-full rounded-lg" />
     </div>
   );
 }
@@ -57,7 +55,7 @@ function Phone({ shot, label, className = 'w-52' }) {
   return (
     <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-stone-900 bg-stone-900 shadow-2xl ${className}`}>
       <div className="absolute left-1/2 top-1.5 z-10 h-4 w-16 -transtone-x-1/2 rounded-md bg-stone-900" />
-      <Img key={shot + 'mobile'} srcs={shotSrcs(shot, 'mobile')} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
+      <Img key={shot + 'mobile'} srcs={useShotSrcs(shot, 'mobile')} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
     </div>
   );
 }
@@ -79,6 +77,7 @@ const Card = ({ className = '', children }) => (
 /* ---------- header ---------- */
 
 function Header() {
+  const BRAND = useBrand();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('overview');
 
@@ -132,16 +131,18 @@ function Header() {
 /* ---------- sections ---------- */
 
 function Hero() {
+  const BRAND = useBrand();
+  const hero = useSection('hero', HERO);
   return (
     <section id="top" className="border-b border-stone-300">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:py-24">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-stone-500">A product of {BRAND.company}</p>
           <h1 className="mt-5 text-5xl font-bold leading-[0.98] tracking-tight text-stone-900 md:text-7xl">
-            Billing, stock, repairs and staff. One system for your mobile shop.
+            {hero.headline}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">
-            Mobixa runs the whole counter: IMEI stock, POS billing, warranty, payroll and the online shop, on PC, tablet and phone.
+            {hero.sub}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#contact" className="rounded-md bg-blue-700 px-7 py-3.5 font-semibold text-white hover:bg-blue-800">Book a free demo</a>
@@ -184,6 +185,8 @@ function Clients() {
 }
 
 function Overview() {
+  const BRAND = useBrand();
+  const stats = useSection('stats', STATS);
   const steps = [
     ['📦', 'Add Product', 'Scan a barcode, select a phone, or search by item name and IMEI.'],
     ['🧮', 'Auto Total', 'Taxes, discounts and payable totals update automatically on the invoice.'],
@@ -202,7 +205,7 @@ function Overview() {
         sub="Built with real mobile shop owners. Everything your shop does every day — in one place." />
 
       <div className="mb-14 grid grid-cols-2 border-y border-stone-300 md:grid-cols-4">
-        {STATS.map(([, n, l]) => (
+        {stats.map(([, n, l]) => (
           <div key={l} className="border-stone-300 px-2 py-6 md:border-r md:px-6 md:last:border-r-0">
             <div className="text-5xl font-bold tracking-tight text-stone-900">{n}</div>
             <div className="mt-1 text-sm text-stone-500">{l}</div>
@@ -270,9 +273,11 @@ function Overview() {
 }
 
 function Features() {
-  const [roleId, setRoleId] = useState(ROLES[0].id);
+  const roles = useSection('roles', ROLES);
+  const [roleId, setRoleId] = useState(roles[0]?.id);
   const [device, setDevice] = useState('pc');
-  const role = ROLES.find((r) => r.id === roleId);
+  const role = roles.find((r) => r.id === roleId) ?? roles[0];
+  if (!role) return null;
 
   return (
     <section data-section="features" className="border-y border-stone-300 bg-white py-20">
@@ -282,7 +287,7 @@ function Features() {
 
         <div className="sticky top-16 z-30 -mx-4 mb-10 overflow-x-auto bg-white/80 px-4 py-3 backdrop-blur lg:static lg:bg-transparent lg:backdrop-blur-none">
           <div className="mx-auto flex w-max gap-2">
-            {ROLES.map((r) => (
+            {roles.map((r) => (
               <button type="button" key={r.id} onClick={() => setRoleId(r.id)}
                 className={`whitespace-nowrap rounded-md px-5 py-2.5 text-sm font-semibold transition ${roleId === r.id ? 'bg-stone-900 text-white' : 'border border-stone-300 bg-white text-stone-700 hover:border-stone-900'}`}>
                 {r.emoji} {r.name}
@@ -372,6 +377,8 @@ function Videos() {
 }
 
 function Pricing() {
+  const plans = useSection('plans', PLANS);
+  const compare = useSection('compare', COMPARE);
   const [cur, setCur] = useState('lkr');
   const price = (p) => (p[cur] == null ? 'Custom' : cur === 'lkr' ? `LKR ${p.lkr.toLocaleString()}` : `${p.usd} USDT`);
 
@@ -390,7 +397,7 @@ function Pricing() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {PLANS.map((p) => (
+          {plans.map((p) => (
             <div key={p.id} className={`relative flex flex-col rounded-lg p-7 ${p.popular ? 'bg-white text-stone-900' : 'ring-1 ring-white/20'}`}>
               {p.popular && <span className="absolute right-5 top-5 font-mono text-[11px] uppercase tracking-widest text-blue-700">Most popular</span>}
               <h3 className="text-xl font-bold">{p.name}</h3>
@@ -413,11 +420,11 @@ function Pricing() {
             <thead>
               <tr className="bg-white/5">
                 <th className="p-4 text-left">Feature</th>
-                {PLANS.map((p) => <th key={p.id} className={`p-4 ${p.popular ? 'text-blue-300' : ''}`}>{p.name}</th>)}
+                {plans.map((p) => <th key={p.id} className={`p-4 ${p.popular ? 'text-blue-300' : ''}`}>{p.name}</th>)}
               </tr>
             </thead>
             <tbody>
-              {COMPARE.map(([feat, ...vals]) => (
+              {compare.map(([feat, ...vals]) => (
                 <tr key={feat} className="border-t border-white/10">
                   <td className="p-4 text-white/80">{feat}</td>
                   {vals.map((v, i) => (
@@ -469,12 +476,13 @@ function Feedback() {
 }
 
 function WhyUs() {
+  const why = useSection('why', WHY_US);
   return (
     <section className="border-y border-stone-300 bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <SectionTitle kicker="Why choose us" title="Why shops choose Mobixa" />
         <ol className="grid gap-x-16 md:grid-cols-2">
-          {WHY_US.map(([e, t, d], i) => (
+          {why.map(([e, t, d], i) => (
             <li key={t} className="flex gap-5 border-t border-stone-300 py-6">
               <span className="font-mono text-sm text-blue-700">{String(i + 1).padStart(2, '0')}</span>
               <div>
@@ -535,12 +543,13 @@ function Gallery() {
 }
 
 function Stack() {
+  const stack = useSection('stack', STACK);
   return (
     <section data-section="stack" className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <SectionTitle id="stack" kicker="Tech stack" title="Modern, fast and reliable" sub="Hosted on trusted cloud servers with daily backups." />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {STACK.map((s) => (
+          {stack.map((s) => (
             <Card key={s.group} className="p-6">
               <h3 className="mb-4 font-bold text-stone-900">{s.group}</h3>
               <div className="grid grid-cols-2 gap-3">
@@ -560,11 +569,14 @@ function Stack() {
 }
 
 function About() {
+  const BRAND = useBrand();
+  const about = useSection('about', RAXWO);
+  const websites = about.websites.map((w, i) => ({ images: RAXWO.websites[i]?.images ?? [], ...w }));
   return (
     <section data-section="about" className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
-      <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={RAXWO.about} />
+      <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={about.about} />
       <div className="mb-14 grid gap-5 md:grid-cols-3">
-        {RAXWO.values.map(([, t, d], i) => (
+        {about.values.map(([, t, d], i) => (
           <div key={t} className="border-t border-stone-300 pt-5">
             <div className="font-mono text-xs text-blue-700">{String(i + 1).padStart(2, '0')}</div>
             <h3 className="mt-2 text-xl font-bold tracking-tight">{t}</h3>
@@ -573,7 +585,7 @@ function About() {
         ))}
       </div>
       <div className="grid gap-8 lg:grid-cols-2">
-        {RAXWO.websites.map((w) => (
+        {websites.map((w) => (
           <Card key={w.name} className="p-6">
             <div className="mb-4 flex items-center justify-between gap-3">
               <h3 className="text-lg font-bold">{w.name}</h3>
@@ -596,6 +608,8 @@ function About() {
 }
 
 function Contact() {
+  const BRAND = useBrand();
+  const plans = useSection('plans', PLANS);
   const [sent, setSent] = useState(false);
 
   // shortcut: no backend inbox — the form opens WhatsApp with the message filled in. Add an API route if leads must be stored.
@@ -638,7 +652,7 @@ function Contact() {
               <label className="text-sm font-semibold">Phone *<input name="phone" type="tel" required pattern="[0-9+\s\-]{9,15}" title="Phone number, e.g. 0771234567" className={`mt-1 ${input}`} /></label>
               <label className="text-sm font-semibold">Email<input name="email" type="email" maxLength={120} className={`mt-1 ${input}`} /></label>
               <label className="text-sm font-semibold sm:col-span-2">Interested plan
-                <select name="plan" className={`mt-1 ${input}`}>{PLANS.map((p) => <option key={p.id}>{p.name}</option>)}<option>Not sure yet</option></select>
+                <select name="plan" className={`mt-1 ${input}`}>{plans.map((p) => <option key={p.id}>{p.name}</option>)}<option>Not sure yet</option></select>
               </label>
               <label className="text-sm font-semibold sm:col-span-2">Message *<textarea name="message" required rows={4} maxLength={1000} className={`mt-1 ${input}`} /></label>
               <button className="rounded-md bg-stone-900 py-3.5 font-semibold text-white hover:bg-blue-700 sm:col-span-2">Send message</button>
@@ -651,6 +665,8 @@ function Contact() {
 }
 
 function Footer() {
+  const BRAND = useBrand();
+  const roles = useSection('roles', ROLES);
   return (
     <footer className="bg-stone-950 text-stone-400">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4 lg:px-8">
@@ -668,7 +684,7 @@ function Footer() {
         </div>
         <div>
           <h4 className="mb-3 font-bold text-white">For roles</h4>
-          <ul className="space-y-2 text-sm">{ROLES.map((r) => <li key={r.id}>{r.name}</li>)}</ul>
+          <ul className="space-y-2 text-sm">{roles.map((r) => <li key={r.id}>{r.name}</li>)}</ul>
         </div>
         <div>
           <h4 className="mb-3 font-bold text-white">Contact</h4>
