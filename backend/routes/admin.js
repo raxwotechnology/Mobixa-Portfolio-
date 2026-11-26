@@ -14,12 +14,14 @@ import { Project } from "../models/Project.js";
 import { Settings } from "../models/Settings.js";
 import categories from "./categories.js";
 import media from "./media.js";
+import portfolio from "./portfolio.js";
 
 const router = Router();
 router.use(requireAdmin); // every route below needs a signed-in admin
 
 router.use("/categories", categories);
 router.use("/media", media);
+router.use("/portfolio", portfolio);
 
 router.get("/dashboard", async (req, res) => {
   const [stats, activity] = await Promise.all([getStats(), listActivity(8)]);

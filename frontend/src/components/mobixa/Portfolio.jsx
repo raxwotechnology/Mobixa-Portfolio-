@@ -3,6 +3,7 @@ import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
   VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO,
 } from './portfolioData';
+import { AdminBadge, AdminTools, PortfolioProvider, useKind } from './adminTools';
 
 /* ---------- small building blocks ---------- */
 
@@ -163,7 +164,9 @@ function Hero() {
 }
 
 function Clients() {
-  const row = [...CLIENTS, ...CLIENTS];
+  const added = useKind('client');
+  const list = added.length ? added.map((c) => ({ name: c.name, src: c.imageUrl })) : CLIENTS.map((c) => ({ name: c.name, src: `/portfolio/clients/${c.logo}` }));
+  const row = [...list, ...list];
   return (
     <section data-section="customers" className="border-b border-stone-300 bg-white py-10">
       <div id="customers" className="mx-auto max-w-7xl scroll-mt-24 px-4 font-mono text-xs uppercase tracking-[0.18em] text-stone-500 lg:px-8">Trusted by mobile shops across Sri Lanka</div>
@@ -171,11 +174,12 @@ function Clients() {
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused]">
           {row.map((c, i) => (
             <div key={i} className="flex h-16 w-40 items-center justify-center overflow-hidden px-3">
-              <Img srcs={`/portfolio/clients/${c.logo}`} label={c.name} className="h-full w-full object-contain grayscale opacity-70 transition hover:opacity-100 hover:grayscale-0" />
+              <Img srcs={c.src} label={c.name} className="h-full w-full object-contain grayscale opacity-70 transition hover:opacity-100 hover:grayscale-0" />
             </div>
           ))}
         </div>
       </div>
+      <AdminTools kind="client" className="mx-auto mt-6 max-w-7xl px-4 lg:px-8" />
     </section>
   );
 }
@@ -338,12 +342,14 @@ function Features() {
 }
 
 function Videos() {
+  const added = useKind('video');
+  const videos = added.length ? added : VIDEOS;
   return (
     <section data-section="videos" className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
       <SectionTitle id="videos" kicker="Feature videos" title="Watch it work — one feature at a time" />
       <div className="space-y-10">
-        {VIDEOS.map((v, idx) => (
-          <Card key={v.title} className="grid items-center gap-8 overflow-hidden p-6 md:p-8 lg:grid-cols-[1.4fr_1fr]">
+        {videos.map((v, idx) => (
+          <Card key={v.id ?? v.title} className="grid items-center gap-8 overflow-hidden p-6 md:p-8 lg:grid-cols-[1.4fr_1fr]">
             <div className={`overflow-hidden rounded-lg ${idx % 2 ? 'lg:order-2' : ''}`}>
               <Video file={v.file} youtube={v.youtube} label={v.title} />
             </div>
@@ -362,6 +368,7 @@ function Videos() {
           </Card>
         ))}
       </div>
+      <AdminTools kind="video" className="mt-8" />
     </section>
   );
 }
@@ -431,11 +438,15 @@ function Pricing() {
 }
 
 function Feedback() {
+  const addedT = useKind('testimonial');
+  const addedV = useKind('voice');
+  const testimonials = addedT.length ? addedT : TESTIMONIALS;
+  const voices = addedV.length ? addedV : VOICE_VIDEOS;
   return (
     <section data-section="feedback" className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
       <SectionTitle id="feedback" kicker="Client feedback" title="What shop owners say" />
       <div className="grid gap-6 md:grid-cols-3">
-        {TESTIMONIALS.map((t, i) => (
+        {testimonials.map((t, i) => (
           <Card key={i} className="p-7">
             <div className="text-amber-400">{'★'.repeat(t.rating)}</div>
             <p className="mt-4 text-stone-700">“{t.text}”</p>
@@ -446,15 +457,17 @@ function Feedback() {
           </Card>
         ))}
       </div>
+      <AdminTools kind="testimonial" className="mt-6" />
       <h3 className="mb-6 mt-16 text-3xl font-bold tracking-tight">In their own voice</h3>
       <div className="grid gap-6 md:grid-cols-3">
-        {VOICE_VIDEOS.map((v) => (
-          <Card key={v.file} className="overflow-hidden">
+        {voices.map((v) => (
+          <Card key={v.id ?? v.file} className="overflow-hidden">
             <Video file={v.file} youtube={v.youtube} label={`${v.name} — ${v.shop}`} />
             <div className="p-4"><div className="font-bold">{v.name}</div><div className="text-sm text-stone-500">{v.shop}</div></div>
           </Card>
         ))}
       </div>
+      <AdminTools kind="voice" className="mt-6" />
     </section>
   );
 }
@@ -483,7 +496,11 @@ function WhyUs() {
 function Gallery() {
   const [filter, setFilter] = useState('all');
   const [zoom, setZoom] = useState(null);
-  const items = GALLERY.filter((g) => filter === 'all' || g.type === filter);
+  const added = useKind('gallery');
+  const all = added.length
+    ? added.map((g) => ({ file: g.id, label: g.title, type: g.galleryType, src: g.imageUrl }))
+    : GALLERY.map((g) => ({ ...g, src: `/portfolio/gallery/${g.file}` }));
+  const items = all.filter((g) => filter === 'all' || g.type === filter);
 
   useEffect(() => {
     if (!zoom) return;
@@ -504,7 +521,7 @@ function Gallery() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {items.map((g) => (
           <button type="button" key={g.file} onClick={() => setZoom(g)} className="group relative overflow-hidden rounded-lg text-left">
-            <Img srcs={`/portfolio/gallery/${g.file}`} label={g.label} className="aspect-square w-full transition duration-500 group-hover:scale-105" />
+            <Img srcs={g.src} label={g.label} className="aspect-square w-full transition duration-500 group-hover:scale-105" />
             <span className="absolute inset-x-0 bottom-0 bg-stone-900/85 px-3 py-2 text-xs font-medium text-white">{g.label}</span>
           </button>
         ))}
@@ -512,11 +529,12 @@ function Gallery() {
       {zoom && (
         <div role="dialog" aria-label={zoom.label} onClick={() => setZoom(null)} className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4">
           <div className="max-h-full max-w-5xl overflow-hidden rounded-lg bg-white">
-            <Img srcs={`/portfolio/gallery/${zoom.file}`} label={zoom.label} className="max-h-[80vh] w-full object-contain" />
+            <Img srcs={zoom.src} label={zoom.label} className="max-h-[80vh] w-full object-contain" />
             <div className="p-3 text-center font-semibold">{zoom.label}</div>
           </div>
         </div>
       )}
+      <AdminTools kind="gallery" className="mt-8" />
     </section>
   );
 }
@@ -679,6 +697,7 @@ function Footer() {
 export default function Portfolio() {
   return (
     // The site defaults to a dark theme; this page is light-only, so force light form controls/scrollbars.
+    <PortfolioProvider>
     <div className="mobixa-page bg-[#f6f4ef] text-stone-900" style={{ colorScheme: 'light' }}>
       <Header />
       <Hero />
@@ -694,6 +713,8 @@ export default function Portfolio() {
       <About />
       <Contact />
       <Footer />
+      <AdminBadge />
     </div>
+    </PortfolioProvider>
   );
 }

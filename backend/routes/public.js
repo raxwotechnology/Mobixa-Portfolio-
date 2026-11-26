@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { getPublicContent } from "../lib/content.js";
+import { publicRouter as portfolio } from "./portfolio.js";
 
 const router = Router();
+router.use(portfolio);
 
 // Everything the public page needs, in one call: published media only, in display order.
 router.get("/content", async (req, res) => res.json(await getPublicContent()));
