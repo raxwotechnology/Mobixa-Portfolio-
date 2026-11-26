@@ -3,7 +3,7 @@ import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
   VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO,
 } from './portfolioData';
-import { AdminBadge, AdminTools, PortfolioProvider, useKind } from './adminTools';
+import { PortfolioProvider, useKind } from './adminTools';
 
 /* ---------- small building blocks ---------- */
 
@@ -179,7 +179,6 @@ function Clients() {
           ))}
         </div>
       </div>
-      <AdminTools kind="client" className="mx-auto mt-6 max-w-7xl px-4 lg:px-8" />
     </section>
   );
 }
@@ -368,7 +367,6 @@ function Videos() {
           </Card>
         ))}
       </div>
-      <AdminTools kind="video" className="mt-8" />
     </section>
   );
 }
@@ -457,7 +455,6 @@ function Feedback() {
           </Card>
         ))}
       </div>
-      <AdminTools kind="testimonial" className="mt-6" />
       <h3 className="mb-6 mt-16 text-3xl font-bold tracking-tight">In their own voice</h3>
       <div className="grid gap-6 md:grid-cols-3">
         {voices.map((v) => (
@@ -467,7 +464,6 @@ function Feedback() {
           </Card>
         ))}
       </div>
-      <AdminTools kind="voice" className="mt-6" />
     </section>
   );
 }
@@ -534,7 +530,6 @@ function Gallery() {
           </div>
         </div>
       )}
-      <AdminTools kind="gallery" className="mt-8" />
     </section>
   );
 }
@@ -713,7 +708,6 @@ export default function Portfolio() {
       <About />
       <Contact />
       <Footer />
-      <AdminBadge />
     </div>
     </PortfolioProvider>
   );

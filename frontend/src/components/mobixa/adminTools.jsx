@@ -3,12 +3,11 @@ import { api, errMsg } from '@/lib/client-api';
 
 // Content the admin added from this page lives in the database. A section shows it instead of the built-in
 // sample content as soon as it has at least one item of its kind.
-const Ctx = createContext({ items: [], isAdmin: false, reload: () => {} });
+const Ctx = createContext({ items: [], reload: () => {} });
 export const usePortfolio = () => useContext(Ctx);
 
 export function PortfolioProvider({ children }) {
   const [items, setItems] = useState([]);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   const reload = useCallback(() => {
     api('/api/portfolio').then((d) => setItems(d.items)).catch(() => {});
@@ -16,16 +15,15 @@ export function PortfolioProvider({ children }) {
 
   useEffect(() => {
     reload();
-    api('/api/auth/me').then((d) => setIsAdmin(Boolean(d.admin))).catch(() => {});
   }, [reload]);
 
-  return <Ctx.Provider value={{ items, isAdmin, reload }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ items, reload }}>{children}</Ctx.Provider>;
 }
 
 export const useKind = (kind) => usePortfolio().items.filter((i) => i.kind === kind);
 
 const FILE = ['file', 'Image (JPG, PNG or WebP, max 2 MB)', 'file'];
-const KINDS = {
+export const KINDS = {
   client: { title: 'Client logos', fields: [['name', 'Client name'], FILE] },
   gallery: {
     title: 'Gallery photos',
@@ -44,7 +42,7 @@ const KINDS = {
 
 const box = 'mt-1 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-700';
 
-function Manager({ kind, onClose }) {
+export function Manager({ kind, onClose, inline = false }) {
   const { reload } = usePortfolio();
   const list = useKind(kind);
   const cfg = KINDS[kind];
@@ -52,10 +50,11 @@ function Manager({ kind, onClose }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (inline) return undefined;
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, inline]);
 
   async function add(e) {
     e.preventDefault();
@@ -88,11 +87,11 @@ function Manager({ kind, onClose }) {
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={cfg.title} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6 text-stone-900" onClick={(e) => e.stopPropagation()}>
+    <div {...(inline ? {} : { role: 'dialog', 'aria-modal': true, 'aria-label': cfg.title, className: 'fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4', onClick: onClose })}>
+      <div className={inline ? 'w-full max-w-xl rounded-lg border border-stone-300 bg-white p-6 text-stone-900' : 'max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6 text-stone-900'} onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-xl font-bold">{cfg.title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-2xl leading-none text-stone-500 hover:text-stone-900">×</button>
+          {!inline && <button type="button" onClick={onClose} aria-label="Close" className="text-2xl leading-none text-stone-500 hover:text-stone-900">×</button>}
         </div>
 
         <form onSubmit={add} className="grid gap-3">
@@ -131,31 +130,5 @@ function Manager({ kind, onClose }) {
         )}
       </div>
     </div>
-  );
-}
-
-/** Shown only while an admin is signed in. Opens the add / delete panel for one kind of content. */
-export function AdminTools({ kind, className = '' }) {
-  const { isAdmin } = usePortfolio();
-  const [open, setOpen] = useState(false);
-  if (!isAdmin) return null;
-  return (
-    <div className={className}>
-      <button type="button" onClick={() => setOpen(true)}
-        className="rounded-md border-2 border-dashed border-blue-700 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
-        + Add / manage {KINDS[kind].title.toLowerCase()}
-      </button>
-      {open && <Manager kind={kind} onClose={() => setOpen(false)} />}
-    </div>
-  );
-}
-
-export function AdminBadge() {
-  const { isAdmin } = usePortfolio();
-  if (!isAdmin) return null;
-  return (
-    <a href="/admin" className="fixed bottom-4 left-4 z-[65] rounded-md bg-stone-900 px-4 py-2 text-xs font-semibold text-white shadow-lg hover:bg-blue-700">
-      Admin mode · Dashboard →
-    </a>
   );
 }

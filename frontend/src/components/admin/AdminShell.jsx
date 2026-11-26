@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { api } from "@/lib/client-api";
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" },
+  { href: "/admin/portfolio", label: "Home page content", icon: "M4 5h16v14H4zM4 9h16M9 9v10" },
   { href: "/admin/media", label: "Media", icon: "M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4" },
   { href: "/admin/categories", label: "Categories", icon: "M4 6h16M4 12h16M4 18h10" },
   { href: "/admin/project", label: "Project content", icon: "M6 3h9l4 4v14H6zM14 3v5h5" },

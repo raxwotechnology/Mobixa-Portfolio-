@@ -3,6 +3,7 @@ import { Providers } from "@/components/Providers";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ToastProvider } from "@/components/admin/Toast";
 import HomePage from "@/pages/HomePage";
+import PortfolioAdminPage from "@/pages/admin/PortfolioAdminPage";
 import Portfolio from "@/components/mobixa/Portfolio";
 import LoginPage from "@/pages/admin/LoginPage";
 import AdminLayout from "@/pages/admin/AdminLayout";
@@ -48,6 +49,7 @@ export default function App() {
           }
         >
           <Route index element={<DashboardPage />} />
+          <Route path="portfolio" element={<PortfolioAdminPage />} />
           <Route path="media" element={<MediaPage />} />
           <Route path="categories" element={<CategoriesPage />} />
           <Route path="project" element={<ProjectPage />} />
