@@ -14,6 +14,9 @@
     --mist-100: 15 23 42; --mist-200: 51 65 85; --mist-400: 100 116 139; --brand-soft: 29 78 216;
     color-scheme: light;
   }
+  .mobixa-page :is(h1, h2, h3) {
+    font-family: 'Bricolage Grotesque Variable', 'Outfit Variable', sans-serif;
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
