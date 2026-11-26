@@ -18,27 +18,24 @@ export function relTime(iso) {
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
   return new Date(iso).toLocaleDateString();
 }
-export function Dashboard({ stats, activity }) {
+export function Dashboard({ items, content, activity }) {
+  const n = (kind) => items.filter((i) => i.kind === kind).length;
   const tiles = [
-    { label: "Published", value: stats.published, tone: "text-emerald-600" },
-    { label: "Drafts", value: stats.drafts, tone: "text-amber-600" },
-    { label: "Hidden", value: stats.hidden, tone: "text-stone-500" },
-    { label: "Videos", value: stats.videos, tone: "text-brand-dark" },
-    { label: "Categories", value: stats.categories, tone: "text-violet-600" },
-    {
-      label: "Images missing alt text",
-      value: stats.missingAlt,
-      tone: stats.missingAlt ? "text-red-600" : "text-stone-500",
-    },
+    { label: "Client logos", value: n("client"), tone: "text-brand-dark" },
+    { label: "Gallery photos", value: n("gallery"), tone: "text-brand-dark" },
+    { label: "Screenshots", value: n("screen"), tone: "text-brand-dark" },
+    { label: "Testimonials", value: n("testimonial"), tone: "text-brand-dark" },
+    { label: "Feature + voice videos", value: n("video") + n("voice"), tone: "text-brand-dark" },
+    { label: "Text sections edited (of 9)", value: Object.keys(content).length, tone: "text-brand-dark" },
   ];
   return (
     <>
       <PageHeader
         title="Dashboard"
-        subtitle="Manage the media and content shown on your portfolio."
+        subtitle="What you have added to the home page so far."
         action={
-          <Link to="/admin/media" className="btn-admin">
-            Add media
+          <Link to="/admin/portfolio" className="btn-admin">
+            Edit home page
           </Link>
         }
       />

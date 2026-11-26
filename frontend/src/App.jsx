@@ -8,12 +8,8 @@ import Portfolio from "@/components/mobixa/Portfolio";
 import LoginPage from "@/pages/admin/LoginPage";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import DashboardPage from "@/pages/admin/DashboardPage";
-import MediaPage from "@/pages/admin/MediaPage";
-import CategoriesPage from "@/pages/admin/CategoriesPage";
-import ProjectPage from "@/pages/admin/ProjectPage";
 import SettingsPage from "@/pages/admin/SettingsPage";
 import ActivityPage from "@/pages/admin/ActivityPage";
-import PreviewPage from "@/pages/admin/PreviewPage";
 
 // Wraps every /admin page: its own look and toast messages.
 function AdminRoot({ children }) {
@@ -50,12 +46,8 @@ export default function App() {
         >
           <Route index element={<DashboardPage />} />
           <Route path="portfolio" element={<PortfolioAdminPage />} />
-          <Route path="media" element={<MediaPage />} />
-          <Route path="categories" element={<CategoriesPage />} />
-          <Route path="project" element={<ProjectPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="activity" element={<ActivityPage />} />
-          <Route path="preview" element={<PreviewPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

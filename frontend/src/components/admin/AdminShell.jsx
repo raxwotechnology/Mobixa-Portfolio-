@@ -5,9 +5,6 @@ import { api } from "@/lib/client-api";
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" },
   { href: "/admin/portfolio", label: "Home page content", icon: "M4 5h16v14H4zM4 9h16M9 9v10" },
-  { href: "/admin/media", label: "Media", icon: "M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4" },
-  { href: "/admin/categories", label: "Categories", icon: "M4 6h16M4 12h16M4 18h10" },
-  { href: "/admin/project", label: "Project content", icon: "M6 3h9l4 4v14H6zM14 3v5h5" },
   {
     href: "/admin/settings",
     label: "Settings",
@@ -53,11 +50,14 @@ export function AdminShell({ email, name, children }) {
         </span>
         <span className="font-display font-bold">Mobixa Admin</span>
       </div>
-      {NAV.map((n) => {
+      {NAV.map((n, i) => {
         const active = isActive(n.href);
         return (
+          <div key={n.href} className="contents">
+            {n.group && n.group !== NAV[i - 1]?.group && (
+              <p className="mb-1 mt-4 px-3 font-mono text-[11px] uppercase tracking-widest text-stone-400">{n.group}</p>
+            )}
           <Link
-            key={n.href}
             to={n.href}
             onClick={() => setOpen(false)}
             aria-current={active ? "page" : undefined}
@@ -75,12 +75,10 @@ export function AdminShell({ email, name, children }) {
             </span>
             <span className="relative">{n.label}</span>
           </Link>
+          </div>
         );
       })}
       <div className="mt-auto flex flex-col gap-2 border-t border-stone-200 pt-4">
-        <Link to="/admin/preview" onClick={() => setOpen(false)} className="btn-admin-ghost">
-          Preview with drafts
-        </Link>
         <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost">
           View public site ↗
         </a>
