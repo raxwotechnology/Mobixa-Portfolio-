@@ -316,8 +316,8 @@ function Clients() {
   const list = added.length ? added.map((c) => ({ name: c.name, src: c.imageUrl })) : CLIENTS.map((c) => ({ name: c.name, src: `/portfolio/clients/${c.logo}` }));
   const row = [...list, ...list];
   return (
-    <section data-section="customers" className="bg-white pb-16 pt-6">
-      <div id="customers" className="scroll-mt-24 text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-400">Trusted by mobile shops across Sri Lanka</div>
+    <section className="bg-white pb-16 pt-6">
+      <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-400">Trusted by mobile shops across Sri Lanka</div>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
           {row.map((c, i) => (
@@ -435,9 +435,9 @@ function Overview() {
 
 /* ---------- features by role ---------- */
 
-function Features() {
+function Features({ initialRole }) {
   const roles = useSection('roles', ROLES);
-  const [roleId, setRoleId] = useState(roles[0]?.id);
+  const [roleId, setRoleId] = useState(() => roles.some((r) => r.id === initialRole) ? initialRole : roles[0]?.id);
   const [device, setDevice] = useState('pc');
   const role = roles.find((r) => r.id === roleId) ?? roles[0];
   if (!role) return null;
@@ -466,7 +466,7 @@ function Features() {
             className="mx-auto mb-6 max-w-2xl text-center text-base font-semibold text-slate-700 md:text-xl">{role.emoji} {role.intro}</motion.p>
         </AnimatePresence>
 
-        <div className="mb-10 flex justify-center gap-2">
+        <div id={role.id === 'customer' ? 'customers' : undefined} className="mb-10 flex scroll-mt-24 justify-center gap-2">
           {[['pc', '💻', 'PC'], ['tab', '📟', 'Tablet'], ['mobile', '📱', 'Mobile']].map(([d, e, l]) => (
             <button type="button" key={d} onClick={() => setDevice(d)}
               className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'bg-slate-900 text-white shadow-lg' : 'border border-blue-100 bg-white text-slate-600 hover:border-blue-300'}`}>
@@ -479,7 +479,8 @@ function Features() {
           {role.modules.map((m, idx) => {
             const label = `${role.name} — ${m.title}`;
             return (
-              <motion.div key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
+              <motion.div data-section={role.id === 'customer' && idx === 0 ? 'customers' : undefined}
+                key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
                 <Card className="grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2">
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
                     <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-sky-50 text-4xl">{m.emoji}</div>
@@ -967,7 +968,7 @@ function FloatingActions() {
   );
 }
 
-export default function Portfolio() {
+export default function Portfolio({ section }) {
   return (
     <PortfolioProvider>
       <MotionConfig reducedMotion="user">
@@ -978,7 +979,7 @@ export default function Portfolio() {
         <Clients />
         <Overview />
         <Band />
-        <Features />
+        <Features initialRole={section === 'customers' ? 'customer' : undefined} />
         <Videos />
         <Pricing />
         <Feedback />

@@ -39,12 +39,14 @@ function PortfolioSectionRoute() {
 
   useEffect(() => {
     if (PORTFOLIO_SECTIONS.has(section)) {
-      document.getElementById(section)?.scrollIntoView({ behavior: "auto" });
+      document.getElementById(section)?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
     }
   }, [section]);
 
   if (!PORTFOLIO_SECTIONS.has(section)) return <Navigate to="/" replace />;
-  return <Portfolio />;
+  return <Portfolio key={section} section={section} />;
 }
 
 export default function App() {
