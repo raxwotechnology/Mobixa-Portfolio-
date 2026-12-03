@@ -65,8 +65,8 @@ function Band({ reverse = false }) {
   const words = ['IMEI stock', 'POS billing', 'Repairs', 'Warranty', 'Payroll', 'Online shop', 'AI reports', 'WhatsApp invoices'];
   const half = [...words, ...words];
   return (
-    <div aria-hidden="true" className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 py-4 text-white">
-      <div className={`flex w-max gap-10 whitespace-nowrap text-lg font-bold md:text-2xl ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} motion-reduce:animate-none`}>
+    <div aria-hidden="true" className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 py-3 text-white">
+      <div className={`flex w-max gap-10 whitespace-nowrap text-base font-bold md:text-xl ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} motion-reduce:animate-none`}>
         {[...half, ...half].map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-sky-300">✦</span></span>)}
       </div>
     </div>
@@ -144,18 +144,17 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
       <Reveal y={16}>
         <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-sky-200' : 'bg-blue-50 text-blue-700'}`}>{kicker}</span>
       </Reveal>
-      <h2 className={`mt-4 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-slate-900'}`}>
+      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
+        className="mx-auto mt-2 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
+      <h2 className={`mt-3 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-slate-900'}`}>
         {words ? words.map((w, i) => (
-          <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-            <motion.span className="inline-block" initial={{ y: '115%' }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: 0.07 * i, ease: EASE }}>{w}</motion.span>
+          <span key={i} className="mr-[0.25em] inline-block">
+            {w}
           </span>
         )) : (
-          <motion.span className="inline-block" initial={{ y: 24, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: EASE }}>{title}</motion.span>
+          <span className="inline-block">{title}</span>
         )}
       </h2>
-      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-        className="mx-auto mt-4 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
       {sub && <Reveal delay={0.2} y={16}><p className={`mt-4 text-sm sm:text-base md:text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p></Reveal>}
     </div>
   );
@@ -261,7 +260,7 @@ function Hero() {
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
             A product of {BRAND.company}
           </motion.span>
-          <h1 className="mt-5 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl xl:text-5xl">
+          <h1 className="mt-5 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl xl:text-[2.75rem]">
             {hero.headline.split(' ').map((w, i) => (
               <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.1em] align-bottom">
                 <motion.span className="inline-block" initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>
