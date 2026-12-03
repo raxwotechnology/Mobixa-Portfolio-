@@ -1025,6 +1025,7 @@ function Footer() {
             <li>✉️ <a href={`mailto:${BRAND.email}`} className="hover:text-white">{BRAND.email}</a></li>
             <li>📍 {BRAND.address}</li>
           </ul>
+          <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-4 h-auto w-32 max-w-full object-contain" loading="lazy" />
         </div>
       </div>
       <div className="flex items-center justify-center gap-3 border-t border-white/10 py-5 text-xs">
