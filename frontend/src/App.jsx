@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Providers } from "@/components/Providers";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ToastProvider } from "@/components/admin/Toast";
@@ -20,13 +21,70 @@ function AdminRoot({ children }) {
   );
 }
 
+const PORTFOLIO_SECTIONS = new Set([
+  "overview",
+  "features",
+  "videos",
+  "pricing",
+  "customers",
+  "feedback",
+  "gallery",
+  "stack",
+  "about",
+  "contact",
+]);
+
+function PortfolioSectionRoute() {
+  const { section } = useParams();
+
+  useEffect(() => {
+    if (PORTFOLIO_SECTIONS.has(section)) {
+      document.getElementById(section)?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    }
+  }, [section]);
+
+  if (!PORTFOLIO_SECTIONS.has(section)) return <Navigate to="/" replace />;
+  return <Portfolio key={section} section={section} />;
+}
+
 export default function App() {
   // The new portfolio is light-only, so the dark/light toggle is hidden there.
-  const isPortfolio = useLocation().pathname === "/";
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isPortfolio = location.pathname === "/" || PORTFOLIO_SECTIONS.has(location.pathname.slice(1));
+
+  useEffect(() => {
+    const initialHash = location.hash.slice(1);
+    if (PORTFOLIO_SECTIONS.has(initialHash)) {
+      navigate(`/${initialHash}`, { replace: true });
+    } else if (initialHash === "top") {
+      navigate("/", { replace: true });
+    }
+
+    function scrollWithoutHash(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest('a[href^="#"]');
+      const targetId = link?.getAttribute("href")?.slice(1);
+      if (!targetId) return;
+
+      if (!PORTFOLIO_SECTIONS.has(targetId) && targetId !== "top") return;
+      event.preventDefault();
+      navigate(targetId === "top" ? "/" : `/${targetId}`);
+    }
+
+    document.addEventListener("click", scrollWithoutHash);
+    return () => document.removeEventListener("click", scrollWithoutHash);
+  }, [location.hash, navigate]);
+
   return (
     <Providers>
       <Routes>
         <Route path="/" element={<Portfolio />} />
+        <Route path="/:section" element={<PortfolioSectionRoute />} />
         <Route path="/case-study" element={<HomePage />} />
         <Route
           path="/admin/login"

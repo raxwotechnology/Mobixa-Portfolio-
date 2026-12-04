@@ -65,8 +65,8 @@ function Band({ reverse = false }) {
   const words = ['IMEI stock', 'POS billing', 'Repairs', 'Warranty', 'Payroll', 'Online shop', 'AI reports', 'WhatsApp invoices'];
   const half = [...words, ...words];
   return (
-    <div aria-hidden="true" className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 py-4 text-white">
-      <div className={`flex w-max gap-10 whitespace-nowrap text-lg font-bold md:text-2xl ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} motion-reduce:animate-none`}>
+    <div aria-hidden="true" className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 py-3 text-white">
+      <div className={`flex w-max gap-10 whitespace-nowrap text-base font-bold md:text-xl ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} motion-reduce:animate-none`}>
         {[...half, ...half].map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-sky-300">✦</span></span>)}
       </div>
     </div>
@@ -144,18 +144,17 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
       <Reveal y={16}>
         <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-sky-200' : 'bg-blue-50 text-blue-700'}`}>{kicker}</span>
       </Reveal>
-      <h2 className={`mt-4 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-slate-900'}`}>
+      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
+        className="mx-auto mt-2 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
+      <h2 className={`mt-3 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-slate-900'}`}>
         {words ? words.map((w, i) => (
-          <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-            <motion.span className="inline-block" initial={{ y: '115%' }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: 0.07 * i, ease: EASE }}>{w}</motion.span>
+          <span key={i} className="mr-[0.25em] inline-block">
+            {w}
           </span>
         )) : (
-          <motion.span className="inline-block" initial={{ y: 24, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: EASE }}>{title}</motion.span>
+          <span className="inline-block">{title}</span>
         )}
       </h2>
-      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-        className="mx-auto mt-4 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-sky-400 to-blue-600" />
       {sub && <Reveal delay={0.2} y={16}><p className={`mt-4 text-sm sm:text-base md:text-lg ${light ? 'text-blue-100/80' : 'text-slate-500'}`}>{sub}</p></Reveal>}
     </div>
   );
@@ -255,13 +254,13 @@ function Hero() {
       <motion.div aria-hidden="true" style={{ y: yBlob }} className="pointer-events-none absolute -left-24 top-20 h-[380px] w-[380px] animate-orb rounded-full bg-sky-400/30 blur-[100px] motion-reduce:animate-none" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-60 h-[420px] w-[420px] animate-orb rounded-full bg-blue-400/30 blur-[110px] [animation-delay:-7s] motion-reduce:animate-none" />
 
-      <div className={`${WRAP} relative grid items-center gap-10 pb-24 pt-10 md:gap-14 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-20`}>
+      <div className={`${WRAP} relative grid items-center gap-10 pb-24 pt-10 md:gap-14 lg:grid-cols-[1fr_1.35fr] lg:pb-36 lg:pt-20`}>
         <div>
           <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
             A product of {BRAND.company}
           </motion.span>
-          <h1 className="mt-5 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl xl:text-5xl">
+          <h1 className="mt-5 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl xl:text-[2.75rem]">
             {hero.headline.split(' ').map((w, i) => (
               <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.1em] align-bottom">
                 <motion.span className="inline-block" initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>
@@ -290,10 +289,10 @@ function Hero() {
         </div>
 
         <motion.div style={{ y: yDev }}>
-        <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }} className="relative pb-10">
-          <div className="animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" label="Admin dashboard (PC)" /></div>
-          <div className="absolute -bottom-2 right-0 md:right-4">
-            <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" label="Customer UI (Mobile)" className="w-32 md:w-40" /></div>
+        <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }} className="relative pb-10 md:flex md:items-end md:gap-2 lg:gap-3">
+          <div className="min-w-0 basis-[82%] animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" label="Admin dashboard (PC)" /></div>
+          <div className="mx-auto mt-6 w-28 shrink-0 basis-[18%] md:mx-0 md:mt-0 md:w-28 lg:w-32">
+            <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" label="Customer UI (Mobile)" className="w-28 md:w-28 lg:w-32" /></div>
           </div>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1 }}
             className="absolute -left-2 top-6 hidden rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-xl sm:block">
@@ -316,8 +315,8 @@ function Clients() {
   const list = added.length ? added.map((c) => ({ name: c.name, src: c.imageUrl })) : CLIENTS.map((c) => ({ name: c.name, src: `/portfolio/clients/${c.logo}` }));
   const row = [...list, ...list];
   return (
-    <section data-section="customers" className="bg-white pb-16 pt-6">
-      <div id="customers" className="scroll-mt-24 text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-400">Trusted by mobile shops across Sri Lanka</div>
+    <section className="bg-white pb-16 pt-6">
+      <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-400">Trusted by mobile shops across Sri Lanka</div>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
           {row.map((c, i) => (
@@ -435,9 +434,9 @@ function Overview() {
 
 /* ---------- features by role ---------- */
 
-function Features() {
+function Features({ initialRole }) {
   const roles = useSection('roles', ROLES);
-  const [roleId, setRoleId] = useState(roles[0]?.id);
+  const [roleId, setRoleId] = useState(() => roles.some((r) => r.id === initialRole) ? initialRole : roles[0]?.id);
   const [device, setDevice] = useState('pc');
   const role = roles.find((r) => r.id === roleId) ?? roles[0];
   if (!role) return null;
@@ -466,7 +465,7 @@ function Features() {
             className="mx-auto mb-6 max-w-2xl text-center text-base font-semibold text-slate-700 md:text-xl">{role.emoji} {role.intro}</motion.p>
         </AnimatePresence>
 
-        <div className="mb-10 flex justify-center gap-2">
+        <div id={role.id === 'customer' ? 'customers' : undefined} className="mb-10 flex scroll-mt-24 justify-center gap-2">
           {[['pc', '💻', 'PC'], ['tab', '📟', 'Tablet'], ['mobile', '📱', 'Mobile']].map(([d, e, l]) => (
             <button type="button" key={d} onClick={() => setDevice(d)}
               className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'bg-slate-900 text-white shadow-lg' : 'border border-blue-100 bg-white text-slate-600 hover:border-blue-300'}`}>
@@ -479,7 +478,8 @@ function Features() {
           {role.modules.map((m, idx) => {
             const label = `${role.name} — ${m.title}`;
             return (
-              <motion.div key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
+              <motion.div data-section={role.id === 'customer' && idx === 0 ? 'customers' : undefined}
+                key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
                 <Card className="grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2">
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
                     <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-sky-50 text-4xl">{m.emoji}</div>
@@ -586,7 +586,7 @@ function Pricing() {
                 <div className="text-3xl">{p.emoji}</div>
                 <h3 className="mt-2 text-xl font-bold md:text-2xl">{p.name}</h3>
                 <p className={`text-sm ${p.popular ? 'text-slate-500' : 'text-blue-100/70'}`}>{p.for}</p>
-                <div className="mt-5 overflow-hidden">
+                <div className="mt-5 min-h-[40px]">
                   <AnimatePresence mode="wait">
                     <motion.div key={cur} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.25 }} className="text-2xl font-bold tracking-tight md:text-3xl">{price(p)}</motion.div>
                   </AnimatePresence>
@@ -690,7 +690,7 @@ function WhyUs() {
             <Reveal key={t} delay={(i % 4) * 0.08}>
               <Tilt className="h-full">
               <div className="group h-full rounded-3xl border border-blue-100 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl hover:shadow-blue-600/15">
-                <div style={{ animationDelay: `-${(i % 4) * 1.2}s` }} className="flex h-14 w-14 animate-float items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-2xl shadow-lg shadow-blue-600/30 motion-reduce:animate-none">{e}</div>
+                <div style={{ animationDelay: `-${(i % 4) * 1.2}s` }} className={`flex h-14 w-14 animate-float items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 text-2xl shadow-lg shadow-blue-600/30 motion-reduce:animate-none ${t === 'Made in Sri Lanka' ? 'text-white' : ''}`}>{e}</div>
                 <h3 className="mt-4 text-base font-bold tracking-tight md:text-xl">{t}</h3>
                 <p className="mt-1.5 text-sm text-slate-600 md:text-base">{d}</p>
               </div>
@@ -761,6 +761,96 @@ function Gallery() {
 
 /* ---------- stack ---------- */
 
+const WHATSAPP_MARK = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z';
+
+const STACK_ICON_MARKS = {
+  'React 19': {
+    color: '#61DAFB',
+    path: 'M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z',
+  },
+  'Next.js 15': {
+    color: '#000000',
+    path: 'M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z',
+  },
+  'Tailwind CSS': {
+    color: '#06B6D4',
+    path: 'M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zM6.001 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C7.666 17.818 9.027 19.2 12.001 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z',
+  },
+  'Framer Motion': {
+    color: '#0055FF',
+    path: 'M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z',
+  },
+  'Node.js': {
+    color: '#5FA04E',
+    path: 'M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339c.082.045.197.045.272 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.192-.137-.242l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.075 6.68c-.085.049-.139.145-.139.241v10.15c0 .097.054.189.139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675c-.57-.329-.922-.945-.922-1.604V6.921c0-.659.353-1.275.922-1.603l8.795-5.082c.557-.315 1.296-.315 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15c0 .659-.354 1.273-.924 1.604l-8.794 5.078c-.28.163-.599.247-.925.247zm7.101-10.007c0-1.9-1.284-2.406-3.987-2.763-2.731-.361-3.009-.548-3.009-1.187 0-.528.235-1.233 2.258-1.233 1.807 0 2.473.389 2.747 1.607.024.115.129.199.247.199h1.141c.071 0 .138-.031.18-.081.048-.054.074-.123.067-.196-.177-2.098-1.571-3.076-4.388-3.076-2.508 0-4.004 1.058-4.004 2.833 0 1.925 1.488 2.457 3.895 2.695 2.88.282 3.103.703 3.103 1.269 0 .983-.789 1.402-2.642 1.402-2.327 0-2.839-.584-3.011-1.742-.02-.124-.126-.215-.253-.215h-1.137c-.141 0-.254.112-.254.253 0 1.482.806 3.248 4.655 3.248 2.528 0 4.237-.995 4.237-3.012z',
+  },
+  'Express': {
+    color: '#000000',
+    path: 'M24 18.588a1.529 1.529 0 0 1-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 0 1-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 0 1 1.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 0 1 1.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 0 0 0 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 0 0 2.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 0 1-2.589 3.957 6.272 6.272 0 0 1-7.306-.933 6.575 6.575 0 0 1-1.64-3.858c0-.235-.08-.455-.134-.666A88.33 88.33 0 0 1 0 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278-2.882-.04-4.944 2.094-5.071 5.264z',
+  },
+  'MongoDB': {
+    color: '#47A248',
+    path: 'M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0 1 11.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 0 0 3.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z',
+  },
+  'JWT Auth': {
+    color: '#D63AFF',
+    path: 'M10.2 0v6.456L12 8.928l1.8-2.472V0zm3.6 6.456v3.072l2.904-.96L20.52 3.36l-2.928-2.136zm2.904 2.112-1.8 2.496 2.928.936 6.144-1.992-1.128-3.432zM17.832 12l-2.928.936 1.8 2.496 6.144 1.992 1.128-3.432zm-1.128 3.432-2.904-.96v3.072l3.792 5.232 2.928-2.136zM13.8 17.544 12 15.072l-1.8 2.472V24h3.6zm-3.6 0v-3.072l-2.904.96L3.48 20.64l2.928 2.136zm-2.904-2.112 1.8-2.496L6.168 12 .024 13.992l1.128 3.432zM6.168 12l2.928-.936-1.8-2.496-6.144-1.992-1.128-3.432zm1.128-3.432 2.904.96V6.456L6.408 1.224 3.48 3.36Z',
+  },
+  'Cloudinary': {
+    color: '#3448C5',
+    path: 'M24 14.8598c0 2.1729-1.3757 3.974-3.5903 4.6996l-.0995.0318V17.989c1.3777-.5805 2.1869-1.7275 2.1869-3.1291-.0072-2-1.6087-3.6288-3.6082-3.6699h-.5964l-.1432-.5686c-.7025-2.8996-3.2886-4.9489-6.2721-4.97a6.3915 6.3915 0 0 0-5.811 3.664l-.1828.3757-.4175.0437a4.4311 4.4311 0 0 0-3.3052 2.088c-1.2803 2.0856-.6274 4.8143 1.4583 6.0947v1.6897h-.01l-.149-.0675a5.9402 5.9402 0 0 1-3.3658-4.3494c-.5787-3.2291 1.57-6.3161 4.7991-6.8948a7.8766 7.8766 0 0 1 6.9839-4.149c3.4724.025 6.535 2.28 7.5901 5.5883 2.5789.3366 4.5138 2.5245 4.5327 5.1251zm-15.3176-1.322h.5647a.0656.0656 0 0 0 .0457-.1113L7.084 11.2158l-.0007-.0007a.0656.0656 0 0 0-.0927.0007L4.78 13.4265a.0656.0656 0 0 0 .0477.1113h.5566a.0656.0656 0 0 1 .0657.0656v5.0574c0 .6588.534 1.1928 1.1928 1.1928H9.247a.0656.0656 0 0 0 .0457-.1113l-.33-.33a1.1928 1.1928 0 0 1-.348-.839v-4.97a.0676.0676 0 0 1 .0676-.0655zm9.769 2.5466h.5667a.0655.0655 0 0 0 .0457-.1133l-2.2107-2.2087-.0015-.0015a.0636.0636 0 0 0-.0899.0015L14.551 15.971a.0657.0657 0 0 0 .0457.1133h.5567a.0656.0656 0 0 1 .0656.0656v2.5108c0 .6588.534 1.1928 1.1928 1.1928h2.6063a.0655.0655 0 0 0 .0457-.1113l-.33-.33a1.1928 1.1928 0 0 1-.348-.839V16.15a.0656.0656 0 0 1 .0657-.0656zm-4.8844-1.2743h.5646a.0656.0656 0 0 0 .0477-.1114l-2.2107-2.2027-.0006-.0006a.0656.0656 0 0 0-.0928.0006l-2.2087 2.2068a.0656.0656 0 0 0 .0457.1113h.5626a.0676.0676 0 0 1 .0657.0676v3.7791c0 .6588.534 1.1928 1.1928 1.1928h2.5983a.0656.0656 0 0 0 .0477-.1113l-.332-.33a1.193 1.193 0 0 1-.346-.839v-3.6956c0-.0366.0291-.0665.0657-.0676z',
+  },
+  WhatsApp: { color: '#25D366', path: WHATSAPP_MARK },
+  Hostinger: {
+    color: '#673DE6',
+    path: 'M16.415 0v7.16l5.785 3.384V2.949L16.415 0ZM1.8 0v11.237h18.815L14.89 8.09l-7.457-.003V3.024L1.8 0Zm14.615 20.894v-5.019l-7.514-.005c.007.033-5.82-3.197-5.82-3.197l19.119.091V24l-5.785-3.106ZM1.8 13.551v7.343l5.633 2.949v-6.988L1.8 13.551Z',
+  },
+  Render: {
+    color: '#46E3B7',
+    path: 'M18.263.007c-3.121-.147-5.744 2.109-6.192 5.082-.018.138-.045.272-.067.405-.696 3.703-3.936 6.507-7.827 6.507-1.388 0-2.691-.356-3.825-.979a.2024.2024 0 0 0-.302.178V24H12v-8.999c0-1.656 1.338-3 2.987-3h2.988c3.382 0 6.103-2.817 5.97-6.244-.12-3.084-2.61-5.603-5.682-5.75',
+  },
+  Netlify: {
+    color: '#00C7B7',
+    path: 'M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z',
+  },
+  Vercel: {
+    color: '#000000',
+    path: 'm12 1.608 12 20.784H0Z',
+  },
+};
+
+function StackIcon({ name }) {
+  const mark = STACK_ICON_MARKS[name];
+  if (mark) {
+    return <svg aria-hidden="true" className="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill={mark.color}><path d={mark.path} /></svg>;
+  }
+  if (name === 'Nodemailer') {
+    return (
+      <svg aria-hidden="true" className="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#168DE2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+    );
+  }
+  if (name === 'PDF / Excel') {
+    return (
+      <svg aria-hidden="true" className="h-8 w-10 shrink-0" viewBox="0 0 40 32">
+        <path d="M3 3h14l5 5v21H3z" fill="#E53935" />
+        <path d="M17 3v6h5" fill="#fff" fillOpacity=".45" />
+        <text x="5" y="22" fill="white" fontSize="7" fontWeight="700">PDF</text>
+        <path d="M19 3h13l5 5v21H19z" fill="#217346" />
+        <path d="M32 3v6h5" fill="#fff" fillOpacity=".45" />
+        <text x="21" y="22" fill="white" fontSize="7" fontWeight="700">XLS</text>
+      </svg>
+    );
+  }
+  return <span aria-hidden="true" className="text-xl font-bold text-slate-500">{name.slice(0, 1)}</span>;
+}
+
+function WhatsAppMark({ className }) {
+  return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="currentColor"><path d={WHATSAPP_MARK} /></svg>;
+}
+
 function Stack() {
   const stack = useSection('stack', STACK);
   return (
@@ -775,9 +865,9 @@ function Stack() {
               <Card className="h-full p-6">
                 <h3 className="mb-4 text-base font-bold text-blue-800 md:text-lg">{s.group}</h3>
                 <div className="grid grid-cols-2 gap-3">
-                  {s.items.map(([e, n]) => (
+                  {s.items.map(([, n]) => (
                     <motion.div whileHover={{ y: -4, scale: 1.04 }} key={n} className="flex cursor-default flex-col items-center gap-1 rounded-2xl bg-blue-50 p-4 text-center">
-                      <span className="text-3xl">{e}</span>
+                      <StackIcon name={n} />
                       <span className="text-xs font-bold text-slate-700">{n}</span>
                     </motion.div>
                   ))}
@@ -864,9 +954,11 @@ function Contact() {
             <h2 className="relative mt-4 text-xl font-bold leading-tight tracking-tight sm:text-2xl md:text-3xl">Book your free demo</h2>
             <p className="relative mt-3 text-sm text-blue-100 md:text-base">Tell us about your shop. We will show you Mobixa live and set it up for you.</p>
             <div className="relative mt-8 space-y-3">
-              {[['💬', 'WhatsApp', BRAND.phone, `https://wa.me/${BRAND.whatsapp}`], ['✉️', 'Email', BRAND.email, `mailto:${BRAND.email}`], ['📍', 'Location', BRAND.address, null]].map(([e, k, v, href]) => (
+              {[['WhatsApp', BRAND.phone, `https://wa.me/${BRAND.whatsapp}`], ['Email', BRAND.email, `mailto:${BRAND.email}`], ['Location', BRAND.address, null]].map(([k, v, href]) => (
                 <div key={k} className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 backdrop-blur transition hover:bg-white/20">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-xl">{e}</span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-xl">
+                    {k === 'WhatsApp' ? <WhatsAppMark className="h-6 w-6 text-[#25D366]" /> : k === 'Email' ? '✉️' : '📍'}
+                  </span>
                   <div><div className="text-xs text-blue-200">{k}</div>{href ? <a href={href} className="font-bold hover:underline">{v}</a> : <div className="font-bold">{v}</div>}</div>
                 </div>
               ))}
@@ -929,10 +1021,11 @@ function Footer() {
         <div>
           <h4 className="mb-4 font-bold text-white">Contact</h4>
           <ul className="space-y-2 text-sm">
-            <li>💬 <a href={`https://wa.me/${BRAND.whatsapp}`} className="hover:text-white">{BRAND.phone}</a></li>
+            <li className="flex items-center gap-2"><WhatsAppMark className="h-4 w-4 text-[#25D366]" /><a href={`https://wa.me/${BRAND.whatsapp}`} className="hover:text-white">{BRAND.phone}</a></li>
             <li>✉️ <a href={`mailto:${BRAND.email}`} className="hover:text-white">{BRAND.email}</a></li>
             <li>📍 {BRAND.address}</li>
           </ul>
+          <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-4 h-auto w-32 max-w-full object-contain" loading="lazy" />
         </div>
       </div>
       <div className="flex items-center justify-center gap-3 border-t border-white/10 py-5 text-xs">
@@ -962,12 +1055,14 @@ function FloatingActions() {
         )}
       </AnimatePresence>
       <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full animate-glow bg-[#25D366] text-2xl text-white shadow-xl shadow-green-600/30 transition hover:scale-110">💬</a>
+        className="flex h-14 w-14 items-center justify-center rounded-full animate-glow bg-[#25D366] text-white shadow-xl shadow-green-600/30 transition hover:scale-110">
+        <WhatsAppMark className="h-7 w-7" />
+      </a>
     </div>
   );
 }
 
-export default function Portfolio() {
+export default function Portfolio({ section }) {
   return (
     <PortfolioProvider>
       <MotionConfig reducedMotion="user">
@@ -978,7 +1073,7 @@ export default function Portfolio() {
         <Clients />
         <Overview />
         <Band />
-        <Features />
+        <Features initialRole={section === 'customers' ? 'customer' : undefined} />
         <Videos />
         <Pricing />
         <Feedback />

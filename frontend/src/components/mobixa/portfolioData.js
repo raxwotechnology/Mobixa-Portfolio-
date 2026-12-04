@@ -28,9 +28,9 @@ export const HERO = {
 export const NAV = [
   ['overview', 'Overview'],
   ['features', 'Features'],
+  ['customers', 'Customers'],
   ['videos', 'Videos'],
   ['pricing', 'Price'],
-  ['customers', 'Customers'],
   ['feedback', 'Feedback'],
   ['gallery', 'Gallery'],
   ['stack', 'Stack'],
