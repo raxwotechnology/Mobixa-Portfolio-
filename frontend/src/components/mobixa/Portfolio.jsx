@@ -563,15 +563,14 @@ function Pricing() {
   const price = (p) => (p[cur] == null ? 'Custom' : cur === 'lkr' ? `LKR ${p.lkr.toLocaleString()}` : `${p.usd} USDT`);
 
   return (
-    <section data-section="pricing" className="relative overflow-hidden bg-gradient-to-b from-blue-950 via-blue-900 to-blue-950 py-24 text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-80 w-[640px] -translate-x-1/2 rounded-full bg-blue-500/30 blur-[120px]" />
+    <section data-section="pricing" className="relative overflow-hidden bg-blue-100/70 py-24 text-slate-900">
       <div className={`${WRAP} relative`}>
-        <SectionTitle id="pricing" light kicker="Pricing" title="Simple plans for every shop" />
+        <SectionTitle id="pricing" kicker="Pricing" title="Simple plans for every shop" />
         <div className="-mt-6 mb-12 flex justify-center">
-          <div className="relative inline-flex rounded-full bg-white/10 p-1 backdrop-blur">
+          <div className="relative inline-flex rounded-full bg-slate-100 p-1">
             {[['lkr', 'LKR'], ['usd', 'USDT']].map(([c, l]) => (
-              <button type="button" key={c} onClick={() => setCur(c)} className={`relative rounded-full px-7 py-2 text-sm font-bold transition-colors ${cur === c ? 'text-blue-800' : 'text-white/70'}`}>
-                {cur === c && <motion.span layoutId="cur-pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+              <button type="button" key={c} onClick={() => setCur(c)} className={`relative rounded-full px-7 py-2 text-sm font-bold transition-colors ${cur === c ? 'text-blue-800' : 'text-slate-500'}`}>
+                {cur === c && <motion.span layoutId="cur-pill" className="absolute inset-0 rounded-full bg-white shadow-sm" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                 <span className="relative">{l}</span>
               </button>
             ))}
@@ -581,23 +580,23 @@ function Pricing() {
         <div className="grid gap-6 pt-4 md:grid-cols-2 lg:grid-cols-4">
           {plans.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
-              <div className={`relative flex h-full flex-col rounded-3xl p-7 transition hover:-translate-y-2 ${p.popular ? 'bg-white text-slate-900 shadow-[0_20px_60px_-10px_rgba(56,189,248,0.55)] lg:-mt-4 lg:pb-11' : 'bg-white/[0.06] ring-1 ring-white/15 backdrop-blur'}`}>
+              <div className={`relative flex h-full flex-col rounded-3xl border bg-white p-7 transition hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-900/10 ${p.popular ? 'border-blue-500 shadow-[0_20px_60px_-10px_rgba(56,189,248,0.3)] lg:-mt-4 lg:pb-11' : 'border-slate-200 shadow-sm'}`}>
                 {p.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-400 to-blue-600 px-4 py-1 text-xs font-bold tracking-wide text-white">⭐ MOST POPULAR</span>}
                 <div className="text-3xl">{p.emoji}</div>
                 <h3 className="mt-2 text-xl font-bold md:text-2xl">{p.name}</h3>
-                <p className={`text-sm ${p.popular ? 'text-slate-500' : 'text-blue-100/70'}`}>{p.for}</p>
+                <p className="text-sm text-slate-500">{p.for}</p>
                 <div className="mt-5 min-h-[40px]">
                   <AnimatePresence mode="wait">
                     <motion.div key={cur} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.25 }} className="text-2xl font-bold tracking-tight md:text-3xl">{price(p)}</motion.div>
                   </AnimatePresence>
                 </div>
-                {p[cur] != null && <div className={`text-sm ${p.popular ? 'text-slate-500' : 'text-blue-100/70'}`}>per month</div>}
+                {p[cur] != null && <div className="text-sm text-slate-500">per month</div>}
                 <ul className="mt-6 flex-1 space-y-2.5 text-sm">
                   {p.features.map((f) => (
-                    <li key={f} className="flex gap-2.5"><span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${p.popular ? 'bg-blue-100 text-blue-700' : 'bg-white/15 text-sky-200'}`}>✓</span>{f}</li>
+                    <li key={f} className="flex gap-2.5"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[11px] font-bold text-blue-700">✓</span>{f}</li>
                   ))}
                 </ul>
-                <a href="#contact" className={`mt-8 rounded-full py-3.5 text-center font-bold transition ${p.popular ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-600/30 hover:from-blue-700 hover:to-blue-800' : 'border border-white/30 hover:bg-white/10'}`}>
+                <a href="#contact" className={`mt-8 rounded-full py-3.5 text-center font-bold transition ${p.popular ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-600/30 hover:from-blue-700 hover:to-blue-800' : 'border border-blue-200 text-blue-700 hover:border-blue-300 hover:bg-blue-50'}`}>
                   {p[cur] == null ? '📞 Contact sales' : '🚀 Start free trial'}
                 </a>
               </div>
@@ -607,21 +606,21 @@ function Pricing() {
 
         <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight md:mt-24 md:text-3xl">Compare plans</h3>
         <Reveal>
-          <div className="overflow-x-auto rounded-3xl bg-white/[0.06] ring-1 ring-white/15 backdrop-blur">
+          <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full min-w-[680px] text-sm">
               <thead>
-                <tr className="bg-white/10">
+                <tr className="bg-slate-50">
                   <th className="p-4 text-left">Feature</th>
-                  {plans.map((p) => <th key={p.id} className={`p-4 ${p.popular ? 'text-sky-300' : ''}`}>{p.name}</th>)}
+                  {plans.map((p) => <th key={p.id} className={`p-4 ${p.popular ? 'text-blue-700' : ''}`}>{p.name}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {compare.map(([feat, ...vals]) => (
-                  <tr key={feat} className="border-t border-white/10 transition hover:bg-white/5">
-                    <td className="p-4 text-blue-50">{feat}</td>
+                  <tr key={feat} className="border-t border-slate-100 transition hover:bg-blue-50/50">
+                    <td className="p-4 text-slate-600">{feat}</td>
                     {vals.map((v, i) => (
                       <td key={i} className="p-4 text-center">
-                        {v === true ? <span className="font-bold text-sky-300">✓</span> : v === false ? <span className="text-white/25">—</span> : <span className="font-semibold">{v}</span>}
+                        {v === true ? <span className="font-bold text-blue-600">✓</span> : v === false ? <span className="text-slate-300">—</span> : <span className="font-semibold">{v}</span>}
                       </td>
                     ))}
                   </tr>
