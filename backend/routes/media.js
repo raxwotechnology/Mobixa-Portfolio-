@@ -2,12 +2,23 @@ import { Router } from "express";
 import { ApiError, isObjectId, parseBody } from "../lib/api.js";
 import { connectDb } from "../lib/db.js";
 import { toMediaDTO } from "../lib/dto.js";
-import { mediaCreateSchema, mediaUpdateSchema, reorderSchema } from "../lib/validators.js";
+import {
+  mediaCreateSchema,
+  mediaUpdateSchema,
+  mediaUploadFinalizeSchema,
+  mediaUploadSignatureSchema,
+  reorderSchema,
+} from "../lib/validators.js";
 import { logActivity } from "../lib/activity.js";
 import { categoryNameMap, listCategories, listMedia } from "../lib/admin-data.js";
-import { fileKind, receiveFile, removeUpload } from "../lib/storage.js";
-import { MAX_IMAGE_BYTES } from "../lib/constants.js";
+import { fileKind, removeUpload } from "../lib/storage.js";
+import { MAX_IMAGE_BYTES, MAX_VIDEO_BYTES } from "../lib/constants.js";
 import { parseVideoUrl, youtubeThumb } from "../lib/media-utils.js";
+import {
+  createCloudinaryUploadSignature,
+  deleteCloudinaryAsset,
+  verifyCloudinaryUpload,
+} from "../lib/cloudinary.js";
 import { Category } from "../models/Category.js";
 import { Media } from "../models/Media.js";
 
@@ -66,44 +77,55 @@ router.post("/", async (req, res) => {
   res.status(201).json({ media: toMediaDTO(doc.toObject(), await categoryNameMap()) });
 });
 
-// Upload a photo or video from the admin's computer (multipart, field "file"). Arrives as a draft.
-router.post("/upload", receiveFile, async (req, res) => {
-  const file = req.file;
-  if (!file) throw new ApiError(400, "Choose a file to upload");
-  const type = fileKind(file.filename);
-  if (type === "image" && file.size > MAX_IMAGE_BYTES) {
-    await removeUpload(file.filename);
-    throw new ApiError(400, "Images can be up to 10 MB");
+router.post("/upload-signature", async (req, res) => {
+  const { type } = parseBody(req, mediaUploadSignatureSchema);
+  res.json(createCloudinaryUploadSignature(type));
+});
+
+// The browser uploads directly to Cloudinary so Vercel never has to proxy large video files.
+router.post("/upload", async (req, res) => {
+  const body = parseBody(req, mediaUploadFinalizeSchema);
+  if (fileKind(body.originalFilename) !== body.type) {
+    throw new ApiError(400, "The selected file type does not match the upload");
   }
-  await connectDb();
+  const uploaded = verifyCloudinaryUpload(body.upload, body.type, body.upload.public_id);
+  const maxBytes = body.type === "image" ? MAX_IMAGE_BYTES : MAX_VIDEO_BYTES;
+  if (uploaded.bytes > maxBytes) {
+    await deleteCloudinaryAsset(uploaded.publicId, uploaded.resourceType);
+    throw new ApiError(400, body.type === "image" ? "Images can be up to 10 MB" : "Videos can be up to 100 MB");
+  }
+
+  let doc;
   try {
+    await connectDb();
     const last = await Media.findOne().sort({ displayOrder: -1 }).select("displayOrder").lean();
-    const url = `/uploads/${file.filename}`;
-    const doc = await Media.create({
-      title:
-        String(req.body.title || "")
-          .trim()
-          .slice(0, 120) || "Untitled",
-      type,
-      source: "local",
-      url,
-      fileName: file.filename,
-      thumbnailUrl: type === "image" ? url : "",
-      bytes: file.size,
+    const thumbnailUrl =
+      body.type === "image"
+        ? uploaded.url
+        : uploaded.url.replace("/video/upload/", "/video/upload/so_0,f_jpg/").replace(/\.(mp4|webm)$/i, ".jpg");
+    doc = await Media.create({
+      title: body.title,
+      type: body.type,
+      source: "cloudinary",
+      url: uploaded.url,
+      fileName: body.originalFilename,
+      cloudinaryPublicId: uploaded.publicId,
+      cloudinaryResourceType: uploaded.resourceType,
+      thumbnailUrl,
+      bytes: uploaded.bytes,
       displayOrder: (last?.displayOrder ?? -1) + 1,
     });
-    await logActivity(
-      req.admin.email,
-      "media-created",
-      "media",
-      String(doc._id),
-      `${doc.type}: ${doc.title}`,
-    );
-    res.status(201).json({ media: toMediaDTO(doc.toObject(), await categoryNameMap()) });
   } catch (err) {
-    await removeUpload(file.filename).catch(() => {}); // do not leave an orphan file behind
+    try {
+      await deleteCloudinaryAsset(uploaded.publicId, uploaded.resourceType);
+    } catch (cleanupErr) {
+      console.error("[cloudinary] failed to clean up an unrecorded upload", cleanupErr.message);
+    }
     throw err;
   }
+
+  await logActivity(req.admin.email, "media-created", "media", String(doc._id), `${doc.type}: ${doc.title}`);
+  res.status(201).json({ media: toMediaDTO(doc.toObject(), await categoryNameMap()) });
 });
 
 // Declared before "/:id" so "reorder" is not read as an id.
@@ -167,6 +189,9 @@ router.delete("/:id", async (req, res) => {
   // Remove the stored file first. Two attempts; if both fail the record is still removed
   // (so it disappears from the site) and the leftover file is logged for manual cleanup.
   let cleanupFailed = false;
+  if (media.source === "cloudinary" && media.cloudinaryPublicId) {
+    await deleteCloudinaryAsset(media.cloudinaryPublicId, media.cloudinaryResourceType || media.type);
+  }
   if (media.source === "local" && media.fileName) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {

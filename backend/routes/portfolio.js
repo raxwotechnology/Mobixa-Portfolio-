@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { Router } from "express";
 import multer from "multer";
 import { z } from "zod";
@@ -5,6 +6,7 @@ import { ApiError, isObjectId, parseBody } from "../lib/api.js";
 import { connectDb, hasDb } from "../lib/db.js";
 import { logActivity } from "../lib/activity.js";
 import { parseVideoUrl } from "../lib/media-utils.js";
+import { deleteCloudinaryAsset, uploadImageBuffer } from "../lib/cloudinary.js";
 import { PortfolioItem } from "../models/PortfolioItem.js";
 import { PortfolioContent } from "../models/PortfolioContent.js";
 
@@ -22,7 +24,7 @@ const toDTO = (d) => ({
   device: d.device,
   youtube: d.youtube,
   steps: d.steps ?? [],
-  imageUrl: d.image?.contentType ? `/api/portfolio/image/${d._id}` : "",
+  imageUrl: d.image?.url || (d.image?.contentType ? `/api/portfolio/image/${d._id}` : ""),
 });
 
 // ---- public: what the home page shows, and the stored images
@@ -83,20 +85,55 @@ const schema = z.discriminatedUnion("kind", [
 router.post("/", receive, async (req, res) => {
   const body = parseBody(req, schema);
   const doc = { ...body };
+  let uploadedImage = null;
   if (body.kind === "client" || body.kind === "gallery" || body.kind === "screen") {
     const type = req.file ? sniffImage(req.file.buffer) : null;
     if (!type) throw new ApiError(400, "Choose a JPG, PNG or WebP image");
-    doc.image = { data: req.file.buffer, contentType: type };
+    const publicId = `mobixa-${crypto.randomUUID()}`;
+    uploadedImage = await uploadImageBuffer(req.file.buffer, type, publicId);
+    doc.image = {
+      url: uploadedImage.url,
+      publicId: uploadedImage.publicId,
+      resourceType: uploadedImage.resourceType,
+      contentType: type,
+    };
   }
   if (body.youtube) doc.youtube = parseVideoUrl(body.youtube).externalId;
   if (body.kind === "video") doc.steps = (body.steps ?? "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 6);
 
-  await connectDb();
-  // One screenshot per module and device: a new upload replaces the old one.
-  if (body.kind === "screen") await PortfolioItem.deleteMany({ kind: "screen", title: body.title, device: body.device });
-  const last = await PortfolioItem.findOne().sort({ displayOrder: -1 }).select("displayOrder").lean();
-  doc.displayOrder = (last?.displayOrder ?? -1) + 1;
-  const saved = await PortfolioItem.create(doc);
+  let saved;
+  let replacedScreens = [];
+  try {
+    await connectDb();
+    if (body.kind === "screen") {
+      replacedScreens = await PortfolioItem.find({ kind: "screen", title: body.title, device: body.device })
+        .select("image.publicId image.resourceType")
+        .lean();
+    }
+    const last = await PortfolioItem.findOne().sort({ displayOrder: -1 }).select("displayOrder").lean();
+    doc.displayOrder = (last?.displayOrder ?? -1) + 1;
+    saved = await PortfolioItem.create(doc);
+  } catch (err) {
+    if (uploadedImage) {
+      try {
+        await deleteCloudinaryAsset(uploadedImage.publicId, uploadedImage.resourceType);
+      } catch (cleanupErr) {
+        console.error("[cloudinary] failed to clean up an unrecorded portfolio image", cleanupErr.message);
+      }
+    }
+    throw err;
+  }
+  if (body.kind === "screen" && replacedScreens.length) {
+    await PortfolioItem.deleteMany({ kind: "screen", title: body.title, device: body.device, _id: { $ne: saved._id } });
+    for (const old of replacedScreens) {
+      if (!old.image?.publicId) continue;
+      try {
+        await deleteCloudinaryAsset(old.image.publicId, old.image.resourceType || "image");
+      } catch (err) {
+        console.error("[cloudinary] failed to clean up a replaced portfolio image", err.message);
+      }
+    }
+  }
   await logActivity(req.admin.email, "portfolio-created", "portfolio", String(saved._id), `${body.kind}: ${body.title ?? body.name}`);
   res.status(201).json({ item: toDTO(saved.toObject()) });
 });
@@ -151,8 +188,12 @@ router.delete("/content/:section", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   if (!isObjectId(req.params.id)) throw new ApiError(404, "Not found");
   await connectDb();
-  const doc = await PortfolioItem.findByIdAndDelete(req.params.id).select("kind title name").lean();
+  const doc = await PortfolioItem.findById(req.params.id);
   if (!doc) throw new ApiError(404, "Not found");
+  if (doc.image?.publicId) {
+    await deleteCloudinaryAsset(doc.image.publicId, doc.image.resourceType || "image");
+  }
+  await doc.deleteOne();
   await logActivity(req.admin.email, "portfolio-deleted", "portfolio", req.params.id, `${doc.kind}: ${doc.title ?? doc.name}`);
   res.json({ ok: true });
 });

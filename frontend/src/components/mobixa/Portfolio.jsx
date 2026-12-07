@@ -130,7 +130,6 @@ function Phone({ shot, label, className = 'w-52' }) {
   const srcs = useShotSrcs(shot, 'mobile');
   return (
     <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
-      <div className="absolute left-1/2 top-1.5 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-slate-900" />
       <Img key={shot + 'mobile'} srcs={srcs} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
     </div>
   );
@@ -999,7 +998,7 @@ function Footer() {
   const BRAND = useBrand();
   const roles = useSection('roles', ROLES);
   return (
-    <footer className="bg-blue-950 text-blue-200/80">
+    <footer className="bg-black text-white">
       <div className={`${WRAP} grid gap-10 py-16 md:grid-cols-4`}>
         <div>
           <div className="flex items-center gap-2.5">
@@ -1024,7 +1023,7 @@ function Footer() {
             <li>✉️ <a href={`mailto:${BRAND.email}`} className="hover:text-white">{BRAND.email}</a></li>
             <li>📍 {BRAND.address}</li>
           </ul>
-          <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-4 h-auto w-32 max-w-full object-contain" loading="lazy" />
+          <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-8 h-auto w-28 max-w-full object-contain" loading="lazy" />
         </div>
       </div>
       <div className="flex items-center justify-center gap-3 border-t border-white/10 py-5 text-xs">
