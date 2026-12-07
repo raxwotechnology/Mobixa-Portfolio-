@@ -358,8 +358,11 @@ export function MediaManager({ initialMedia, categories }) {
       <Modal open={!!deleting} title="Delete this item?" onClose={() => setDeleting(null)}>
         <p className="text-stone-600">
           “{deleting?.title}” will be removed from the site
-          {deleting?.source === "local" ? " and its file deleted from the server" : ""}. This cannot be
-          undone.
+          {deleting?.source === "local"
+            ? " and its file deleted from the server"
+            : deleting?.source === "cloudinary"
+              ? " and its file deleted from Cloudinary"
+              : ""}. This cannot be undone.
         </p>
         <div className="mt-6 flex justify-end gap-3">
           <button className="btn-admin-ghost" onClick={() => setDeleting(null)}>

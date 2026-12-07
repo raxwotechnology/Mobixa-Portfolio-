@@ -4,6 +4,7 @@ import {
   MAX_IMAGE_BYTES,
   MAX_VIDEO_BYTES,
 } from "@/lib/constants";
+import { api } from "@/lib/client-api";
 import { formatBytes } from "@/lib/media-utils";
 /** Returns an error message if the file is not allowed, otherwise the kind of upload. */
 export function checkFile(file) {
@@ -24,27 +25,62 @@ export function checkFile(file) {
   }
   return { error: `${file.name}: only JPG, PNG, WebP images and MP4, WebM videos are allowed.` };
 }
-/** Sends the file to the server (multipart), reporting progress 0..100. Resolves with the new media item. */
-export function uploadFile(file, title, onProgress) {
+/** Uploads directly to Cloudinary using a short-lived signature from the authenticated server. */
+export async function uploadFile(file, title, onProgress) {
+  const type = checkFile(file);
+  if ("error" in type) throw new Error(type.error);
+  const signed = await api("/api/admin/media/upload-signature", {
+    body: { type: type.kind },
+  });
   const form = new FormData();
-  form.append("title", title);
   form.append("file", file);
-  return new Promise((resolve, reject) => {
+  form.append("api_key", signed.apiKey);
+  form.append("timestamp", String(signed.timestamp));
+  form.append("signature", signed.signature);
+  form.append("allowed_formats", signed.allowed_formats);
+  form.append("overwrite", String(signed.overwrite));
+  form.append("public_id", signed.public_id);
+
+  const uploaded = await new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/admin/media/upload");
+    xhr.open(
+      "POST",
+      `https://api.cloudinary.com/v1_1/${encodeURIComponent(signed.cloudName)}/${signed.resourceType}/upload`,
+    );
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
     xhr.onerror = () => reject(new Error("Upload failed. Check your connection and try again."));
+    xhr.onabort = () => reject(new Error("Upload was cancelled."));
     xhr.onload = () => {
       let data = null;
       try {
         data = JSON.parse(xhr.responseText);
       } catch {
-        /* not JSON */
+        reject(new Error("Cloudinary returned an invalid response."));
+        return;
       }
-      if (xhr.status === 401) window.location.href = "/admin/login";
-      if (xhr.status >= 200 && xhr.status < 300 && data?.media) resolve(data.media);
-      else reject(new Error(data?.error || "The server rejected the upload."));
+      if (xhr.status >= 200 && xhr.status < 300 && data?.public_id) resolve(data);
+      else reject(new Error(data?.error?.message || "Cloudinary rejected the upload."));
     };
     xhr.send(form);
   });
+
+  onProgress(99);
+  const result = await api("/api/admin/media/upload", {
+    body: {
+      type: type.kind,
+      title,
+      originalFilename: file.name,
+      upload: {
+        public_id: uploaded.public_id,
+        secure_url: uploaded.secure_url,
+        resource_type: uploaded.resource_type,
+        format: uploaded.format,
+        bytes: uploaded.bytes,
+        version: uploaded.version,
+        signature: uploaded.signature,
+      },
+    },
+  });
+  onProgress(100);
+  return result.media;
 }

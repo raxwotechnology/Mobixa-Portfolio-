@@ -64,4 +64,21 @@ export const mediaCreateSchema = z.object({
   status: statusSchema.default("draft"),
   thumbnailUrl: optionalUrl.default(""),
 });
+export const mediaUploadSignatureSchema = z.object({
+  type: z.enum(["image", "video"]),
+});
+export const mediaUploadFinalizeSchema = z.object({
+  type: z.enum(["image", "video"]),
+  title: text(120).min(1, "Title is required"),
+  originalFilename: text(255).min(1, "Choose a file to upload"),
+  upload: z.object({
+    public_id: z.string().min(1).max(255),
+    secure_url: httpUrl,
+    resource_type: z.enum(["image", "video"]),
+    format: z.string().min(1).max(20),
+    bytes: z.number().int().positive(),
+    version: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
+    signature: z.string().regex(/^[a-f\d]{40}$/i),
+  }),
+});
 export const reorderSchema = z.object({ ids: z.array(z.string().min(1)).min(1).max(500) });

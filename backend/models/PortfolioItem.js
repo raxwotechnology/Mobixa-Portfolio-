@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-// One collection for everything the admin can add to the home page. Images live in the document
-// itself because Vercel's filesystem is read-only (shortcut: ~2 MB cap per image, move to object storage if it grows).
+// One collection for everything the admin can add to the home page. Existing MongoDB image data
+// remains supported while new image uploads are stored in Cloudinary.
 const PortfolioItemSchema = new Schema(
   {
     kind: { type: String, required: true, enum: ["client", "gallery", "testimonial", "video", "voice", "screen"], index: true },
@@ -13,7 +13,13 @@ const PortfolioItemSchema = new Schema(
     galleryType: { type: String, enum: ["system", "shop"] },
     youtube: String,
     steps: [String],
-    image: { data: Buffer, contentType: String },
+    image: {
+      data: Buffer,
+      contentType: String,
+      url: String,
+      publicId: String,
+      resourceType: String,
+    },
     displayOrder: { type: Number, default: 0 },
   },
   { timestamps: true },
