@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { api } from "@/lib/client-api";
-import { Icon, initials } from "./ui";
+import { Icon, Kbd, initials } from "./ui";
+import { CommandPalette } from "./CommandPalette";
 
 const NAV = [
   { group: "Overview", items: [{ href: "/admin", label: "Dashboard", icon: "dashboard" }] },
@@ -21,6 +22,7 @@ export function AdminShell({ email, name, children }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [palette, setPalette] = useState(false);
   const isActive = (href) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
   const current = ALL.find((n) => isActive(n.href));
 
@@ -31,6 +33,17 @@ export function AdminShell({ email, name, children }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPalette((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   async function logout() {
     try {
@@ -132,6 +145,8 @@ export function AdminShell({ email, name, children }) {
         )}
       </AnimatePresence>
 
+      <CommandPalette open={palette} onClose={() => setPalette(false)} onLogout={logout} />
+
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur sm:px-8">
           <div className="flex items-center gap-3">
@@ -149,9 +164,21 @@ export function AdminShell({ email, name, children }) {
               <span className="font-semibold text-slate-900">{current?.label ?? "Admin"}</span>
             </nav>
           </div>
-          <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost !h-9">
-            View live site <Icon name="external" size={15} />
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPalette(true)}
+              className="hidden h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 pl-3 pr-2 text-sm text-slate-500 transition hover:border-slate-300 hover:bg-white sm:flex"
+            >
+              <Icon name="search" size={15} /> Search or jump to… <Kbd>Ctrl K</Kbd>
+            </button>
+            <button type="button" onClick={() => setPalette(true)} aria-label="Search" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 sm:hidden">
+              <Icon name="search" size={20} />
+            </button>
+            <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost !h-9">
+              <span className="hidden sm:inline">View live site</span><span className="sm:hidden">Site</span> <Icon name="external" size={15} />
+            </a>
+          </div>
         </header>
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
           <div className="mx-auto w-full max-w-6xl">{children}</div>

@@ -23,6 +23,9 @@ const ICONS = {
   grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   info: "M12 8h.01M11 12h1v5h1M12 21a9 9 0 100-18 9 9 0 000 18z",
   upload: "M12 16V4M7 9l5-5 5 5M4 20h16",
+  search: "M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-4.3-4.3",
+  eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z",
+  refresh: "M4 4v6h6M20 20v-6h-6M20 9A8 8 0 006.3 6.3L4 10M4 15a8 8 0 0013.7 2.7L20 14",
 };
 
 export function Icon({ name, size = 18, className = "" }) {
@@ -159,3 +162,9 @@ export const initials = (name = "") =>
     .slice(0, 2)
     .map((p) => p[0].toUpperCase())
     .join("") || "A";
+
+export const Skeleton = ({ className = "" }) => <div aria-hidden="true" className={`animate-pulse rounded-lg bg-slate-200/70 ${className}`} />;
+
+export const Kbd = ({ children }) => (
+  <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] font-medium text-slate-500">{children}</kbd>
+);

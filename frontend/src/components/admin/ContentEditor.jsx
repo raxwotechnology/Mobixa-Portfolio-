@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, errMsg } from "@/lib/client-api";
 import { BRAND, COMPARE, HERO, PLANS, RAXWO, ROLES, STACK, STATS, WHY_US } from "@/components/mobixa/portfolioData";
 import { usePortfolio } from "@/components/mobixa/adminTools";
-import { Badge, Card, Icon, Spinner } from "./ui";
+import { Badge, Card, Icon, Kbd, Spinner } from "./ui";
 import { useToast } from "./Toast";
 
 // A tiny schema language: obj / list (of objects) / rows (of [a, b, c] tuples) plus a few leaf types.
@@ -165,7 +165,7 @@ function strip(node, v) {
   return v;
 }
 
-export function ContentEditor({ section }) {
+export function ContentEditor({ section, onDirty }) {
   const { content, reload } = usePortfolio();
   const toast = useToast();
   const cfg = SECTIONS[section];
@@ -189,6 +189,22 @@ export function ContentEditor({ section }) {
       setBusy(false);
     }
   }
+
+  useEffect(() => {
+    onDirty?.(dirty);
+    return () => onDirty?.(false);
+  }, [dirty]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        if (dirty && !busy) save();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }); // runs every render so it always saves the latest draft
 
   async function reset() {
     if (!window.confirm("Go back to the original text for this section?")) return;
@@ -220,7 +236,7 @@ export function ContentEditor({ section }) {
         <div className="flex items-center gap-2">
           <button type="button" disabled={busy || !saved} onClick={reset} className="btn-admin-ghost">Restore original</button>
           <button type="button" disabled={busy || !dirty} onClick={save} className="btn-admin">
-            {busy ? (<><Spinner /> Saving…</>) : "Save changes"}
+            {busy ? (<><Spinner /> Saving…</>) : (<>Save changes <Kbd>Ctrl S</Kbd></>)}
           </button>
         </div>
       </div>

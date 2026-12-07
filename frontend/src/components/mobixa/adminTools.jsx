@@ -4,23 +4,24 @@ import { BRAND } from './portfolioData';
 
 // Content the admin added lives in the database. A section shows it instead of the built-in
 // sample content as soon as it has at least one item of its kind.
-const Ctx = createContext({ items: [], content: {}, loaded: false, reload: () => {} });
+const Ctx = createContext({ items: [], content: {}, loaded: false, version: 0, reload: () => {} });
 export const usePortfolio = () => useContext(Ctx);
 
 export function PortfolioProvider({ children }) {
   const [items, setItems] = useState([]);
   const [content, setContent] = useState({});
   const [loaded, setLoaded] = useState(false);
+  const [version, setVersion] = useState(0);
 
   const reload = useCallback(() => {
-    api('/api/portfolio').then((d) => { setItems(d.items); setContent(d.content ?? {}); }).catch(() => {}).finally(() => setLoaded(true));
+    api('/api/portfolio').then((d) => { setItems(d.items); setContent(d.content ?? {}); setVersion((v) => v + 1); }).catch(() => {}).finally(() => setLoaded(true));
   }, []);
 
   useEffect(() => {
     reload();
   }, [reload]);
 
-  return <Ctx.Provider value={{ items, content, loaded, reload }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ items, content, loaded, version, reload }}>{children}</Ctx.Provider>;
 }
 
 export const useKind = (kind) => usePortfolio().items.filter((i) => i.kind === kind);
