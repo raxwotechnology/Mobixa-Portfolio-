@@ -1,131 +1,130 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { api } from "@/lib/client-api";
+import { Icon, initials } from "./ui";
+
 const NAV = [
-  { href: "/admin", label: "Dashboard", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" },
-  { href: "/admin/portfolio", label: "Home page content", icon: "M4 5h16v14H4zM4 9h16M9 9v10" },
+  { group: "Overview", items: [{ href: "/admin", label: "Dashboard", icon: "dashboard" }] },
+  { group: "Website", items: [{ href: "/admin/portfolio", label: "Website content", icon: "content" }] },
   {
-    href: "/admin/settings",
-    label: "Settings",
-    icon: "M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.7a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.7a7 7 0 002-1.2l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z",
+    group: "System",
+    items: [
+      { href: "/admin/activity", label: "Activity log", icon: "activity" },
+      { href: "/admin/settings", label: "Settings", icon: "settings" },
+    ],
   },
-  { href: "/admin/activity", label: "Activity log", icon: "M12 8v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
 ];
-function Icon({ d }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={d} />
-    </svg>
-  );
-}
+const ALL = NAV.flatMap((g) => g.items);
+
 export function AdminShell({ email, name, children }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const isActive = (href) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+  const current = ALL.find((n) => isActive(n.href));
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   async function logout() {
     try {
       await api("/api/auth/logout", { method: "POST", body: {} });
     } catch {
-      /* ignore, redirect anyway */
+      /* redirect anyway */
     }
     navigate("/admin/login", { replace: true });
   }
-  const sidebar = (
-    <nav aria-label="Admin" className="flex h-full flex-col gap-1 p-4">
-      <div className="mb-5 flex items-center gap-3 px-2 py-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-md bg-brand font-display font-bold text-white">
-          M
-        </span>
-        <span className="font-display font-bold">Mobixa Admin</span>
-      </div>
-      {NAV.map((n, i) => {
-        const active = isActive(n.href);
-        return (
-          <div key={n.href} className="contents">
-            {n.group && n.group !== NAV[i - 1]?.group && (
-              <p className="mb-1 mt-4 px-3 font-mono text-[11px] uppercase tracking-widest text-stone-400">{n.group}</p>
-            )}
-          <Link
-            to={n.href}
-            onClick={() => setOpen(false)}
-            aria-current={active ? "page" : undefined}
-            className={`relative flex min-h-[44px] items-center gap-3 rounded-md px-3 text-[15px] font-medium transition-colors ${active ? "text-brand-dark" : "text-stone-600 hover:bg-stone-100"}`}
-          >
-            {active && (
-              <motion.span
-                layoutId="admin-nav-pill"
-                className="absolute inset-0 rounded-md bg-brand/10"
-                transition={{ type: "spring", stiffness: 400, damping: 34 }}
-              />
-            )}
-            <span className="relative">
-              <Icon d={n.icon} />
-            </span>
-            <span className="relative">{n.label}</span>
-          </Link>
-          </div>
-        );
-      })}
-      <div className="mt-auto flex flex-col gap-2 border-t border-stone-200 pt-4">
-        <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost">
-          View public site ↗
-        </a>
-        <div className="px-1 pt-2 text-xs text-stone-500">
-          <p className="truncate font-medium text-stone-700">{name}</p>
-          <p className="truncate">{email}</p>
-        </div>
-        <button type="button" onClick={logout} className="btn-admin-ghost">
-          Sign out
-        </button>
-      </div>
-    </nav>
-  );
-  return (
-    <div className="lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className="sticky top-0 hidden h-screen border-r border-stone-200 bg-white lg:block">
-        {sidebar}
-      </aside>
 
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 lg:hidden">
-        <span className="font-display font-bold">Mobixa Admin</span>
-        <button
-          type="button"
-          aria-label="Open menu"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-          className="btn-admin-ghost !px-3"
-        >
-          Menu
-        </button>
+  const sidebar = (
+    <div className="flex h-full flex-col bg-[#0b1437] text-slate-300">
+      <div className="flex h-16 shrink-0 items-center gap-3 px-5">
+        <img src="/mobixa-icon.png" alt="" className="h-9 w-9 rounded-lg bg-white object-contain p-0.5" />
+        <div className="leading-tight">
+          <p className="text-[15px] font-semibold text-white">Mobixa</p>
+          <p className="text-[11px] uppercase tracking-widest text-blue-300/70">Admin</p>
+        </div>
       </div>
+
+      <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3 py-2">
+        {NAV.map((g) => (
+          <div key={g.group} className="mb-5">
+            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">{g.group}</p>
+            <ul className="space-y-0.5">
+              {g.items.map((n) => {
+                const active = isActive(n.href);
+                return (
+                  <li key={n.href}>
+                    <Link
+                      to={n.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${active ? "text-white" : "text-slate-400 hover:bg-white/5 hover:text-white"}`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="admin-nav"
+                          className="absolute inset-0 rounded-lg bg-blue-600 shadow-lg shadow-blue-900/40"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        />
+                      )}
+                      <Icon name={n.icon} className="relative" />
+                      <span className="relative">{n.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="shrink-0 border-t border-white/10 p-3">
+        <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
+            {initials(name || email)}
+          </span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-sm font-medium text-white">{name || "Admin"}</p>
+            <p className="truncate text-xs text-slate-400">{email}</p>
+          </div>
+          <button
+            type="button"
+            onClick={logout}
+            aria-label="Sign out"
+            title="Sign out"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+          >
+            <Icon name="logout" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen lg:grid lg:grid-cols-[264px_1fr]">
+      <aside className="sticky top-0 hidden h-screen lg:block">{sidebar}</aside>
+
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-50 flex bg-stone-900/50 lg:hidden"
+            className="fixed inset-0 z-50 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
           >
+            <button type="button" aria-label="Close menu" className="absolute inset-0 bg-slate-900/60" onClick={() => setOpen(false)} />
             <motion.div
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
-              transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="h-full w-[260px] bg-white"
-              onClick={(e) => e.stopPropagation()}
+              transition={{ type: "spring", stiffness: 360, damping: 34 }}
+              className="relative h-full w-[264px] shadow-2xl"
             >
               {sidebar}
             </motion.div>
@@ -133,9 +132,31 @@ export function AdminShell({ email, name, children }) {
         )}
       </AnimatePresence>
 
-      <main className="min-w-0 p-4 sm:p-8">
-        <div className="mx-auto max-w-[1080px]">{children}</div>
-      </main>
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur sm:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+            >
+              <Icon name="menu" size={22} />
+            </button>
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+              <span className="hidden text-slate-400 sm:inline">Admin</span>
+              <span className="hidden text-slate-300 sm:inline">/</span>
+              <span className="font-semibold text-slate-900">{current?.label ?? "Admin"}</span>
+            </nav>
+          </div>
+          <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost !h-9">
+            View live site <Icon name="external" size={15} />
+          </a>
+        </header>
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }

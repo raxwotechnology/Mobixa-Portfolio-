@@ -15,7 +15,7 @@ import ActivityPage from "@/pages/admin/ActivityPage";
 // Wraps every /admin page: its own look and toast messages.
 function AdminRoot({ children }) {
   return (
-    <div className="admin-root min-h-screen bg-slate-50 text-slate-900">
+    <div className="admin-root min-h-screen bg-slate-100 text-slate-900" style={{ colorScheme: "light" }}>
       <ToastProvider>{children}</ToastProvider>
     </div>
   );
@@ -109,7 +109,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!isPortfolio && <ThemeToggle />}
+      {!isPortfolio && !location.pathname.startsWith("/admin") && <ThemeToggle />}
     </Providers>
   );
 }
