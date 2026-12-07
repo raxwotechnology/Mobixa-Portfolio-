@@ -998,7 +998,7 @@ function Footer() {
   const BRAND = useBrand();
   const roles = useSection('roles', ROLES);
   return (
-    <footer className="bg-blue-950 text-blue-200/80">
+    <footer className="bg-black text-white">
       <div className={`${WRAP} grid gap-10 py-16 md:grid-cols-4`}>
         <div>
           <div className="flex items-center gap-2.5">
@@ -1023,7 +1023,7 @@ function Footer() {
             <li>✉️ <a href={`mailto:${BRAND.email}`} className="hover:text-white">{BRAND.email}</a></li>
             <li>📍 {BRAND.address}</li>
           </ul>
-          <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-5 h-auto w-52 max-w-full object-contain" loading="lazy" />
+          <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-8 h-auto w-28 max-w-full object-contain" loading="lazy" />
         </div>
       </div>
       <div className="flex items-center justify-center gap-3 border-t border-white/10 py-5 text-xs">
