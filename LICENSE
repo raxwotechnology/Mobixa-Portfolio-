@@ -1,34 +1,41 @@
 PROPRIETARY SOFTWARE LICENSE - ALL RIGHTS RESERVED
 
-Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+Copyright (c) 2026 Mobixa Portfolio authors and/or Raxwo (Pvt) Ltd (rights holder to be confirmed). All rights reserved.
 
 This project, "Mobixa Portfolio" (the "Software"), includes its source code,
-object code, user interface, visual design, layout, text, graphics, images,
-data structures, scripts, configuration, documentation and any other materials
-in this repository that were created by or for Pahasara Bandara, Dineth Sanjula
-Weerakodye and Nipun Induwara (together, the "Copyright Holders"). These are
-the "Protected Materials".
+object code, user interface, visual design, layout, text, graphics, data
+structures, scripts, configuration, documentation and any other original
+materials in this repository that were created by or for its authors
+(together, the "Protected Materials"). Third-party materials are not part of
+the Protected Materials (see section 6).
 
 The Software is proprietary and confidential. It is NOT open source software.
 
-1. OWNERSHIP
+1. AUTHORS, RIGHTS HOLDER AND OWNERSHIP
 
-   a. The Protected Materials are jointly owned by the Copyright Holders,
-      subject to the ownership rights that the Copyright Holders have agreed
-      between themselves in a written agreement. Where there is no such
-      agreement, their respective rights are determined by applicable law.
-   b. This licence does not state or fix any share of ownership. It does not
-      assign or transfer any Copyright Holder's copyright to another
-      Copyright Holder or to anyone else. Any assignment, transfer or
-      allocation of rights requires a signed written agreement.
-   c. No title or ownership is transferred to you by your access to, or
+   a. The Software was written by Pahasara Bandara, Dineth Sanjula Weerakodye
+      and Nipun Induwara (the "Authors") and was developed under Raxwo (Pvt)
+      Ltd.
+   b. WHO HOLDS THE COPYRIGHT HAS NOT YET BEEN CONFIRMED IN WRITING. It may be
+      Raxwo (Pvt) Ltd, the Authors, or them jointly, depending on the
+      agreements between them and on applicable law. This licence does not
+      decide that question. Naming the Authors or Raxwo (Pvt) Ltd here is not
+      a statement that any of them owns the copyright.
+   c. The person or entity that lawfully holds the copyright in the Protected
+      Materials is referred to below as the "Rights Holder". Until the NOTICE
+      file records a written confirmation, the Rights Holder means Raxwo (Pvt)
+      Ltd and the Authors, each to the extent of whatever rights it has.
+   d. This licence does not assign or transfer any copyright between the
+      Authors, Raxwo (Pvt) Ltd or anyone else. An assignment or licence needs
+      a signed written agreement.
+   e. No title or ownership is transferred to you by your access to, or
       possession of, any copy of the Software.
 
 2. NO LICENSE GRANTED
 
    Except as expressly set out in section 4, no licence or other right of any
    kind is granted to you, whether by implication, estoppel or otherwise. All
-   rights not expressly granted are reserved by the Copyright Holders.
+   rights not expressly granted are reserved by the Rights Holder.
 
 3. RESTRICTIONS
 
@@ -52,8 +59,8 @@ The Software is proprietary and confidential. It is NOT open source software.
    h. reverse engineer, decompile or disassemble the Software, except to the
       limited extent that applicable law expressly permits despite this
       restriction;
-   i. use the Protected Materials, including the visual design, text, images
-      and source code, to build a product that reproduces them.
+   i. use the Protected Materials, including the visual design, text and
+      source code, to build a product that reproduces them.
 
    Nothing in this licence limits any right you have under applicable law that
    cannot be excluded by agreement, such as a statutory exception to
@@ -61,41 +68,42 @@ The Software is proprietary and confidential. It is NOT open source software.
 
 4. PERMITTED USE
 
-   a. The Copyright Holders, and individuals they have authorised in writing
-      (the "Authorised Contributors", listed in the NOTICE file), may access,
-      copy and modify the Software solely to develop, test, maintain and
-      operate it on behalf of the Copyright Holders.
-   b. A person to whom the Copyright Holders have expressly given access may
-      view the Software for the evaluation purpose they state, and for no
-      other purpose.
+   a. The Authors and Raxwo (Pvt) Ltd, and individuals they have authorised
+      in writing (the "Authorised Contributors", listed in the NOTICE file),
+      may access, copy and modify the Software solely to develop, test,
+      maintain and operate it.
+   b. A person to whom they have expressly given access may view the Software
+      for the evaluation purpose they state, and for no other purpose.
 
-   Any other use requires a separate written agreement as described in
-   section 5.
+   Any other use requires written permission as described in section 5.
 
 5. GIVING PERMISSION
 
    Permission to do anything restricted by section 3 is valid only if it is in
-   writing and is given by the Copyright Holders as their written agreement
-   provides or, if they have no written agreement on this point, by all of
-   them. The primary contact named in section 8 receives and coordinates
-   requests. Being named as the contact does not by itself authorise that
-   person to grant permission for the other Copyright Holders.
+   writing and is given by every person or entity that holds or claims rights
+   in the Protected Materials. Until the NOTICE file records who the Rights
+   Holder is, those are Raxwo (Pvt) Ltd and the Authors. The primary contact
+   named in section 8 receives and coordinates requests. Being named as the
+   contact does not by itself authorise that person to grant permission for
+   anyone else.
 
 6. THIRD-PARTY MATERIALS AND DEPENDENCIES
 
    The Software uses third-party open-source libraries, fonts, stock
    photographs and online services. They remain the property of their
    respective owners and are licensed under their own terms, which this
-   licence does not replace, change or relicense. See the NOTICE file. Nothing
-   in this licence restricts rights you already hold under those third-party
-   licences.
+   licence does not replace, change or relicense. The Raxwo and Mobixa names
+   and logos, client logos, screenshots, testimonials and other media are also
+   outside the Protected Materials unless the NOTICE file says otherwise. See
+   the NOTICE file. Nothing in this licence restricts rights you already hold
+   under those third-party licences.
 
 7. INDEPENDENT DEVELOPMENT
 
-   This licence protects the Protected Materials. It does not give the
-   Copyright Holders any rights over ideas, methods, functionality or general
-   know-how, and it does not prevent anyone from independently creating
-   similar software without access to, or use of, the Protected Materials.
+   This licence protects the Protected Materials. It does not give the Rights
+   Holder any rights over ideas, methods, functionality or general know-how,
+   and it does not prevent anyone from independently creating similar software
+   without access to, or use of, the Protected Materials.
 
 8. REQUESTING PERMISSION
 
@@ -119,14 +127,14 @@ The Software is proprietary and confidential. It is NOT open source software.
 
 11. LIMITATION OF LIABILITY
 
-   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDERS ARE NOT LIABLE
-   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
-   CONNECTION WITH THE SOFTWARE OR ITS USE.
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHORS AND RAXWO (PVT) LTD ARE
+   NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR ITS USE.
 
 12. REMEDIES, SEVERABILITY AND GOVERNING LAW
 
    Unauthorised use of the Protected Materials may cause harm for which
-   damages alone are not an adequate remedy, and the Copyright Holders may seek
+   damages alone are not an adequate remedy, and the Rights Holder may seek
    injunctive relief in addition to any other remedy. If any provision of this
    licence is held to be unenforceable, the rest remains in effect. This
-   licence is governed by the laws of Sri Lanka.
+   licence is governed by the laws of Sri Lanka, subject to legal review.
