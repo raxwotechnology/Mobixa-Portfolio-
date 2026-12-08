@@ -1,3 +1,8 @@
+/**
+ * Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+ * Proprietary and confidential. Copying, modification, redistribution and commercial use
+ * are prohibited without prior written permission. See the LICENSE file in the project root.
+ */
 import { connectDb } from "./db.js";
 import { Admin } from "../models/Admin.js";
 import { SESSION_COOKIE, SESSION_SECONDS, verifySession } from "./jwt.js";

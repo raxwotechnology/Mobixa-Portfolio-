@@ -1,3 +1,8 @@
+/**
+ * Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+ * Proprietary and confidential. Copying, modification, redistribution and commercial use
+ * are prohibited without prior written permission. See the LICENSE file in the project root.
+ */
 // Names, help text and icons for everything an admin can edit, shared by the dashboard and the content screen.
 export const META = {
   brand: ["Brand & contact", "Name, tagline, phone, WhatsApp and email shown across the site and in the footer.", "info"],

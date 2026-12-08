@@ -1,3 +1,8 @@
+/**
+ * Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+ * Proprietary and confidential. Copying, modification, redistribution and commercial use
+ * are prohibited without prior written permission. See the LICENSE file in the project root.
+ */
 // All portfolio content lives here. Drop real files into /public/portfolio/... with the names below
 // and they replace the placeholders automatically (a missing file shows a labelled placeholder).
 //

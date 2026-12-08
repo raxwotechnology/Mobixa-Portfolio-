@@ -2,6 +2,7 @@
   "name": "mobixa-portfolio",
   "version": "1.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "main": "server.js",
   "engines": {

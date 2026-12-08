@@ -1,3 +1,8 @@
+/**
+ * Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+ * Proprietary and confidential. Copying, modification, redistribution and commercial use
+ * are prohibited without prior written permission. See the LICENSE file in the project root.
+ */
 /** A stylised browser window used wherever a real screenshot has not been uploaded yet. */
 export function PlaceholderShot({ label, compact = false }) {
   return (

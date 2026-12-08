@@ -1,3 +1,8 @@
+/**
+ * Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+ * Proprietary and confidential. Copying, modification, redistribution and commercial use
+ * are prohibited without prior written permission. See the LICENSE file in the project root.
+ */
 // Entry point. Locally: `npm start` serves the API and the built frontend on one port.
 // On Vercel: the Express app is exported and Vercel handles the static frontend itself.
 import dotenv from "dotenv";

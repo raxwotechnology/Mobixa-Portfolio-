@@ -1,0 +1,111 @@
+MOBIXA PORTFOLIO - INTELLECTUAL PROPERTY NOTICE
+
+Copyright (c) 2026 Pahasara Bandara, Dineth Sanjula Weerakodye and Nipun Induwara. All rights reserved.
+
+This project is proprietary and jointly owned by its contributors, subject to
+their agreed legal ownership rights (section 3). Unauthorised copying,
+modification, redistribution, republishing, hosting and commercial use are
+prohibited without prior written permission, subject to applicable law. The
+full terms are in the LICENSE file.
+
+Contact for permission requests:
+   Dineth Sanjula Weerakodye (primary contact)
+   dinethsanjula647@gmail.com
+
+
+1. COPYRIGHT HOLDERS (SHARED OWNERSHIP)
+
+   Project:     Mobixa Portfolio
+   Year:        2026
+   Country:     Sri Lanka
+   Ownership:   Shared between the contributors below
+
+   Name                          Contact
+   ----------------------------  ------------------------------------
+   Pahasara Bandara              [EMAIL, to be added]
+   Dineth Sanjula Weerakodye     dinethsanjula647@gmail.com (primary contact)
+   Nipun Induwara                [EMAIL, to be added]
+
+   The contributors are listed in the order they were provided. The order
+   says nothing about the size of anyone's share. No ownership percentages are
+   stated anywhere in this project.
+
+
+2. WHO MAY WORK ON THE CODE (AUTHORISED CONTRIBUTORS)
+
+   The three people above. Anyone else needs written authorisation from the
+   Copyright Holders before they access, copy or change the source code
+   (LICENSE section 4). Keep this list current.
+
+
+3. OWNERSHIP MUST BE CONFIRMED IN WRITING
+
+   - Contributing code to a project does not automatically transfer a
+     contributor's copyright to the team or to another contributor.
+   - This notice and the LICENSE do not assign any copyright. They only record
+     who the project is jointly owned by and set the conditions for use.
+   - Each contributor's rights, how decisions about the project are made, who
+     may grant permission and how any income is shared should be confirmed in
+     a written agreement signed by all contributors.
+   - Until that agreement exists, each contributor's rights are determined by
+     applicable law. Nothing here states that such an agreement has been
+     signed.
+
+
+4. RELATIONSHIP WITH RAXWO (PVT) LTD
+
+   The website and admin panel describe Mobixa as "a product of Raxwo (Pvt)
+   Ltd" and show a Raxwo copyright line. If any contributor worked on this
+   project as an employee, intern or contractor of Raxwo (Pvt) Ltd, their
+   employment or contract terms may affect who owns that work. Confirm this in
+   writing so the website, this notice and the LICENSE all say the same thing.
+
+
+5. STATUS
+
+   This project has not been registered with, or certified by, any copyright
+   office. Copyright in an original work generally exists from the moment it
+   is created, under the law of the country concerned. Registration, where
+   available, is optional and should be discussed with a lawyer.
+
+
+6. NAMES AND LOGOS
+
+   "Mobixa" and "Raxwo" and their logos identify the products and companies of
+   their respective owners. The LICENSE grants no right to use them.
+
+
+7. THIRD-PARTY MATERIALS AND DEPENDENCIES
+
+   These are not covered by the project LICENSE and are not relicensed by it.
+   Each stays under its own terms.
+
+   - Open-source packages: the backend (package.json) and frontend
+     (frontend/package.json) depend on npm packages such as React, Express,
+     Mongoose, Tailwind CSS and framer-motion. Each package has its own
+     licence. Run `npm ls` and check them before distributing the Software
+     outside the team.
+   - Fonts: Outfit, Poppins and JetBrains Mono, installed through the
+     @fontsource packages, under the SIL Open Font License 1.1.
+   - Photographs in frontend/public/photos: supplied by Pexels under the
+     Pexels License.
+   - Online services used by the Software, such as MongoDB Atlas, Cloudinary
+     and Vercel, are governed by their own terms of service.
+   - Client logos, screenshots, testimonials, videos and other media added
+     through the admin panel belong to their respective owners. The
+     Copyright Holders are responsible for having permission to display them.
+
+
+8. INDEPENDENT DEVELOPMENT
+
+   The LICENSE protects this project's code and materials. It does not stop
+   anyone from independently creating similar software without access to, or
+   use of, those materials.
+
+
+9. NOT LEGAL ADVICE
+
+   This notice and the LICENSE are a practical starting point, written with
+   the laws of Sri Lanka as the intended governing law. Have a qualified
+   lawyer review them, especially the ownership, governing-law and trademark
+   wording, and the written agreement described in section 3.
