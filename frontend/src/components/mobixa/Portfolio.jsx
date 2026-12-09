@@ -88,12 +88,18 @@ function Placeholder({ label, className = '' }) {
   );
 }
 
-// Tries each src in order, then falls back to a labelled placeholder.
-function Img({ srcs, label, className = '' }) {
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+// Tries each src in order, then falls back to a labelled placeholder. onRatio reports the picture's width / height.
+function Img({ srcs, label, className = '', onRatio }) {
   const list = [].concat(srcs);
   const [i, setI] = useState(0);
   if (i >= list.length) return <Placeholder label={label} className={className} />;
-  return <img src={list[i]} alt={label} loading="lazy" onError={() => setI(i + 1)} className={`${className.includes('object-contain') ? '' : 'object-cover'} ${className}`} />;
+  return (
+    <img src={list[i]} alt={label} loading="lazy" onError={() => setI(i + 1)}
+      onLoad={onRatio ? (e) => onRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight) : undefined}
+      className={`${className.includes('object-contain') ? '' : 'object-cover'} ${className}`} />
+  );
 }
 
 function Video({ file, youtube, label, className = '' }) {
@@ -110,15 +116,21 @@ function Video({ file, youtube, label, className = '' }) {
   return <video className={`aspect-video w-full bg-black ${className}`} src={`/portfolio/videos/${file}`} controls preload="metadata" onError={() => setFailed(true)} />;
 }
 
+// The device frames below take the shape of the uploaded screenshot (within sensible limits), so a screenshot is
+// never cut down to a thin strip or left floating in an empty frame, whatever size it was taken at.
+
 // `fallback` is another screen to show until a screenshot is uploaded for `shot`.
 function Laptop({ shot, label, fallback }) {
   const own = useShotSrcs(shot, 'pc');
   const other = useShotSrcs(fallback ?? shot, 'pc');
   const srcs = fallback ? [own[0], ...other] : own;
+  const [ratio, setRatio] = useState(null);
   return (
     <div className="mx-auto w-full max-w-2xl">
       <div className="rounded-t-2xl border-[10px] border-b-[14px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30">
-        <Img key={srcs.join('|')} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-md" />
+        <div style={{ aspectRatio: clamp(ratio ?? 1.6, 1.4, 2.2) }} className="overflow-hidden rounded-md bg-slate-100">
+          <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio} className="block h-full w-full object-top" />
+        </div>
       </div>
       <div className="mx-auto h-3 w-[108%] -translate-x-[3.7%] rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400" />
     </div>
@@ -127,18 +139,29 @@ function Laptop({ shot, label, fallback }) {
 
 function Tablet({ shot, label }) {
   const srcs = useShotSrcs(shot, 'tab');
+  const [ratio, setRatio] = useState(null);
+  const portrait = ratio != null && ratio < 1;
+  const aspect = portrait ? clamp(ratio, 0.6, 0.85) : clamp(ratio ?? 1.33, 1.2, 1.8);
   return (
-    <div className="mx-auto w-full max-w-md rounded-[1.75rem] border-[12px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30">
-      <Img key={srcs.join('|')} srcs={srcs} label={label} className="block aspect-[4/3] w-full rounded-lg" />
+    <div className={`mx-auto w-full ${portrait ? 'max-w-[18rem]' : 'max-w-md'} rounded-[1.75rem] border-[12px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30`}>
+      <div style={{ aspectRatio: aspect }} className="overflow-hidden rounded-lg bg-slate-100">
+        <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio} className="block h-full w-full object-top" />
+      </div>
     </div>
   );
 }
 
-function Phone({ shot, label, className = 'w-52' }) {
+// A landscape screenshot gets a landscape phone (unless `rotate` is false), so the screen is not cut to a thin strip.
+function Phone({ shot, label, className = 'w-52', rotate = true }) {
   const srcs = useShotSrcs(shot, 'mobile');
+  const [ratio, setRatio] = useState(null);
+  const landscape = rotate && ratio != null && ratio > 1;
+  const aspect = landscape ? clamp(ratio, 1.6, 2.3) : clamp(ratio != null && ratio <= 1 ? ratio : 0.47, 0.42, 0.6);
   return (
-    <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
-      <Img key={srcs.join('|')} srcs={srcs} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
+    <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${landscape ? 'w-full max-w-[22rem]' : className}`}>
+      <div style={{ aspectRatio: aspect }} className="overflow-hidden rounded-[1.6rem] bg-slate-100">
+        <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio} className="block h-full w-full object-top" />
+      </div>
     </div>
   );
 }
@@ -299,7 +322,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }} className="relative pb-10 md:flex md:items-end md:gap-2 lg:gap-3">
           <div className="min-w-0 basis-[82%] animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" fallback="admin-dashboard" label="Admin dashboard (PC)" /></div>
           <div className="mx-auto mt-6 w-28 shrink-0 basis-[18%] md:mx-0 md:mt-0 md:w-28 lg:w-32">
-            <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" label="Customer UI (Mobile)" className="w-28 md:w-28 lg:w-32" /></div>
+            <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" rotate={false} label="Customer UI (Mobile)" className="w-28 md:w-28 lg:w-32" /></div>
           </div>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1 }}
             className="absolute -left-2 top-6 hidden rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-xl sm:block">
