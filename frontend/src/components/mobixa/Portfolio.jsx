@@ -110,12 +110,15 @@ function Video({ file, youtube, label, className = '' }) {
   return <video className={`aspect-video w-full bg-black ${className}`} src={`/portfolio/videos/${file}`} controls preload="metadata" onError={() => setFailed(true)} />;
 }
 
-function Laptop({ shot, label }) {
-  const srcs = useShotSrcs(shot, 'pc');
+// `fallback` is another screen to show until a screenshot is uploaded for `shot`.
+function Laptop({ shot, label, fallback }) {
+  const own = useShotSrcs(shot, 'pc');
+  const other = useShotSrcs(fallback ?? shot, 'pc');
+  const srcs = fallback ? [own[0], ...other] : own;
   return (
     <div className="mx-auto w-full max-w-2xl">
       <div className="rounded-t-2xl border-[10px] border-b-[14px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30">
-        <Img key={shot + 'pc'} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-md" />
+        <Img key={srcs.join('|')} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-md" />
       </div>
       <div className="mx-auto h-3 w-[108%] -translate-x-[3.7%] rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400" />
     </div>
@@ -126,7 +129,7 @@ function Tablet({ shot, label }) {
   const srcs = useShotSrcs(shot, 'tab');
   return (
     <div className="mx-auto w-full max-w-md rounded-[1.75rem] border-[12px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30">
-      <Img key={shot + 'tab'} srcs={srcs} label={label} className="block aspect-[4/3] w-full rounded-lg" />
+      <Img key={srcs.join('|')} srcs={srcs} label={label} className="block aspect-[4/3] w-full rounded-lg" />
     </div>
   );
 }
@@ -135,7 +138,7 @@ function Phone({ shot, label, className = 'w-52' }) {
   const srcs = useShotSrcs(shot, 'mobile');
   return (
     <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
-      <Img key={shot + 'mobile'} srcs={srcs} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
+      <Img key={srcs.join('|')} srcs={srcs} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
     </div>
   );
 }
@@ -294,7 +297,7 @@ function Hero() {
 
         <motion.div style={{ y: yDev }}>
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }} className="relative pb-10 md:flex md:items-end md:gap-2 lg:gap-3">
-          <div className="min-w-0 basis-[82%] animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" label="Admin dashboard (PC)" /></div>
+          <div className="min-w-0 basis-[82%] animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" fallback="admin-dashboard" label="Admin dashboard (PC)" /></div>
           <div className="mx-auto mt-6 w-28 shrink-0 basis-[18%] md:mx-0 md:mt-0 md:w-28 lg:w-32">
             <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" label="Customer UI (Mobile)" className="w-28 md:w-28 lg:w-32" /></div>
           </div>
