@@ -4,6 +4,7 @@
  * are prohibited without prior written permission. See the LICENSE file in the project root.
  */
 import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
@@ -97,7 +98,7 @@ function Img({ srcs, label, className = '', onRatio }) {
   if (i >= list.length) return <Placeholder label={label} className={className} />;
   return (
     <img src={list[i]} alt={label} loading="lazy" onError={() => setI(i + 1)}
-      onLoad={onRatio ? (e) => onRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight) : undefined}
+      onLoad={onRatio ? (e) => onRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight, e.currentTarget.currentSrc) : undefined}
       className={`${className.includes('object-contain') ? '' : 'object-cover'} ${className}`} />
   );
 }
@@ -151,16 +152,20 @@ function Tablet({ shot, label }) {
   );
 }
 
-// A landscape screenshot gets a landscape phone (unless `rotate` is false), so the screen is not cut to a thin strip.
-function Phone({ shot, label, className = 'w-52', rotate = true }) {
+// Always a portrait phone. A portrait screenshot fills the screen. A wide (desktop-shaped) one is shown whole as a card
+// on the phone's blue wallpaper, so the phone still looks like a phone and nothing is cut off.
+function Phone({ shot, label, className = 'w-52' }) {
   const srcs = useShotSrcs(shot, 'mobile');
   const [ratio, setRatio] = useState(null);
-  const landscape = rotate && ratio != null && ratio > 1;
-  const aspect = landscape ? clamp(ratio, 1.6, 2.3) : clamp(ratio != null && ratio <= 1 ? ratio : 0.47, 0.42, 0.6);
+  const wide = ratio != null && ratio > 0.8;
   return (
-    <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${landscape ? 'w-full max-w-[22rem]' : className}`}>
-      <div style={{ aspectRatio: aspect }} className="overflow-hidden rounded-[1.6rem] bg-slate-100">
-        <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio} className="block h-full w-full object-top" />
+    <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
+      <div
+        style={{ aspectRatio: clamp(ratio != null && !wide ? ratio : 0.47, 0.42, 0.6) }}
+        className={`relative overflow-hidden rounded-[1.6rem] ${wide ? 'flex items-center bg-gradient-to-b from-sky-400 via-blue-600 to-blue-950 p-1.5' : 'bg-slate-100'}`}
+      >
+        <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio}
+          className={wide ? 'block h-auto w-full rounded-lg object-contain shadow-xl shadow-blue-950/50' : 'block h-full w-full object-top'} />
       </div>
     </div>
   );
@@ -322,7 +327,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }} className="relative pb-10 md:flex md:items-end md:gap-2 lg:gap-3">
           <div className="min-w-0 basis-[82%] animate-float motion-reduce:animate-none"><Laptop shot="hero-dashboard" fallback="admin-dashboard" label="Admin dashboard (PC)" /></div>
           <div className="mx-auto mt-6 w-28 shrink-0 basis-[18%] md:mx-0 md:mt-0 md:w-28 lg:w-32">
-            <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" rotate={false} label="Customer UI (Mobile)" className="w-28 md:w-28 lg:w-32" /></div>
+            <div className="animate-float [animation-delay:-3s] motion-reduce:animate-none"><Phone shot="hero-customer" label="Customer UI (Mobile)" className="w-28 md:w-28 lg:w-32" /></div>
           </div>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1 }}
             className="absolute -left-2 top-6 hidden rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-xl sm:block">
@@ -468,6 +473,9 @@ function Features({ initialRole }) {
   const roles = useSection('roles', ROLES);
   const [roleId, setRoleId] = useState(() => roles.some((r) => r.id === initialRole) ? initialRole : roles[0]?.id);
   const [device, setDevice] = useState('pc');
+  useEffect(() => {
+    if (initialRole && roles.some((r) => r.id === initialRole)) setRoleId(initialRole);
+  }, [initialRole]); // eslint-disable-line react-hooks/exhaustive-deps
   const role = roles.find((r) => r.id === roleId) ?? roles[0];
   if (!role) return null;
 
@@ -1045,7 +1053,7 @@ function Footer() {
         </div>
         <div>
           <h4 className="mb-4 font-bold text-white">For roles</h4>
-          <ul className="space-y-2 text-sm">{roles.map((r) => <li key={r.id}>{r.emoji} {r.name}</li>)}</ul>
+          <ul className="space-y-2 text-sm">{roles.map((r) => <li key={r.id}><Link to={`/features?role=${r.id}`} className="transition hover:text-white">{r.emoji} {r.name}</Link></li>)}</ul>
         </div>
         <div>
           <h4 className="mb-4 font-bold text-white">Contact</h4>
@@ -1092,6 +1100,8 @@ function FloatingActions() {
 }
 
 export default function Portfolio({ section }) {
+  const [params] = useSearchParams();
+  const role = params.get('role') ?? (section === 'customers' ? 'customer' : undefined);
   return (
     <PortfolioProvider>
       <MotionConfig reducedMotion="user">
@@ -1102,7 +1112,7 @@ export default function Portfolio({ section }) {
         <Clients />
         <Overview />
         <Band />
-        <Features initialRole={section === 'customers' ? 'customer' : undefined} />
+        <Features initialRole={role} />
         <Videos />
         <Pricing />
         <Feedback />

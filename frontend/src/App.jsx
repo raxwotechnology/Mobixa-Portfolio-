@@ -41,6 +41,7 @@ const PORTFOLIO_SECTIONS = new Set([
 
 function PortfolioSectionRoute() {
   const { section } = useParams();
+  const { search } = useLocation();
 
   useEffect(() => {
     if (PORTFOLIO_SECTIONS.has(section)) {
@@ -48,7 +49,7 @@ function PortfolioSectionRoute() {
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
     }
-  }, [section]);
+  }, [section, search]);
 
   if (!PORTFOLIO_SECTIONS.has(section)) return <Navigate to="/" replace />;
   return <Portfolio key={section} section={section} />;
