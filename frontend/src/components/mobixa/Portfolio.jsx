@@ -152,20 +152,17 @@ function Tablet({ shot, label }) {
   );
 }
 
-// Always a portrait phone. A portrait screenshot fills the screen. A wide (desktop-shaped) one is shown whole as a card
-// on the phone's blue wallpaper, so the phone still looks like a phone and nothing is cut off.
+// Always a portrait phone and the screen is always full. A portrait screenshot fills it. A wide (desktop-shaped)
+// one fills it too and slowly pans from side to side, so all of it is seen without any empty space around it.
 function Phone({ shot, label, className = 'w-52' }) {
   const srcs = useShotSrcs(shot, 'mobile');
   const [ratio, setRatio] = useState(null);
   const wide = ratio != null && ratio > 0.8;
   return (
     <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
-      <div
-        style={{ aspectRatio: clamp(ratio != null && !wide ? ratio : 0.47, 0.42, 0.6) }}
-        className={`relative overflow-hidden rounded-[1.6rem] ${wide ? 'flex items-center bg-gradient-to-b from-sky-400 via-blue-600 to-blue-950 p-1.5' : 'bg-slate-100'}`}
-      >
+      <div style={{ aspectRatio: clamp(ratio != null && !wide ? ratio : 0.47, 0.42, 0.6) }} className="relative overflow-hidden rounded-[1.6rem] bg-slate-100">
         <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio}
-          className={wide ? 'block h-auto w-full rounded-lg object-contain shadow-xl shadow-blue-950/50' : 'block h-full w-full object-top'} />
+          className={`block h-full w-full ${wide ? 'animate-pan motion-reduce:animate-none motion-reduce:object-left-top' : 'object-top'}`} />
       </div>
     </div>
   );
