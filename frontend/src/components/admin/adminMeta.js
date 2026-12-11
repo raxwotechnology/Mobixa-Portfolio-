@@ -7,6 +7,7 @@
 export const META = {
   brand: ["Brand & contact", "Name, tagline, phone, WhatsApp and email shown across the site and in the footer.", "info"],
   hero: ["Home headline", "The big headline and the intro text at the very top of the home page.", "text"],
+  display: ["Device screen size", "How big the PC, tablet and mobile screens in the Features section are. All three always match each other.", "grid"],
   stats: ["Numbers", "The four figures under the overview, such as shops using Mobixa and invoices printed.", "chart"],
   plans: ["Pricing plans", "Plan names, monthly prices in LKR and USDT, and what each plan includes.", "tag"],
   compare: ["Compare table", "The feature-by-feature comparison table under the pricing plans. Type yes, no or any text.", "grid"],
@@ -23,7 +24,7 @@ export const META = {
 };
 
 export const GROUPS = [
-  ["Text & prices", ["brand", "hero", "stats", "plans", "compare", "why", "stack", "about", "roles"]],
+  ["Text & prices", ["brand", "hero", "stats", "plans", "compare", "why", "stack", "about", "roles", "display"]],
   ["Photos & videos", ["client", "gallery", "screen", "testimonial", "video", "voice"]],
 ];
 

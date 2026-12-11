@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import { api, errMsg } from "@/lib/client-api";
-import { BRAND, COMPARE, HERO, PLANS, RAXWO, ROLES, STACK, STATS, WHY_US } from "@/components/mobixa/portfolioData";
+import { BRAND, COMPARE, DISPLAY, HERO, PLANS, RAXWO, ROLES, STACK, STATS, WHY_US } from "@/components/mobixa/portfolioData";
 import { usePortfolio } from "@/components/mobixa/adminTools";
 import { Badge, Card, Icon, Kbd, Spinner } from "./ui";
 import { useToast } from "./Toast";
@@ -32,6 +32,10 @@ export const SECTIONS = {
     schema: obj([text("name", "Name"), text("tagline", "Tagline"), text("company", "Company"), text("whatsapp", "WhatsApp number", "Country code, no plus sign. Example: 94771234567"), text("phone", "Phone (shown on the page)"), text("email", "Email"), text("address", "Location")]),
   },
   hero: { fallback: HERO, schema: obj([area("headline", "Headline"), area("sub", "Intro text")]) },
+  display: {
+    fallback: DISPLAY,
+    schema: obj([num("deviceSizePct", "Screen size (%)", "100 is the largest size that fits. Lower it (50 to 100) for smaller screens. PC, tablet and mobile always stay the same height as each other.")]),
+  },
   stats: { fallback: STATS, schema: rows(null, "Numbers", ["Emoji", "Value", "Label"], ["", "", ""], false, "number") },
   plans: {
     fallback: PLANS,

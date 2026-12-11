@@ -150,6 +150,7 @@ const num = z.number().min(0).max(100000000).nullable();
 export const SECTIONS = {
   brand: z.object({ name: str, tagline: str, company: str, whatsapp: str, email: str, phone: str, address: str }),
   hero: z.object({ headline: str, sub: str }),
+  display: z.object({ deviceSizePct: z.number().min(50).max(100).nullable() }),
   stats: z.array(tuple3).max(8),
   plans: z
     .array(z.object({ id: str, emoji: str, name: str, lkr: num, usd: num, for: str, features: z.array(str).max(20), popular: z.boolean().optional() }))

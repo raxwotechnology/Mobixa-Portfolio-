@@ -8,7 +8,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
-  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO,
+  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO, DISPLAY,
 } from './portfolioData';
 import { PortfolioProvider, useBrand, useKind, useSection, useShotSrcs } from './adminTools';
 
@@ -199,7 +199,8 @@ function DeviceStage({ device, shot, label }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const fit = w ? { w: w - 24, t: clamp(w * 0.66, 210, 340) } : null; // 24 = the p-3 padding below
+  const pct = clamp(useSection('display', DISPLAY).deviceSizePct ?? 100, 50, 100) / 100; // set by the admin
+  const fit = w ? { w: w - 24, t: clamp(w * 0.66, 210, 340) * pct } : null; // 24 = the p-3 padding below
   return (
     <div ref={ref}>
       <AnimatePresence mode="wait">

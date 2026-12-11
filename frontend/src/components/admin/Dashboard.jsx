@@ -73,7 +73,7 @@ export function Dashboard({ items, content, activity }) {
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
               <Icon name={icon} />
             </span>
-            <p className="mt-4 text-3xl font-semibold tracking-tight text-slate-900">{k === "sections" ? `${edited}/9` : count(k)}</p>
+            <p className="mt-4 text-3xl font-semibold tracking-tight text-slate-900">{k === "sections" ? `${edited}/10` : count(k)}</p>
             <p className="mt-0.5 text-sm text-slate-500">{label}</p>
           </motion.div>
         ))}

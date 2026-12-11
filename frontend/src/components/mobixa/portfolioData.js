@@ -30,6 +30,9 @@ export const HERO = {
   sub: 'Mobixa runs the whole counter: IMEI stock, POS billing, warranty, payroll and the online shop, on PC, tablet and phone.',
 };
 
+// How big the PC / tablet / mobile screens in Features are, as a percentage of the largest size that fits.
+export const DISPLAY = { deviceSizePct: 100 };
+
 export const NAV = [
   ['overview', 'Overview'],
   ['features', 'Features'],
