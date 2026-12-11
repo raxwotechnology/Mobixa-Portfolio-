@@ -119,17 +119,27 @@ function Video({ file, youtube, label, className = '' }) {
 
 // The device frames below take the shape of the uploaded screenshot (within sensible limits), so a screenshot is
 // never cut down to a thin strip or left floating in an empty frame, whatever size it was taken at.
+//
+// With `fit` ({ w, t }: the room available and the height every device aims for, in px) they are also sized so the
+// PC, tablet and phone all come out about equally tall. Without it (the hero) they use their own CSS sizes.
+const fitScreen = (fit, r, borderX, borderY) => {
+  if (!fit) return null;
+  const h = Math.max(60, Math.min(fit.t - borderY, (fit.w - borderX) / r));
+  return { width: Math.round(h * r), height: Math.round(h) };
+};
 
 // `fallback` is another screen to show until a screenshot is uploaded for `shot`.
-function Laptop({ shot, label, fallback }) {
+function Laptop({ shot, label, fallback, fit }) {
   const own = useShotSrcs(shot, 'pc');
   const other = useShotSrcs(fallback ?? shot, 'pc');
   const srcs = fallback ? [own[0], ...other] : own;
   const [ratio, setRatio] = useState(null);
+  const r = clamp(ratio ?? 1.6, 1.4, fit ? 1.5 : 2.2);
+  const sz = fitScreen(fit, r, 20, 36);
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-2xl" style={sz ? { width: sz.width + 20 } : undefined}>
       <div className="rounded-t-2xl border-[10px] border-b-[14px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30">
-        <div style={{ aspectRatio: clamp(ratio ?? 1.6, 1.4, 2.2) }} className="overflow-hidden rounded-md bg-slate-100">
+        <div style={sz ?? { aspectRatio: r }} className="overflow-hidden rounded-md bg-slate-100">
           <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio} className="block h-full w-full object-top" />
         </div>
       </div>
@@ -138,14 +148,18 @@ function Laptop({ shot, label, fallback }) {
   );
 }
 
-function Tablet({ shot, label }) {
+function Tablet({ shot, label, fit }) {
   const srcs = useShotSrcs(shot, 'tab');
   const [ratio, setRatio] = useState(null);
   const portrait = ratio != null && ratio < 1;
-  const aspect = portrait ? clamp(ratio, 0.6, 0.85) : clamp(ratio ?? 1.33, 1.2, 1.8);
+  const r = portrait ? clamp(ratio, 0.6, 0.85) : clamp(ratio ?? 1.33, 1.2, fit ? 1.4 : 1.8);
+  const sz = fitScreen(fit, r, 24, 24);
   return (
-    <div className={`mx-auto w-full ${portrait ? 'max-w-[18rem]' : 'max-w-md'} rounded-[1.75rem] border-[12px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30`}>
-      <div style={{ aspectRatio: aspect }} className="overflow-hidden rounded-lg bg-slate-100">
+    <div
+      className={`mx-auto w-full ${portrait ? 'max-w-[18rem]' : 'max-w-md'} rounded-[1.75rem] border-[12px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30`}
+      style={sz ? { width: sz.width + 24, maxWidth: 'none' } : undefined}
+    >
+      <div style={sz ?? { aspectRatio: r }} className="overflow-hidden rounded-lg bg-slate-100">
         <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio} className="block h-full w-full object-top" />
       </div>
     </div>
@@ -154,16 +168,48 @@ function Tablet({ shot, label }) {
 
 // Always a portrait phone and the screen is always full. A portrait screenshot fills it. A wide (desktop-shaped)
 // one fills it too and slowly pans from side to side, so all of it is seen without any empty space around it.
-function Phone({ shot, label, className = 'w-52' }) {
+function Phone({ shot, label, className = 'w-52', fit }) {
   const srcs = useShotSrcs(shot, 'mobile');
   const [ratio, setRatio] = useState(null);
   const wide = ratio != null && ratio > 0.8;
+  const r = clamp(ratio != null && !wide ? ratio : 0.47, 0.42, 0.6);
+  const sz = fitScreen(fit, r, 18, 18);
   return (
-    <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
-      <div style={{ aspectRatio: clamp(ratio != null && !wide ? ratio : 0.47, 0.42, 0.6) }} className="relative overflow-hidden rounded-[1.6rem] bg-slate-100">
+    <div
+      className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${sz ? '' : className}`}
+      style={sz ? { width: sz.width + 18 } : undefined}
+    >
+      <div style={sz ?? { aspectRatio: r }} className="relative overflow-hidden rounded-[1.6rem] bg-slate-100">
         <Img key={srcs.join('|')} srcs={srcs} label={label} onRatio={setRatio}
           className={`block h-full w-full ${wide ? 'animate-pan motion-reduce:animate-none motion-reduce:object-left-top' : 'object-top'}`} />
       </div>
+    </div>
+  );
+}
+
+// Shows the chosen device in a stage that measures itself, so PC, tablet and mobile always come out the same height.
+function DeviceStage({ device, shot, label }) {
+  const ref = useRef(null);
+  const [w, setW] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    setW(el.clientWidth);
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const fit = w ? { w: w - 24, t: clamp(w * 0.66, 210, 340) } : null; // 24 = the p-3 padding below
+  return (
+    <div ref={ref}>
+      <AnimatePresence mode="wait">
+        <motion.div key={device} initial={{ opacity: 0, scale: 0.94, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }}
+          className="flex items-center justify-center p-3" style={fit ? { minHeight: fit.t + 24 } : undefined}>
+          {device === 'pc' && <Laptop shot={shot} label={`${label} (PC)`} fit={fit} />}
+          {device === 'tab' && <Tablet shot={shot} label={`${label} (Tablet)`} fit={fit} />}
+          {device === 'mobile' && <Phone shot={shot} label={`${label} (Mobile)`} fit={fit} />}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
@@ -536,13 +582,7 @@ function Features({ initialRole }) {
                     </div>
                   </div>
                   <div className={`overflow-hidden ${idx % 2 ? 'lg:order-1' : ''}`}>
-                    <AnimatePresence mode="wait">
-                      <motion.div key={device} initial={{ opacity: 0, scale: 0.94, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }} className="p-3">
-                        {device === 'pc' && <Laptop shot={m.shot} label={`${label} (PC)`} />}
-                        {device === 'tab' && <Tablet shot={m.shot} label={`${label} (Tablet)`} />}
-                        {device === 'mobile' && <Phone shot={m.shot} label={`${label} (Mobile)`} />}
-                      </motion.div>
-                    </AnimatePresence>
+                    <DeviceStage device={device} shot={m.shot} label={label} />
                   </div>
                 </Card>
               </motion.div>
