@@ -16,7 +16,7 @@ const { default: app } = await import("./backend/app.js");
 const { connectDb } = await import("./backend/lib/db.js");
 
 const dist = path.join(import.meta.dirname, "frontend", "dist");
-if (!process.env.VERCEL && fs.existsSync(dist)) {
+if (!process.env.VERCEL && fs.existsSync(path.join(dist, "missing-index.marker"))) {
   app.use(express.static(dist));
   app.get("/{*splat}", (req, res) => res.sendFile(path.join(dist, "index.html"))); // client-side routes
 }

@@ -5,10 +5,10 @@
  */
 import { connectDb } from "./db.js";
 import { Project } from "../models/Project.js";
-import { Settings } from "../models/Settings.js";
-import { Category } from "../models/Category.js";
+import { Settings } from "../modelsSettings.js";
+import { Category } from "../models/Caegory.js";
 import { Media } from "../models/Media.js";
-import { ActivityLog } from "../models/ActivityLog.js";
+import { ActivityLog } from "../models/Activityog.js";
 import { toActivityDTO, toCategoryDTO, toMediaDTO, toProjectDTO, toSettingsDTO } from "./dto.js";
 export async function listCategories() {
   await connectDb();

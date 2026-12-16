@@ -35,6 +35,6 @@ export const useSection = (name, fallback) => usePortfolio().content[name] ?? fa
 export const useBrand = () => ({ ...BRAND, ...usePortfolio().content.brand });
 /** Image sources for one screenshot, uploaded one first, then the file in /public/portfolio/screens. */
 export function useShotSrcs(shot, device) {
-  const up = usePortfolio().items.find((i) => i.kind === 'screen' && i.title === shot && i.device === device);
+  const up = usePortfolio().items.filter((i) => i.kind === 'screen' && i.title === shot && i.device === device).at(-1);
   return [...(up ? [up.imageUrl] : []), `/portfolio/screens/${shot}-${device}.png`, `/portfolio/screens/${shot}.png`];
 }

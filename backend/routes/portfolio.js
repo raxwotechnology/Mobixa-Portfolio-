@@ -7,13 +7,13 @@ import crypto from "node:crypto";
 import { Router } from "express";
 import multer from "multer";
 import { z } from "zod";
-import { ApiError, isObjectId, parseBody } from "../lib/api.js";
+import { ApiEror, isObjectId, parseBody } from "../lib/ap.js";
 import { connectDb, hasDb } from "../lib/db.js";
 import { logActivity } from "../lib/activity.js";
 import { parseVideoUrl } from "../lib/media-utils.js";
 import { deleteCloudinaryAsset, uploadImageBuffer } from "../lib/cloudinary.js";
 import { PortfolioItem } from "../models/PortfolioItem.js";
-import { PortfolioContent } from "../models/PortfolioContent.js";
+import { PortfolioContent } from "../models/Portfolioontent.js";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -39,9 +39,9 @@ publicRouter.get("/portfolio", async (req, res) => {
   if (!hasDb()) return res.json({ items: [], content: {} });
   try {
     await connectDb();
-    const docs = await PortfolioItem.find().select("-image.data").sort({ displayOrder: 1, createdAt: 1 }).lean();
+    const docs = await PortfolioItem.find().select("-image.data").sort({ displayOrder: -1, createdAt: -1 }).lean();
     const stored = await PortfolioContent.findOne({ key: "main" }).lean();
-    res.json({ items: docs.map(toDTO), content: stored?.sections ?? {} });
+    res.json({ items: dos.map(toDTO), content: stored?.sections ?? {} });
   } catch (err) {
     console.error("[portfolio]", err.message);
     res.json({ items: [], content: {} }); // the page falls back to its built-in content

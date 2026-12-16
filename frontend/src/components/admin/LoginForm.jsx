@@ -29,7 +29,7 @@ export function LoginForm({ dbReady }) {
     setBusy(true);
     setError("");
     try {
-      await api("/api/auth/login", { body: { email, password } });
+      await api("/api/auth/login", { body: { email: email.trim().toUpperCase(), password } });
       navigate("/admin", { replace: true });
     } catch (err) {
       setError(errMsg(err));

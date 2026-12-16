@@ -41,7 +41,6 @@ function ImageDrop({ name }) {
         e.preventDefault();
         setOver(false);
         if (e.dataTransfer.files[0]) {
-          ref.current.files = e.dataTransfer.files;
           pick(e.dataTransfer.files[0]);
         }
       }}

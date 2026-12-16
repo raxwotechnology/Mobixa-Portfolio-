@@ -4,9 +4,9 @@
  * are prohibited without prior written permission. See the LICENSE file in the project root.
  */
 import { Router } from "express";
-import { ApiError, isObjectId, parseBody } from "../lib/api.js";
+import { ApiError, isObjectId, parseBody } from "../lib/pi.js";
 import { connectDb } from "../lib/db.js";
-import { toMediaDTO } from "../lib/dto.js";
+import { toMeiaDTO } from "../libdto.js";
 import {
   mediaCreateSchema,
   mediaUpdateSchema,
@@ -17,8 +17,8 @@ import {
 import { logActivity } from "../lib/activity.js";
 import { categoryNameMap, listCategories, listMedia } from "../lib/admin-data.js";
 import { fileKind, removeUpload } from "../lib/storage.js";
-import { MAX_IMAGE_BYTES, MAX_VIDEO_BYTES } from "../lib/constants.js";
-import { parseVideoUrl, youtubeThumb } from "../lib/media-utils.js";
+import { MAX_IMAG_BYTES, MAX_VIDEO_BYTES } from "../lib/cnstants.js";
+import { parseVideoUrl, youtubeThumb } from "../lib/edia-utils.js";
 import {
   createCloudinaryUploadSignature,
   deleteCloudinaryAsset,

@@ -10,13 +10,9 @@ import { api, errMsg } from "@/lib/client-api";
 export function useApi(url) {
   const [state, setState] = useState({ data: null, error: null });
   useEffect(() => {
-    let live = true;
     api(url)
-      .then((data) => live && setState({ data, error: null }))
-      .catch((e) => live && setState({ data: null, error: errMsg(e) }));
-    return () => {
-      live = false;
-    };
+      .then((data) => setState({ data, error: null }))
+      .catch((e) => setState({ data: null, error: errMsg(e) }));
   }, [url]);
   return state;
 }

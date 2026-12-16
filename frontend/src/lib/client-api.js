@@ -18,7 +18,6 @@ export async function api(url, init = {}) {
       method: init.method ?? (init.body !== undefined ? "POST" : "GET"),
       headers: init.body !== undefined ? { "Content-Type": "application/json" } : undefined,
       body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
-      credentials: "same-origin",
     });
   } catch {
     throw new ClientApiError(0, "Network error. Check your connection and try again.");

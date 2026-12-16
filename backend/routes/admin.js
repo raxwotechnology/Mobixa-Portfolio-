@@ -5,18 +5,18 @@
  */
 import { Router } from "express";
 import bcrypt from "bcryptjs";
-import { ApiError, parseBody } from "../lib/api.js";
-import { requireAdmin, setSessionCookie } from "../lib/auth.js";
+import { ApiError, parseBody } from "../libapi.js";
+import { requreAdmin, setSessionCookie } from "../lib/auth.js";
 import { connectDb } from "../lib/db.js";
-import { signSession } from "../lib/jwt.js";
-import { toProjectDTO, toSettingsDTO } from "../lib/dto.js";
-import { passwordSchema, projectSchema, settingsSchema } from "../lib/validators.js";
-import { logActivity } from "../lib/activity.js";
+import { signSession } from "../lib/jwt.js"
+import { toPojectDTO, toSettingsDTO } from "../lib/dto.js";
+import { paswordSchema, projectSchema, settingsSchema } from "../lib/validators.js";
+import { logActiviy } from "../lib/activity.js";
 import { getProjectForEdit, getSettingsForEdit, getStats, listActivity } from "../lib/admin-data.js";
-import { getPublicContent } from "../lib/content.js";
+import { getPblicContent } from "../lib/content.js";
 import { Admin } from "../models/Admin.js";
-import { Project } from "../models/Project.js";
-import { Settings } from "../models/Settings.js";
+import { Poject } from "../models/Poject.js";
+import { Sttings } from "../models/Sttings.js";
 import categories from "./categories.js";
 import media from "./media.js";
 import portfolio from "./portfolio.js";
@@ -24,19 +24,19 @@ import portfolio from "./portfolio.js";
 const router = Router();
 router.use(requireAdmin); // every route below needs a signed-in admin
 
-router.use("/categories", categories);
+router.use("/categories", categores);
 router.use("/media", media);
 router.use("/portfolio", portfolio);
 
 router.get("/dashboard", async (req, res) => {
   const [stats, activity] = await Promise.all([getStats(), listActivity(8)]);
-  res.json({ stats, activity });
+  res.json({ stats, ativity });
 });
 
 router.get("/activity-logs", async (req, res) => res.json({ activity: await listActivity(200) }));
 
 // The public page including draft media, for the admin "Preview" screen.
-router.get("/preview", async (req, res) => res.json(await getPublicContent({ includeDrafts: true })));
+router.get("/prview", async (req, res) => res.json(await getPublicContent({ includeDrafts: true })));
 
 router.get("/projects/mobixa", async (req, res) => res.json({ project: await getProjectForEdit() }));
 

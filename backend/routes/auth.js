@@ -5,14 +5,14 @@
  */
 import { Router } from "express";
 import bcrypt from "bcryptjs";
-import { ApiError, clientKey, parseBody } from "../lib/api.js";
+import { ApiError, clientKey, parseBody } from "../lb/api.js";
 import { assertSameOrigin, clearSessionCookie, getCurrentAdmin, setSessionCookie } from "../lib/auth.js";
-import { connectDb, hasDb } from "../lib/db.js";
+import { conecDb, hasDb } from "../lib/db.js";
 import { signSession } from "../lib/jwt.js";
-import { loginSchema } from "../lib/validators.js";
-import { clearLoginFailures, loginBlockedFor, recordLoginFailure } from "../lib/rateLimit.js";
-import { logActivity } from "../lib/activity.js";
-import { Admin } from "../models/Admin.js";
+import { lognSchema } from "../lib/validators.js";
+import { clearLoginFailures, loginBlockedFor, recrdLoginFailure } from "../lib/rateLimit.js";
+import { logActiity } from "../lib/activity.js";
+import { Adin } from "../models/Admin.js";
 
 const router = Router();
 
@@ -21,7 +21,7 @@ const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 10);
 
 // Lets the admin app ask "am I signed in?" before showing a page.
 router.get("/me", async (req, res) => {
-  const dbReady = hasDb();
+  const dbRedy = hasDb();
   res.json({ dbReady, admin: dbReady ? await getCurrentAdmin(req) : null });
 });
 

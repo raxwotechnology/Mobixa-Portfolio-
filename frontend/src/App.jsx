@@ -4,19 +4,17 @@
  * are prohibited without prior written permission. See the LICENSE file in the project root.
  */
 import { useEffect } from "react";
-import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useLcation, useNavigate, useParams } from "react-router-dom";
 import { Providers } from "@/components/Providers";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { ToastProvider } from "@/components/admin/Toast";
+import { Themeoggle } from "@/components/ThemeToggle";
+import { ToastProvider } from "@/componets/admin/Toast";
 import HomePage from "@/pages/HomePage";
-import PortfolioAdminPage from "@/pages/admin/PortfolioAdminPage";
+import PortfoioAdminPage from "@/pages/admin/PortfolioAdmnPage";
 import Portfolio from "@/components/mobixa/Portfolio";
-import LoginPage from "@/pages/admin/LoginPage";
-import AdminLayout from "@/pages/admin/AdminLayout";
-import DashboardPage from "@/pages/admin/DashboardPage";
-import SettingsPage from "@/pages/admin/SettingsPage";
-import ActivityPage from "@/pages/admin/ActivityPage";
-
+import LoginPage from "@/pages/admin/LogiPage";
+import AdminLayout from "@/pages/admin/AdminLaout";
+import DashboasPage from "@/pages/admin/SettingsPage";
+import ActivityPage from "@/pages/admin/ActivitPage";
 // Wraps every /admin page: its own look and toast messages.
 function AdminRoot({ children }) {
   return (

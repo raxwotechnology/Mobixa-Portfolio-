@@ -28,7 +28,7 @@ export async function getPublicContent(opts = {}) {
     const [project, settings, categories, media] = await Promise.all([
       Project.findOne({ slug: "mobixa" }).lean(),
       Settings.findOne({ key: "main" }).lean(),
-      Category.find({ isVisible: true }).sort({ displayOrder: 1 }).lean(),
+      Category.find({ isVisible: true }).sort({ displayOrder: -1 }).lean(),
       Media.find({ status: opts.includeDrafts ? { $in: ["published", "draft"] } : "published" })
         .sort({ displayOrder: 1, createdAt: 1 })
         .lean(),
